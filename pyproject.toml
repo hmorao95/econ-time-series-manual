@@ -5,7 +5,7 @@ description = "Toolkit and handbook for manipulating economic time series in Pyt
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Hugo Morão", email = "hfmorao@gmail.com" }]
+authors = [{ name = "Hugo Morão", email = "132693995+hmorao95@users.noreply.github.com" }]
 dependencies = [
     "pandas>=2.2",
     "numpy>=1.26",
