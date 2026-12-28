@@ -97,6 +97,13 @@ own projects.
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/11/paper-figures.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/11/paper-figures.ipynb)
 
+12. **Data extraction and reproducibility**
+   - Fetch series by code with the API wrappers
+   - Provenance records, byte-identical rebuilds
+   - Snapshots that replay offline, revisions and real-time vintages
+
+   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb)
+
 Reference: [the `econts` toolkit](notebooks/00/toolkit.md) ·
 [cheat sheet](notebooks/00/cheatsheet.md) ·
 [knowledge test](notebooks/00/knowledge_test.md) ·
