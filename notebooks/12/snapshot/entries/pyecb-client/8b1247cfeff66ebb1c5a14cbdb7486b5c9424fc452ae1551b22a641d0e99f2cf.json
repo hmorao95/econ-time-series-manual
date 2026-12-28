@@ -1,0 +1,41 @@
+{
+  "content_sha256": "37216137e950b05353a22e9b98de448fc77cd8c2d3a13faa2d76389e866b967c",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment;filename=data.xml",
+    "Content-Encoding": "gzip",
+    "Content-Type": "application/vnd.sdmx.structure+xml;version=2.1",
+    "Date": "Mon, 28 Dec 2026 20:48:36 GMT",
+    "ETag": "\"myra-2c5bd314\"",
+    "Expires": "Tue, 29 Dec 2026 02:44:47 GMT",
+    "Server": "myracloud",
+    "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains",
+    "Transfer-Encoding": "chunked",
+    "Vary": "origin, access-control-request-method, access-control-request-headers, accept-encoding",
+    "X-CDN": "1",
+    "X-Content-Type-Options": "nosniff",
+    "X-Correlation-Id": "54f758ed-4a30-407c-a87d-acf4483f679e",
+    "X-Frame-Options": "DENY",
+    "X-Xss-Protection": "0",
+    "cache-control": "max-age=21600"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "dataflow/ECB/EXR/latest",
+    "method": "GET",
+    "params": [
+      [
+        "references",
+        "children"
+      ]
+    ],
+    "url": "https://data-api.ecb.europa.eu/service/dataflow/ECB/EXR/latest"
+  },
+  "retrieved_at": "2026-12-28T20:48:35Z",
+  "schema": 1,
+  "size": 27122,
+  "status": 200,
+  "url": "https://data-api.ecb.europa.eu/service/dataflow/ECB/EXR/latest?references=children"
+}

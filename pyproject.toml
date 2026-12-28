@@ -18,6 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 # Everything the book's notebooks need beyond the toolkit (chapter 11 figures).
 book = [
+    "pyecb-client>=0.5; python_version >= '3.12'",
     "housestyle @ git+https://github.com/hmorao95/housestyle@d147bdb9d0c8d377ef79100f3daddab274d17b6a",
 ]
 
@@ -30,6 +31,7 @@ Repository = "https://github.com/hmorao95/econ-time-series-manual"
 
 [dependency-groups]
 dev = [
+    "pyecb-client>=0.5; python_version >= '3.12'",
     "housestyle @ git+https://github.com/hmorao95/housestyle@d147bdb9d0c8d377ef79100f3daddab274d17b6a",
     "pytest>=8.1",
     "ruff>=0.4.8",

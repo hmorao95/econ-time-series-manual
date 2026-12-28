@@ -1,0 +1,48 @@
+{
+  "content_sha256": "8080999f5a52fabbfb8b6c929f0560a7d3a90a4ada5702565a6eb9296fe66adf",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment;filename=data.csv",
+    "Content-Encoding": "gzip",
+    "Content-Type": "text/csv",
+    "Date": "Mon, 28 Dec 2026 20:48:51 GMT",
+    "Expires": "Mon, 28 Dec 2026 20:49:21 GMT",
+    "Last-Modified": "Mon, 30 Nov 2026 15:21:26 GMT",
+    "Server": "myracloud",
+    "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains",
+    "Transfer-Encoding": "chunked",
+    "Vary": "accept, accept-encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Correlation-Id": "2fb14c64-577e-4cce-881d-8167e8d0f985",
+    "X-Frame-Options": "DENY",
+    "X-Xss-Protection": "0",
+    "cache-control": "max-age=30"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "data/EXR/M.USD+JPY.EUR.SP00.A",
+    "method": "GET",
+    "params": [
+      [
+        "format",
+        "csvdata"
+      ],
+      [
+        "startPeriod",
+        "2015-01"
+      ],
+      [
+        "endPeriod",
+        "2024-12"
+      ]
+    ],
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD+JPY.EUR.SP00.A"
+  },
+  "retrieved_at": "2026-12-28T20:48:49Z",
+  "schema": 1,
+  "size": 52139,
+  "status": 200,
+  "url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD+JPY.EUR.SP00.A?format=csvdata&startPeriod=2015-01&endPeriod=2024-12"
+}

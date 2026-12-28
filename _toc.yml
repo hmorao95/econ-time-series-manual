@@ -16,6 +16,7 @@ parts:
       - file: notebooks/09/diagnostics
       - file: notebooks/10/crisis-dummies
       - file: notebooks/11/paper-figures
+      - file: notebooks/12/data-extraction-reproducibility
   - caption: Reference
     numbered: false
     chapters:
