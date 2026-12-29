@@ -102,6 +102,8 @@ own projects.
    - Provenance records, byte-identical rebuilds
    - Snapshots that replay offline, revisions and real-time vintages
    - The same steps with INE, the Banco de Portugal (BPstat) and E-REDES
+   - A case study: Portuguese tax revenue (IVA, ISP, IRS, IRC) annualised,
+     seasonally adjusted and detrended
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb)
 
