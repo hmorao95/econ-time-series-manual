@@ -1,0 +1,51 @@
+{
+  "content_sha256": "fbdf1940c76745785d87bc66347502ef138f7cd697ddf756c415883e779a1395",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment; filename=\"indica.json\"",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "upgrade-insecure-requests",
+    "Content-Type": "application/json;charset=UTF-8",
+    "Date": "Tue, 29 Dec 2026 09:01:14 GMT",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "pindica.jsp",
+    "method": "GET",
+    "params": [
+      [
+        "op",
+        "2"
+      ],
+      [
+        "varcd",
+        "0011889"
+      ],
+      [
+        "lang",
+        "PT"
+      ],
+      [
+        "Dim1",
+        "S3A201801,S3A201802,S3A201803,S3A201804,S3A201805,S3A201806,S3A201807,S3A201808,S3A201809,S3A201810,S3A201811,S3A201812,S3A201901,S3A201902,S3A201903,S3A201904,S3A201905,S3A201906,S3A201907,S3A201908,S3A201909,S3A201910,S3A201911,S3A201912,S3A202001,S3A202002,S3A202003,S3A202004,S3A202005,S3A202006,S3A202007,S3A202008,S3A202009,S3A202010,S3A202011,S3A202012"
+      ],
+      [
+        "Dim3",
+        "TOT"
+      ]
+    ],
+    "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp"
+  },
+  "retrieved_at": "2026-12-29T09:01:13Z",
+  "schema": 1,
+  "size": 5029,
+  "status": 200,
+  "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011889&lang=PT&Dim1=S3A201801%2CS3A201802%2CS3A201803%2CS3A201804%2CS3A201805%2CS3A201806%2CS3A201807%2CS3A201808%2CS3A201809%2CS3A201810%2CS3A201811%2CS3A201812%2CS3A201901%2CS3A201902%2CS3A201903%2CS3A201904%2CS3A201905%2CS3A201906%2CS3A201907%2CS3A201908%2CS3A201909%2CS3A201910%2CS3A201911%2CS3A201912%2CS3A202001%2CS3A202002%2CS3A202003%2CS3A202004%2CS3A202005%2CS3A202006%2CS3A202007%2CS3A202008%2CS3A202009%2CS3A202010%2CS3A202011%2CS3A202012&Dim3=TOT"
+}
