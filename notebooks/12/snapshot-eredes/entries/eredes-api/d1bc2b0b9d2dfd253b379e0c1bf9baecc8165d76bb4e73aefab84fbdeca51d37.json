@@ -1,0 +1,52 @@
+{
+  "content_sha256": "bbaf2863ad63137087fd113578bc134baf12bad6b6cd8fcb923b8cbe9b4e2391",
+  "headers": {
+    "Access-Control-Allow-Headers": "Authorization, X-Requested-With, Origin, ODS-API-Analytics-App, ODS-API-Analytics-Embed-Type, ODS-API-Analytics-Embed-Referrer, ODS-Widgets-Version, Accept",
+    "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "ODS-Explore-API-Deprecation, Link, X-RateLimit-Remaining, X-RateLimit-Limit, X-RateLimit-Reset, X-RateLimit-dataset-Remaining, X-RateLimit-dataset-Limit, X-RateLimit-dataset-Reset",
+    "Access-Control-Max-Age": "1000",
+    "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment; filename=\"consumo-total-nacional.json\"",
+    "Content-Encoding": "gzip",
+    "Content-Language": "en-gb",
+    "Content-Security-Policy": "upgrade-insecure-requests; ",
+    "Content-Type": "application/json; charset=utf-8",
+    "Date": "Tue, 29 Dec 2026 12:11:50 GMT",
+    "Permissions-Policy": "midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "openresty",
+    "Strict-Transport-Security": "max-age=31536000;includeSubdomains",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Language, Cookie, Host",
+    "X-Content-Type-Options": "nosniff",
+    "X-RateLimit-Limit": "5000",
+    "X-RateLimit-Remaining": "4970",
+    "X-RateLimit-Reset": "2026-12-30 00:00:00+00:00",
+    "X-UA-Compatible": "IE=edge"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "consumo-total-nacional export",
+    "method": "GET",
+    "params": [
+      [
+        "where",
+        "(`datahora` >= date'2024-01-01' AND `datahora` < date'2024-01-08')"
+      ],
+      [
+        "order_by",
+        "`datahora`"
+      ]
+    ],
+    "url": "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo-total-nacional/exports/json"
+  },
+  "retrieved_at": "2026-12-29T12:11:50Z",
+  "schema": 1,
+  "size": 152254,
+  "status": 200,
+  "url": "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo-total-nacional/exports/json?where=%28%60datahora%60+%3E%3D+date%272024-01-01%27+AND+%60datahora%60+%3C+date%272024-01-08%27%29&order_by=%60datahora%60"
+}

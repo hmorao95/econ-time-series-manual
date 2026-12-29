@@ -785,6 +785,7 @@ dependencies = [
 [package.optional-dependencies]
 book = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'" },
+    { name = "eredes-api", marker = "python_full_version >= '3.12'" },
     { name = "housestyle" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'" },
     { name = "pyecb-client", marker = "python_full_version >= '3.12'" },
@@ -794,6 +795,7 @@ book = [
 dev = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'" },
     { name = "codespell" },
+    { name = "eredes-api", marker = "python_full_version >= '3.12'" },
     { name = "housestyle" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'" },
     { name = "ipykernel", version = "7.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -812,6 +814,7 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.10" },
+    { name = "eredes-api", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.2" },
     { name = "fire", specifier = ">=0.6" },
     { name = "housestyle", marker = "extra == 'book'", git = "https://github.com/hmorao95/housestyle?rev=d147bdb9d0c8d377ef79100f3daddab274d17b6a" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.9" },
@@ -828,6 +831,7 @@ provides-extras = ["book"]
 dev = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'", specifier = ">=0.10" },
     { name = "codespell", specifier = ">=2.2.6" },
+    { name = "eredes-api", marker = "python_full_version >= '3.12'", specifier = ">=0.2" },
     { name = "housestyle", git = "https://github.com/hmorao95/housestyle?rev=d147bdb9d0c8d377ef79100f3daddab274d17b6a" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'", specifier = ">=0.9" },
     { name = "ipykernel", specifier = ">=7.3.0" },
@@ -840,6 +844,21 @@ dev = [
 docs = [
     { name = "ghp-import", specifier = ">=2.1.0" },
     { name = "jupyter-book", specifier = ">=1.0.4,<2" },
+]
+
+[[package]]
+name = "eredes-api"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "pyarrow" },
+    { name = "requests" },
+    { name = "wrapkit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ed/04/b342bb336c968507313949b8499fa90e1d594469d547da9131fd61f49ed4/eredes_api-0.2.0.tar.gz", hash = "sha256:568b0779e9cab9ae029c73d9e2074fdc0183a62e2f93c1bc33fb75e420bc47d5", size = 42022, upload-time = "2026-12-29T12:09:22.075Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/66/ab4972fb98778785089edabe50be064e31ce9f9f8a8a6d1fa1ca66cde229/eredes_api-0.2.0-py3-none-any.whl", hash = "sha256:a755502c4d6b8860dd6f69f96c285077fbb993b183ed1eeba5cb91a59c5f7884", size = 40257, upload-time = "2026-12-29T12:09:20.965Z" },
 ]
 
 [[package]]
