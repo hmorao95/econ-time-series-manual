@@ -1,0 +1,51 @@
+{
+  "content_sha256": "d76e7c954742595c9e61fce128f1d7b5a9d8103a905b5ac00d5b2d3cb2598447",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment; filename=\"indica.json\"",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "upgrade-insecure-requests",
+    "Content-Type": "application/json;charset=UTF-8",
+    "Date": "Tue, 29 Dec 2026 09:01:19 GMT",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "pindica.jsp",
+    "method": "GET",
+    "params": [
+      [
+        "op",
+        "2"
+      ],
+      [
+        "varcd",
+        "0011889"
+      ],
+      [
+        "lang",
+        "PT"
+      ],
+      [
+        "Dim1",
+        "S3A202401,S3A202402,S3A202403,S3A202404,S3A202405,S3A202406,S3A202407,S3A202408,S3A202409,S3A202410,S3A202411,S3A202412"
+      ],
+      [
+        "Dim3",
+        "TOT"
+      ]
+    ],
+    "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp"
+  },
+  "retrieved_at": "2026-12-29T09:01:17Z",
+  "schema": 1,
+  "size": 1994,
+  "status": 200,
+  "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011889&lang=PT&Dim1=S3A202401%2CS3A202402%2CS3A202403%2CS3A202404%2CS3A202405%2CS3A202406%2CS3A202407%2CS3A202408%2CS3A202409%2CS3A202410%2CS3A202411%2CS3A202412&Dim3=TOT"
+}

@@ -101,6 +101,7 @@ own projects.
    - Fetch series by code with the API wrappers
    - Provenance records, byte-identical rebuilds
    - Snapshots that replay offline, revisions and real-time vintages
+   - The same steps with INE and the Banco de Portugal (BPstat)
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb)
 
