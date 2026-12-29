@@ -41,7 +41,7 @@ from econts import (
 )
 from econts.data import DATA_DIR, SERIES, load
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 __all__ = [
     "DATA_DIR",
