@@ -1,0 +1,1546 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11. Crisis dummies and recession bands: Portugal &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/10/crisis-dummies';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="12. Paper-quality figures: impulse responses and decompositions" href="../11/paper-figures.html" />
+    <link rel="prev" title="10. Diagnostics: stationarity, autocorrelation, outliers" href="../09/diagnostics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/10/crisis-dummies.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/10/crisis-dummies.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/10/crisis-dummies.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Crisis dummies and recession bands: Portugal</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">11.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-three-economic-series">11.2. Step 1: Load the three economic series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-read-the-recession-chronology">11.3. Step 2: Read the recession chronology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-from-dummy-to-episodes-and-back">11.4. Step 3: From dummy to episodes and back</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-shade-the-recessions-as-grey-bands">11.5. Step 4: Shade the recessions as grey bands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-use-a-recession-dummy-in-a-regression">11.6. Step 5: Use a recession dummy in a regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-give-each-crisis-its-own-dummy">11.7. Step 6: Give each crisis its own dummy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-let-the-slope-change-in-recessions-okun-s-law">11.8. Step 7: Let the slope change in recessions (Okun’s law)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-line-the-crises-up-in-an-event-study">11.9. Step 8: Line the crises up in an event study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-other-kinds-of-dummy-pulse-step-ramp">11.10. Step 9: Other kinds of dummy: pulse, step, ramp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-shade-by-the-probability-of-recession">11.11. Step 10: Shade by the probability of recession</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">11.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">11.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">11.14. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="crisis-dummies-and-recession-bands-portugal">
+<h1><span class="section-number">11. </span>Crisis dummies and recession bands: Portugal<a class="headerlink" href="#crisis-dummies-and-recession-bands-portugal" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>A recession chronology is a 0/1 series: 1 in the quarters the economy was
+in recession, 0 in the others. A series of zeros and ones that switches a
+condition on and off is called a <em>dummy variable</em>. A chronology has two
+everyday uses: the <strong>grey bands</strong> behind a chart, and <strong>dummy variables</strong> in a
+regression. This chapter does both with a quarterly recession indicator for
+Portugal (1980 to 2020) and Portuguese GDP, unemployment and the 10-year
+government bond yield.</p>
+<p>You will work through ten steps:</p>
+<ol class="arabic simple">
+<li><p>load the three economic series;</p></li>
+<li><p>read the recession chronology from its file;</p></li>
+<li><p>turn the zeros and ones into a table of episodes, and back;</p></li>
+<li><p>shade the recessions as grey bands behind a chart;</p></li>
+<li><p>use a recession dummy in a regression;</p></li>
+<li><p>give each crisis its own dummy and compare the crises;</p></li>
+<li><p>let the slope of a relationship change in recessions (Okun’s law);</p></li>
+<li><p>line the crises up on their peaks in an event study;</p></li>
+<li><p>build other kinds of dummy (pulse, step, ramp) and use two of them on GDP growth;</p></li>
+<li><p>shade by the probability of recession, estimated by a model.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">11.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 2 (periods and quarterly dates) and chapter 3
+(growth rates, in particular the log difference), because both are used
+without much explanation here. The chapter runs offline on the data that comes
+with the toolkit: nothing is downloaded and you need no account.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the
+cells in order, from the top, because each cell uses what the cells above it
+created. For installation and for the general errors (a missing package, a
+kernel that stops), see chapter 1.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'rec'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">ep</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">df</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code>): you
+skipped a cell. Run the cells above it again, in order.</p></li>
+<li><p>Dates that look wrong, such as 4 January where you expect 1 April: the file
+was read without the day-first format. Step 2 shows this on purpose; use the
+<code class="docutils literal notranslate"><span class="pre">format=&quot;%d/%m/%Y&quot;</span></code> line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">'Timedelta'</span> <span class="pre">object</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">attribute</span> <span class="pre">'n'</span></code> when you call
+<code class="docutils literal notranslate"><span class="pre">episodes</span></code> or <code class="docutils literal notranslate"><span class="pre">shade</span></code> on your own data: the dummy has dates, not periods.
+Convert its index first with <code class="docutils literal notranslate"><span class="pre">.to_period(&quot;Q&quot;)</span></code> (chapter 2).</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-three-economic-series">
+<h2><span class="section-number">11.2. </span>Step 1: Load the three economic series<a class="headerlink" href="#step-1-load-the-three-economic-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load Portuguese real GDP, the unemployment rate and the
+10-year government bond yield from the data that comes with the toolkit.</p>
+<p><strong>Why.</strong> The recession dummy only becomes useful next to an economic series:
+something to shade behind, or something to explain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">load</span></code> returns each series with a date index. <code class="docutils literal notranslate"><span class="pre">.to_period(&quot;Q&quot;)</span></code> turns the index
+into <em>quarters</em> (the label <code class="docutils literal notranslate"><span class="pre">1995Q1</span></code> stands for the whole period January to
+March), so the series can be matched with the quarterly chronology of Step 2.
+The bond yield stays monthly (<code class="docutils literal notranslate"><span class="pre">&quot;M&quot;</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">load</span>
+
+<span class="n">gdp</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"CLVMNACSCAB1GQPT"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>  <span class="c1"># real GDP, chained 2010 EUR mn</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"LRHUTTTTPTQ156S"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>  <span class="c1"># unemployment rate, %</span>
+<span class="n">y10</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"IRLTLT01PTM156N"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>  <span class="c1"># 10-year bond yield, %, monthly</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Check what arrived: the first period, the last period and the number of
+observations of each series.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"gdp"</span><span class="p">:</span> <span class="n">gdp</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">:</span> <span class="n">u</span><span class="p">,</span> <span class="s2">"y10"</span><span class="p">:</span> <span class="n">y10</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">4s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">}</span><span class="s2"> observations)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gdp  1995Q1 to 2026Q2  (126 observations)
+u    1983Q1 to 2026Q2  (174 observations)
+y10  1993-07 to 2026-09  (399 observations)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One line per series. GDP and unemployment are
+quarterly and run to the second quarter of 2026. GDP starts in 1995 and
+unemployment in 1983, so unemployment has the longer history. The bond yield is
+monthly and runs from July 1993 to September 2026. Remember these start dates: they decide
+which recessions can be studied with which series.</p>
+</section>
+<section id="step-2-read-the-recession-chronology">
+<h2><span class="section-number">11.3. </span>Step 2: Read the recession chronology<a class="headerlink" href="#step-2-read-the-recession-chronology" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We read the chronology from its file and turn the dates into
+quarters.</p>
+<p><strong>Why.</strong> The file is <em>tab-separated</em> (columns are divided by a tab, not a
+comma) and its dates are written <em>day first</em>: <code class="docutils literal notranslate"><span class="pre">01/04/1980</span></code> is 1 April 1980.
+If pandas is not told this, it reads the dates month first and gets 4
+January. The mistake raises no error, so it is worth seeing once.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">"pt_recessions.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># sep="\t": tab-separated</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># Wrong on purpose: without a format, 01/04/1980 is read as 4 January.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>  <span class="c1"># wrong: Jan 1, 4, 7</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>         data  indicador
+0  01/01/1980          0
+1  01/04/1980          0
+2  01/07/1980          0
+[Timestamp('1980-01-01 00:00:00'), Timestamp('1980-01-04 00:00:00'), Timestamp('1980-01-07 00:00:00')]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first three rows of the file: the dates
+<code class="docutils literal notranslate"><span class="pre">01/01/1980</span></code>, <code class="docutils literal notranslate"><span class="pre">01/04/1980</span></code> and <code class="docutils literal notranslate"><span class="pre">01/07/1980</span></code>, each with an indicator of 0. Below
+them the wrongly parsed dates: 1 January, 4 January and 7 January 1980. They
+should be the first day of each quarter (1 January, 1 April, 1 July).</p>
+<p>Now parse them with the correct format and build the dummy as a series indexed
+by quarters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%d</span><span class="s2">/%m/%Y"</span><span class="p">)</span>  <span class="c1"># right: day first</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="n">raw</span><span class="p">[</span><span class="s2">"indicador"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"rec"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">PeriodIndex</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">rec</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"recession quarters"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PeriodIndex(['1980Q1', '2020Q4'], dtype='period[Q-DEC]', name='data') 30 recession quarters
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The index runs from <code class="docutils literal notranslate"><span class="pre">1980Q1</span></code> to <code class="docutils literal notranslate"><span class="pre">2020Q4</span></code>, and the
+indicator adds up to 30: the chronology counts 30 recession quarters out of
+164. The chronology stops in 2020Q4, a limit that matters later (see the
+Pitfalls).</p>
+</section>
+<section id="step-3-from-dummy-to-episodes-and-back">
+<h2><span class="section-number">11.4. </span>Step 3: From dummy to episodes and back<a class="headerlink" href="#step-3-from-dummy-to-episodes-and-back" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write two small functions. One turns the zeros and ones into
+a table with one row per recession (an <em>episode</em>). The other does the reverse:
+it builds a dummy from a list of start and end dates.</p>
+<p><strong>Why.</strong> A run of ones is one episode, and a table of start and end dates is
+easier to read than 164 zeros and ones. The reverse is useful when the
+chronology comes as a list of dates, for example from a paper, a press release
+or a programme calendar.</p>
+<p>How <code class="docutils literal notranslate"><span class="pre">episodes</span></code> finds the runs: an episode starts in a quarter where the dummy
+is 1 and the quarter before was 0, and it ends where the dummy is 1 and the
+quarter after is 0. <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code> moves the series one quarter forward in time, so
+that each quarter can be compared with the one before.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">episodes</span><span class="p">(</span><span class="n">dummy</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One row per run of ones: first quarter, last quarter, length."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">dummy</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>  <span class="c1"># unknown (NaN) counts as 0 here</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">d</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span>  <span class="c1"># 1 after a 0</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">d</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span>  <span class="c1"># 1 before a 0</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"start"</span><span class="p">:</span> <span class="n">starts</span><span class="p">,</span>
+            <span class="s2">"end"</span><span class="p">:</span> <span class="n">ends</span><span class="p">,</span>
+            <span class="s2">"length"</span><span class="p">:</span> <span class="p">[(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">)],</span>  <span class="c1"># in quarters</span>
+            <span class="s2">"peak"</span><span class="p">:</span> <span class="n">starts</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>  <span class="c1"># last quarter before the fall</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dummy_from_episodes</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">PeriodIndex</span><span class="p">,</span> <span class="n">spans</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""0/1 series on `index`, 1 inside each (start, end) span, inclusive."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>  <span class="c1"># start with all zeros</span>
+    <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">spans</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># switch on every quarter of the span</span>
+    <span class="k">return</span> <span class="n">out</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now apply <code class="docutils literal notranslate"><span class="pre">episodes</span></code> to the chronology and give each episode a short name
+such as <code class="docutils literal notranslate"><span class="pre">2008-09</span></code>, which we use as a label in later steps.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ep</span> <span class="o">=</span> <span class="n">episodes</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+<span class="c1"># A name from the two years, or from one year if the recession fits in it.</span>
+<span class="n">ep</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">year</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">year</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">year</span> <span class="o">!=</span> <span class="n">s</span><span class="o">.</span><span class="n">year</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">year</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ep</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">ep</span><span class="p">[</span><span class="s2">"end"</span><span class="p">])</span>
+<span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ep</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> start    end  length   peak    name
+1983Q2 1984Q1       4 1983Q1 1983-84
+1992Q3 1993Q3       5 1992Q2 1992-93
+2002Q2 2003Q2       5 2002Q1 2002-03
+2008Q2 2009Q1       4 2008Q1 2008-09
+2010Q4 2013Q1      10 2010Q3 2010-13
+2020Q1 2020Q2       2 2019Q4    2020
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table of six recessions, with their first quarter
+(<code class="docutils literal notranslate"><span class="pre">start</span></code>), last quarter (<code class="docutils literal notranslate"><span class="pre">end</span></code>), <code class="docutils literal notranslate"><span class="pre">length</span></code> in quarters, <code class="docutils literal notranslate"><span class="pre">peak</span></code> (the quarter
+before the fall) and the short <code class="docutils literal notranslate"><span class="pre">name</span></code>. The longest is 2010Q4 to 2013Q1 (10
+quarters, named <code class="docutils literal notranslate"><span class="pre">2010-13</span></code>) and the shortest is 2020Q1 to 2020Q2 (2 quarters,
+named <code class="docutils literal notranslate"><span class="pre">2020</span></code>). The lengths add up to the 30 recession quarters of Step 2.</p>
+<p>The second function builds a dummy from dates. Here it marks the EU/IMF
+adjustment programme, which ran from May 2011 to May 2014 (that is, 2011Q2 to
+2014Q2). We build it on the union of the chronology’s index and the GDP index,
+so it covers both.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The EU/IMF adjustment programme, May 2011 to May 2014</span>
+<span class="n">troika</span> <span class="o">=</span> <span class="n">dummy_from_episodes</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="p">[(</span><span class="s2">"2011Q2"</span><span class="p">,</span> <span class="s2">"2014Q2"</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">troika</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"quarters in the programme;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">troika</span><span class="p">),</span> <span class="s2">"quarters in total"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>13 quarters in the programme; 186 quarters in total
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">13</span> <span class="pre">quarters</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">programme;</span> <span class="pre">186</span> <span class="pre">quarters</span> <span class="pre">in</span> <span class="pre">total</span></code>: the programme covers 2011Q2 to 2014Q2, and the dummy spans 1980Q1 to
+2026Q2.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.dummies import episodes, dummy_from_episodes, episode_labels
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-4-shade-the-recessions-as-grey-bands">
+<h2><span class="section-number">11.5. </span>Step 4: Shade the recessions as grey bands<a class="headerlink" href="#step-4-shade-the-recessions-as-grey-bands" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write one helper, <code class="docutils literal notranslate"><span class="pre">shade</span></code>, that draws a band behind a chart
+for every recession, and use it on three charts at once.</p>
+<p><strong>Why.</strong> Bands show at a glance what the economy was doing during each
+recession. The helper converts each run of ones into a band from the <strong>start
+of its first period to the end of its last</strong>. Because it uses dates and not
+tick marks, the same quarterly dummy shades a monthly or a daily chart
+correctly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ax.axvspan</span></code> is the matplotlib call that draws a vertical band. Extra
+arguments (<code class="docutils literal notranslate"><span class="pre">style</span></code>) go straight to it, so <code class="docutils literal notranslate"><span class="pre">fc=&quot;none&quot;,</span> <span class="pre">ec=&quot;C3&quot;,</span> <span class="pre">hatch=&quot;///&quot;</span></code>
+gives a red hatched band instead of a grey one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">dummy</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Shade the periods where `dummy` == 1 (PeriodIndex or DatetimeIndex).</span>
+
+<span class="sd">    `style` goes to `ax.axvspan`; the default is a plain grey band. For a</span>
+<span class="sd">    hatched band pass e.g. fc="none", ec="C3", hatch="///".</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">,</span> <span class="s2">"fc"</span><span class="p">,</span> <span class="s2">"facecolor"</span><span class="p">}</span> <span class="o">&amp;</span> <span class="n">style</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="n">style</span><span class="p">[</span><span class="s2">"color"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"0.85"</span>  <span class="c1"># light grey unless a colour was given</span>
+    <span class="n">style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lw"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"zorder"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">}</span>  <span class="c1"># no outline, drawn behind the data</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">episodes</span><span class="p">(</span><span class="n">dummy</span><span class="p">)</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">):</span>
+            <span class="c1"># a period covers a whole span of time: first moment to last moment</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">end_time</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">)</span>
+        <span class="n">style</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># label the first band only</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now draw the three series, one panel each, with the recessions in grey and
+the programme hatched. GDP is divided by its 2019 average and multiplied by
+100, so that the panel reads “2019 = 100”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">panels</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">gdp</span> <span class="o">/</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Real GDP (2019 = 100)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"Unemployment rate (%)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">y10</span><span class="p">,</span> <span class="s2">"10-year government bond yield (%)"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">panels</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">(),</span> <span class="n">s</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>  <span class="c1"># the series</span>
+    <span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">rec</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"recession"</span><span class="p">)</span>  <span class="c1"># grey bands</span>
+    <span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">troika</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">hatch</span><span class="o">=</span><span class="s2">"///"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"EU/IMF programme"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Portugal: recessions (grey) and the 2011-14 programme (hatched)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/abfe45bac0d2e40bba082503defe98df56bf2905b46261470c76973c0f3c49c7.png" src="../../_images/abfe45bac0d2e40bba082503defe98df56bf2905b46261470c76973c0f3c49c7.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Three panels with the same dates along the bottom, from
+1980 to 2026. Grey bands mark the six recessions of Step 3 in the same places
+in every panel: 1983-84, 1992-93, 2002-03, 2008-09, 2010-13 and 2020. The red
+hatched band is the 2011-14 programme, drawn over the end of the 2010-13
+recession. The series do not all start at the left edge: unemployment starts
+in 1983, the bond yield in 1993 and GDP in 1995, so the first recessions have
+no GDP line. The 2020 recession is a short, sharp drop in GDP to about 82
+(2019 = 100), while unemployment rises by about one and a half points and falls
+again. Unemployment peaks near 18% in 2013, and the bond yield near 14% in
+2012, both inside the programme period.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.dummies import shade
+</pre></div>
+</div>
+</div>
+<p>Variations: one color per crisis type, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> for uncertainty (the last
+section shades by probability), or <code class="docutils literal notranslate"><span class="pre">ax.axvline</span></code> at each peak and trough when
+bands would hide the data.</p>
+</section>
+<section id="step-5-use-a-recession-dummy-in-a-regression">
+<h2><span class="section-number">11.6. </span>Step 5: Use a recession dummy in a regression<a class="headerlink" href="#step-5-use-a-recession-dummy-in-a-regression" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compare average GDP growth and the average change in
+unemployment in recessions and in the other quarters, then test the difference
+with a regression.</p>
+<p><strong>Why.</strong> This is the simplest use of a dummy. In the regression
+<code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">~</span> <span class="pre">rec</span></code>, the coefficient on <code class="docutils literal notranslate"><span class="pre">rec</span></code> is the difference in the average change
+of unemployment between recession quarters and the other quarters.</p>
+<p>We build the two variables first: quarter-on-quarter GDP growth (<code class="docutils literal notranslate"><span class="pre">g</span></code>, the log
+difference times 100, see chapter 3) and the quarterly change in the
+unemployment rate (<code class="docutils literal notranslate"><span class="pre">du</span></code>, in percentage points). <code class="docutils literal notranslate"><span class="pre">pd.concat</span></code> puts them next to
+the dummy, and <code class="docutils literal notranslate"><span class="pre">dropna</span></code> keeps only the quarters where all three exist.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gdp</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">())</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"g"</span><span class="p">)</span>  <span class="c1"># quarter-on-quarter growth, %</span>
+<span class="n">du</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"du"</span><span class="p">)</span>  <span class="c1"># change in unemployment, pp</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">g</span><span class="p">,</span> <span class="n">du</span><span class="p">,</span> <span class="n">rec</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># 1995Q2-2020Q4, where all exist</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="s2">"quarters"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"rec"</span><span class="p">)[[</span><span class="s2">"g"</span><span class="p">,</span> <span class="s2">"du"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># averages by regime</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PeriodIndex(['1995Q2', '2020Q4'], dtype='period[Q-DEC]') 103 quarters
+        g    du
+rec            
+0.0  0.79 -0.11
+1.0 -1.70  0.42
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The sample runs from <code class="docutils literal notranslate"><span class="pre">1995Q2</span></code> to <code class="docutils literal notranslate"><span class="pre">2020Q4</span></code>
+(103 quarters): it starts when GDP growth can first be computed and ends when
+the chronology ends. In the table, <code class="docutils literal notranslate"><span class="pre">rec</span> <span class="pre">=</span> <span class="pre">0</span></code> are the expansion quarters and
+<code class="docutils literal notranslate"><span class="pre">rec</span> <span class="pre">=</span> <span class="pre">1</span></code> the recession quarters. In expansions GDP grew 0.79% a quarter on
+average and unemployment fell by 0.11 points. In recessions GDP shrank 1.70%
+a quarter and unemployment rose 0.42 points.</p>
+<p>Next, test whether the unemployment difference is real or noise. A
+<em>regression</em> fits a line to data; <code class="docutils literal notranslate"><span class="pre">smf.ols</span></code> takes a formula, with the
+explained variable on the left of <code class="docutils literal notranslate"><span class="pre">~</span></code> and the explanatory ones on the right.
+We ask for <em>HAC standard errors</em> (robust to heteroskedasticity and
+autocorrelation), which allow for the fact that recession quarters come in
+runs, so neighbouring errors are not independent. <code class="docutils literal notranslate"><span class="pre">maxlags=4</span></code> allows for
+dependence up to four quarters apart.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"du ~ rec"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"HAC"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"maxlags"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># the table of coefficients</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>==============================================================================
+                 coef    std err          z      P&gt;|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     -0.1142      0.071     -1.604      0.109      -0.254       0.025
+rec            0.5301      0.142      3.739      0.000       0.252       0.808
+==============================================================================
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with two rows. <code class="docutils literal notranslate"><span class="pre">Intercept</span></code> (-0.114) is the
+average change in unemployment in expansions, the baseline; its p-value
+(<code class="docutils literal notranslate"><span class="pre">P&gt;|z|</span></code>) of 0.109 says it is not clearly different from zero. <code class="docutils literal notranslate"><span class="pre">rec</span></code>
+(0.530) is the extra change in recession quarters: unemployment rises about
+half a point more per recession quarter than in expansions. The p-value is
+0.000 and the 95% interval (0.252 to 0.808) excludes zero, so the difference
+is unlikely to be chance. Adding the intercept and the <code class="docutils literal notranslate"><span class="pre">rec</span></code> coefficient gives
+the recession average, 0.42, which matches the table above.</p>
+<p><code class="docutils literal notranslate"><span class="pre">df</span></code> ends in 2020Q4 because the chronology does: <code class="docutils literal notranslate"><span class="pre">dropna</span></code> keeps only
+quarters where the state is known. That is the correct treatment.</p>
+</section>
+<section id="step-6-give-each-crisis-its-own-dummy">
+<h2><span class="section-number">11.7. </span>Step 6: Give each crisis its own dummy<a class="headerlink" href="#step-6-give-each-crisis-its-own-dummy" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We label every recession quarter with the name of its episode,
+turn the labels into one dummy per episode, and add up GDP growth and the
+change in unemployment inside each episode.</p>
+<p><strong>Why.</strong> One dummy for all recessions treats them as identical. One dummy per
+crisis lets you compare them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pd.get_dummies</span></code> builds the matrix from an episode label: one column per name,
+with 1 where the quarter has that label. Quarters outside any episode have no
+label (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>), so their row is all zeros.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">label</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>  <span class="c1"># empty labels</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ep</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">label</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>  <span class="c1"># name every quarter of the episode</span>
+<span class="n">ep_dummies</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ep_dummies</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>  <span class="c1"># quarters per episode</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1983-84     4.0
+1992-93     5.0
+2002-03     5.0
+2008-09     4.0
+2010-13    10.0
+2020        2.0
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The number of quarters in each of the six episodes:
+4, 5, 5, 4, 10 and 2, in the order of the table in Step 3.</p>
+<p>Now add up, inside each episode, the quarterly GDP growth (a good measure of
+the total fall in output) and the changes in unemployment:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cum</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"GDP change (log %)"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">label</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>  <span class="c1"># total growth inside the episode</span>
+        <span class="s2">"unemployment change (pp)"</span><span class="p">:</span> <span class="n">du</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">label</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+        <span class="s2">"quarters"</span><span class="p">:</span> <span class="n">label</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cum</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ep</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>         GDP change (log %)  unemployment change (pp)  quarters
+1983-84                 NaN                       1.2         4
+1992-93                 NaN                       1.6         5
+2002-03                -2.5                       2.3         5
+2008-09                -4.5                       1.3         4
+2010-13                -8.0                       5.5        10
+2020                  -20.7                      -0.4         2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One row per episode. GDP is empty (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>) for 1983-84
+and 1992-93 because the GDP series starts in 1995 (Step 1); only the
+unemployment response exists for those two. Of the other four, output fell
+by 2.5 log percent in 2002-03, 4.5 in 2008-09, 8.0 in 2010-13 and 20.7 in
+2020 (a log percent is close to an ordinary percent for small changes: the
+2020 fall is about 19% in ordinary terms).
+Unemployment rose in five of the six episodes: 1.2 and 1.6 points in the two
+early ones, 2.3 in 2002-03, 1.3 in 2008-09 and 5.5 in 2010-13. In 2020 it
+fell by 0.4 points.</p>
+<p>The 2020 recession is the deepest in output and the only one in which
+unemployment <em>fell</em>: job-retention schemes (<em>lay-off simplificado</em>) and people
+leaving the labour force absorbed the shock.</p>
+</section>
+<section id="step-7-let-the-slope-change-in-recessions-okun-s-law">
+<h2><span class="section-number">11.8. </span>Step 7: Let the slope change in recessions (Okun’s law)<a class="headerlink" href="#step-7-let-the-slope-change-in-recessions-okun-s-law" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask whether the link between GDP growth and the change in
+unemployment is different in recessions.</p>
+<p><strong>Why.</strong> <em>Okun’s law</em> says that faster GDP growth goes with a fall in
+unemployment, so the slope of <code class="docutils literal notranslate"><span class="pre">du</span></code> on <code class="docutils literal notranslate"><span class="pre">g</span></code> is negative. A <em>slope dummy</em> lets
+that slope differ between regimes. In the formula, <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">*</span> <span class="pre">rec</span></code> means “<code class="docutils literal notranslate"><span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">rec</span></code>
+and their product <code class="docutils literal notranslate"><span class="pre">g:rec</span></code>”. The coefficient on the product is how much the
+slope changes in recessions.</p>
+<p>We estimate on 1995 to 2019 only, because 2020 breaks the link (Step 6): GDP
+collapsed and unemployment did not rise.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">okun</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"du ~ g * rec"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+    <span class="n">cov_type</span><span class="o">=</span><span class="s2">"HAC"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"maxlags"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Intercept   -0.121
+g           -0.012
+rec          0.389
+g:rec       -0.256
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four coefficients. <code class="docutils literal notranslate"><span class="pre">g</span></code> (-0.012) is the slope in
+expansions, <code class="docutils literal notranslate"><span class="pre">g:rec</span></code> (-0.256) is the extra slope in recessions, and <code class="docutils literal notranslate"><span class="pre">rec</span></code>
+(0.389) is the shift in the level of unemployment change in recessions. The
+slope in recessions is the sum of the two slope terms:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"slope in expansions:"</span><span class="p">,</span>
+    <span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+    <span class="s2">"| in recessions:"</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span> <span class="o">+</span> <span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"g:rec"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+    <span class="s2">"| p-value of the difference:"</span><span class="p">,</span>
+    <span class="n">okun</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="s2">"g:rec"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope in expansions: -0.012 | in recessions: -0.267 | p-value of the difference: 0.027
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A slope of -0.012 in expansions and -0.267 in
+recessions, with a p-value of 0.027 for the difference. A p-value below 0.05 is
+the usual threshold for saying the difference is unlikely to be chance.</p>
+<p>In Portugal, Okun’s law is a recession phenomenon: in expansions, faster
+growth barely moves unemployment; in recessions, each point of lost growth
+adds about a quarter point to the unemployment rate.</p>
+</section>
+<section id="step-8-line-the-crises-up-in-an-event-study">
+<h2><span class="section-number">11.9. </span>Step 8: Line the crises up in an event study<a class="headerlink" href="#step-8-line-the-crises-up-in-an-event-study" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We align every episode on its peak and plot the change in the
+unemployment rate from that peak, from 4 quarters before to 12 after.</p>
+<p><strong>Why.</strong> An <em>event study</em> puts different events on one clock: time 0 is the
+peak (the last quarter before the recession), so the paths of different
+crises can be compared. The leads and lags of the dummy are just the quarters
+<span class="math notranslate nohighlight">\(t-4, \dots, t+12\)</span> around each peak.</p>
+<p><code class="docutils literal notranslate"><span class="pre">around</span></code> builds one column per peak. Each value is the series at quarter
+<span class="math notranslate nohighlight">\(t+k\)</span> minus its value at the peak, for <span class="math notranslate nohighlight">\(k\)</span> from -4 to 12.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">around</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">peaks</span><span class="p">,</span> <span class="n">before</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">after</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Column per peak: s(t+k) - s(peak), for k = -before..after."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">peaks</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># quarters from the peak</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">k</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="n">paths</span> <span class="o">=</span> <span class="n">around</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">ep</span><span class="p">[</span><span class="s2">"peak"</span><span class="p">])</span>
+<span class="n">paths</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">ep</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>  <span class="c1"># name the columns by episode</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>  <span class="c1"># the peak</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>  <span class="c1"># no change</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"quarters from peak"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"pp change from peak"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal: unemployment rate around recession peaks"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Portugal: unemployment rate around recession peaks')
+</pre></div>
+</div>
+<img alt="../../_images/18b71f5161cae28e3381a6d52597c8d57254744eeb890c02e5330afe35234707.png" src="../../_images/18b71f5161cae28e3381a6d52597c8d57254744eeb890c02e5330afe35234707.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A line chart with one line per episode. Quarter 0
+is the peak, so every line passes through zero there. After the peak the
+unemployment rate rises in all episodes but 2020. The purple line (2010-13) is
+the steepest: it climbs to 5.5 points above its peak after ten quarters, then
+falls back to 3.9. Before the peak the 2010-13 line is already below zero (the
+rate was still falling a year earlier), unlike 2008-09 which was already
+rising. The 2020 line (brown) jumps by 1.4 points three quarters after the
+peak, then falls and ends 0.2 points below its starting level.</p>
+<p>The numbers behind the chart, at four and eight quarters, ten quarters (the
+length of the longest episode) and twelve quarters after the peak:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    1983-84  1992-93  2002-03  2008-09  2010-13  2020
+4       1.2      1.3      2.0      1.3      0.5   0.6
+8       1.5      2.7      1.9      3.1      3.8  -0.5
+10      1.8      2.9      2.8      3.9      5.5  -0.6
+12      1.9      3.0      3.2      4.0      3.9  -0.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One row per horizon, one column per episode. After ten
+quarters unemployment is 5.5 points above its peak in 2010-13, 3.9 in 2008-09,
+2.9 in 1992-93, 2.8 in 2002-03 and 1.8 in 1983-84. The 2010-13 recession is
+therefore the worst. The in-episode figures of Step 6 (5.5 against 1.3 points)
+overstate the gap, because 2008-09 lasted only four quarters and unemployment
+kept rising after it ended. In 2020 it is 0.6 points <em>below</em> its peak after ten quarters.</p>
+</section>
+<section id="step-9-other-kinds-of-dummy-pulse-step-ramp">
+<h2><span class="section-number">11.10. </span>Step 9: Other kinds of dummy: pulse, step, ramp<a class="headerlink" href="#step-9-other-kinds-of-dummy-pulse-step-ramp" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write four functions for the four usual shapes of dummy, and
+use two pulses to take the 2020 lockdown out of a model of GDP growth.</p>
+<p><strong>Why.</strong> A recession dummy is one shape. Outliers and breaks need others, and
+the right shape depends on the event:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Use for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pulse (additive outlier)</p></td>
+<td><p>0 0 1 0 0</p></td>
+<td><p>a one-quarter shock (strike, lockdown quarter)</p></td>
+</tr>
+<tr class="row-odd"><td><p>step (level shift)</p></td>
+<td><p>0 0 1 1 1</p></td>
+<td><p>a permanent change in level (redefinition, euro entry)</p></td>
+</tr>
+<tr class="row-even"><td><p>ramp</p></td>
+<td><p>0 0 1 2 3</p></td>
+<td><p>a change in trend growth</p></td>
+</tr>
+<tr class="row-odd"><td><p>temporary change</p></td>
+<td><p>0 0 1 .7 .49</p></td>
+<td><p>a shock that decays geometrically</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each function takes the index of the series and the quarter <code class="docutils literal notranslate"><span class="pre">at</span></code> which the
+event happens. <code class="docutils literal notranslate"><span class="pre">step</span></code> is 1 from that quarter on, <code class="docutils literal notranslate"><span class="pre">ramp</span></code> adds up the step (so it
+grows by one each quarter) and <code class="docutils literal notranslate"><span class="pre">temporary_change</span></code> shrinks by the factor <code class="docutils literal notranslate"><span class="pre">delta</span></code>
+every quarter after the event.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pulse</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">((</span><span class="n">index</span> <span class="o">==</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">at</span><span class="p">,</span> <span class="n">index</span><span class="o">.</span><span class="n">freq</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">((</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">at</span><span class="p">,</span> <span class="n">index</span><span class="o">.</span><span class="n">freq</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ramp</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">step</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">temporary_change</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">0.7</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">delta</span> <span class="o">**</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">s</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.dummies import pulse, step, ramp, temporary_change
+</pre></div>
+</div>
+</div>
+<p>Check the shapes on six quarters, with the event in the third:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="s2">"2020Q1"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="n">shapes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"pulse"</span><span class="p">:</span> <span class="n">pulse</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">),</span>
+        <span class="s2">"step"</span><span class="p">:</span> <span class="n">step</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">),</span>
+        <span class="s2">"ramp"</span><span class="p">:</span> <span class="n">ramp</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">),</span>
+        <span class="s2">"temporary change"</span><span class="p">:</span> <span class="n">temporary_change</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shapes</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># one row per dummy type, one column per quarter</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  2020Q1  2020Q2  2020Q3  2020Q4  2021Q1  2021Q2
+pulse                0.0     0.0     1.0     0.0    0.00    0.00
+step                 0.0     0.0     1.0     1.0    1.00    1.00
+ramp                 0.0     0.0     1.0     2.0    3.00    4.00
+temporary change     0.0     0.0     1.0     0.7    0.49    0.34
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four rows, one per type, and six columns from 2020Q1
+to 2021Q2, with the event in 2020Q3. The pulse is 1 in that quarter only. The
+step is 1 from then on. The ramp counts 1, 2, 3, 4. The temporary change
+starts at 1 and shrinks by 30% a quarter: 0.7, 0.49, 0.34.</p>
+<p>Now use two pulses for the 2020 lockdown (2020Q2) and reopening (2020Q3) in an
+AR(1) model for GDP growth. An <em>AR(1)</em> explains each quarter’s value by the
+previous one (<code class="docutils literal notranslate"><span class="pre">ar.L1</span></code> is the coefficient on that lag, a measure of
+persistence). <code class="docutils literal notranslate"><span class="pre">SARIMAX</span></code> is the statsmodels class that fits it, and <code class="docutils literal notranslate"><span class="pre">exog</span></code> is
+where the dummies go. We fit it twice, without and with the pulses, and put
+the two sets of coefficients side by side.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gg</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># growth without the missing first quarter</span>
+<span class="n">covid</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"2020Q2"</span><span class="p">:</span> <span class="n">pulse</span><span class="p">(</span><span class="n">gg</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"2020Q2"</span><span class="p">),</span> <span class="s2">"2020Q3"</span><span class="p">:</span> <span class="n">pulse</span><span class="p">(</span><span class="n">gg</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">)},</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+<span class="n">fits</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"no dummies"</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">SARIMAX</span><span class="p">(</span><span class="n">gg</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">trend</span><span class="o">=</span><span class="s2">"c"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="s2">"COVID pulses"</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">SARIMAX</span><span class="p">(</span><span class="n">gg</span><span class="p">,</span> <span class="n">exog</span><span class="o">=</span><span class="n">covid</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">trend</span><span class="o">=</span><span class="s2">"c"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+        <span class="n">disp</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">params</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">fits</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           no dummies  COVID pulses
+2020Q2            NaN       -15.540
+2020Q3            NaN        13.275
+ar.L1          -0.192         0.247
+intercept       0.459         0.308
+sigma2          4.459         0.995
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with the coefficients of the two fits.
+<code class="docutils literal notranslate"><span class="pre">2020Q2</span></code> and <code class="docutils literal notranslate"><span class="pre">2020Q3</span></code> exist only in the second: -15.54 and +13.28, the size of
+the collapse and the rebound. <code class="docutils literal notranslate"><span class="pre">ar.L1</span></code>, the persistence, is -0.192 without the
+dummies and +0.247 with them. <code class="docutils literal notranslate"><span class="pre">sigma2</span></code>, the variance of the residuals, falls
+from 4.459 to 0.995.</p>
+<p>Without the dummies, the two 2020 observations dominate: persistence turns
+negative (a crash followed by a rebound looks like mean reversion) and the
+residual variance is four times larger.</p>
+</section>
+<section id="step-10-shade-by-the-probability-of-recession">
+<h2><span class="section-number">11.11. </span>Step 10: Shade by the probability of recession<a class="headerlink" href="#step-10-shade-by-the-probability-of-recession" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We estimate a model that decides by itself which quarters are
+recessions, and shade the chart with its recession probability.</p>
+<p><strong>Why.</strong> Hamilton’s (1989) <em>Markov-switching model</em> lets GDP growth switch
+between a high-mean and a low-mean regime, and estimates the probability of
+being in the low one each quarter. Shading with that probability as the
+opacity compares a model-based chronology with the official one. We estimate
+on 1995 to 2019, to keep 2020 from becoming a regime of its own.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MarkovRegression(...,</span> <span class="pre">k_regimes=2)</span></code> fits two regimes. The regimes are
+numbered arbitrarily, so we find the low one as the regime with the smaller
+average growth (<code class="docutils literal notranslate"><span class="pre">const</span></code>), and take its smoothed probability for each quarter.
+<code class="docutils literal notranslate"><span class="pre">search_reps=20</span></code> tries 20 random starting points, because the fit is sensitive
+to where it starts.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_ms</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">()</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span>  <span class="c1"># the model wants dated quarters</span>
+<span class="n">ms</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">MarkovRegression</span><span class="p">(</span><span class="n">y_ms</span><span class="p">,</span> <span class="n">k_regimes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">search_reps</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="c1"># The regimes are numbered arbitrarily: the low one has the smaller mean growth.</span>
+<span class="n">low</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">([</span><span class="n">ms</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"const[0]"</span><span class="p">],</span> <span class="n">ms</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"const[1]"</span><span class="p">]]))</span>
+<span class="n">prob</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">smoothed_marginal_probabilities</span><span class="p">[</span><span class="n">low</span><span class="p">]</span>  <span class="c1"># probability of the low regime</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expected duration of each regime, quarters:"</span><span class="p">,</span> <span class="n">ms</span><span class="o">.</span><span class="n">expected_durations</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>p[0-&gt;0]     0.800
+p[1-&gt;0]     0.042
+const[0]   -0.813
+const[1]    0.631
+sigma2      0.326
+dtype: float64
+expected duration of each regime, quarters: [ 5.  23.6]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Five parameters. <code class="docutils literal notranslate"><span class="pre">const[0]</span></code> is the average growth of
+regime 0, -0.813% a quarter, and <code class="docutils literal notranslate"><span class="pre">const[1]</span></code> that of regime 1, +0.631%: regime 0
+is the low-growth one, so <code class="docutils literal notranslate"><span class="pre">low</span></code> is 0. <code class="docutils literal notranslate"><span class="pre">p[0-&gt;0]</span></code> = 0.800 is the probability that
+a low-growth quarter is followed by another one, and <code class="docutils literal notranslate"><span class="pre">p[1-&gt;0]</span></code> = 0.042 is the
+probability that a high-growth quarter is followed by a low one. <code class="docutils literal notranslate"><span class="pre">sigma2</span></code> is
+the variance of growth around the regime mean. The last line turns this into
+expected durations: the low regime lasts 5.0 quarters on average, the high one
+23.6.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import concordance
+</pre></div>
+</div>
+</div>
+<p>Compare with the official dating. The <em>concordance index</em> (Harding and Pagan,
+2002) is the share of quarters in which the two chronologies agree: both say
+recession, or both say expansion. A quarter is a recession in the model when
+its probability is above 0.5.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">prob</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"p"</span><span class="p">),</span> <span class="n">rec</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># quarters in both</span>
+<span class="n">concordance</span> <span class="o">=</span> <span class="p">((</span><span class="n">both</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">==</span> <span class="n">both</span><span class="p">[</span><span class="s2">"rec"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concordance with the official dating: </span><span class="si">{</span><span class="n">concordance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">),</span> <span class="s2">"quarters compared"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>concordance with the official dating: 0.99
+99 quarters compared
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A concordance of 0.99 over 99 quarters (1995Q2 to
+2019Q4): the model and the official chronology agree in 98 of them. A model
+that sees only GDP growth rediscovers the chronology almost exactly.</p>
+<p>Now draw it. Each quarter gets a red band whose opacity is the probability of
+the low regime, the official recessions are hatched with dots, and GDP growth
+is the black line.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prob</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>  <span class="c1"># one band per quarter, opacity = p</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">end_time</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">growth</span> <span class="o">=</span> <span class="n">gg</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">growth</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">(),</span> <span class="n">growth</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1995"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">],</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"0.3"</span><span class="p">,</span> <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">)</span>  <span class="c1"># official dating</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">handles</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"P(low-growth regime)"</span><span class="p">),</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">fc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"0.3"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"official recession"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal: GDP growth (%, q/q) and recession probability"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Portugal: GDP growth (%, q/q) and recession probability')
+</pre></div>
+</div>
+<img alt="../../_images/24451d1cdb5fd9745b9ca493d5c2a42d1cc068274f0bbce43e7cbb7d12c95aae.png" src="../../_images/24451d1cdb5fd9745b9ca493d5c2a42d1cc068274f0bbce43e7cbb7d12c95aae.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> GDP growth as a black line, between -2.6% and +2.3% a
+quarter, with the zero line. Three dark red bands, filled with dots, line up with
+the three official recessions inside the sample (2002-03, 2008-09 and
+2010-13): the model is nearly certain of the low regime exactly there. Elsewhere
+the red is faint or absent, for instance around 2000 and 2014, where the
+probability is small but not zero. The chart ends in 2019 because the model was
+estimated up to that year.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">11.12. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Chronologies end.</strong> This one stops in 2020Q4. Reindexing to a longer
+sample creates <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (missing values) after that date: the state of the
+economy there is unknown, not “expansion”. Keep the <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, or extend the
+chronology explicitly.</p></li>
+<li><p><strong>The dummy trap.</strong> A constant plus a recession dummy plus an expansion
+dummy is perfectly collinear: the two dummies add up to the constant, and
+the regression cannot tell their effects apart. Use one of the two.</p></li>
+<li><p><strong>Timing conventions differ.</strong> Some chronologies mark the peak quarter as
+the first recession quarter, others mark the quarter after it. Check before
+merging two sources or computing durations.</p></li>
+<li><p><strong>Monthly charts, quarterly dummies.</strong> Do not <code class="docutils literal notranslate"><span class="pre">asfreq</span></code> the dummy to monthly
+with <code class="docutils literal notranslate"><span class="pre">ffill</span></code> and then shade month by month: use period start and end times,
+as <code class="docutils literal notranslate"><span class="pre">shade</span></code> does.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">11.13. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Shade the <strong>whole period</strong>: a band for 2008Q2 runs from 1 April to
+30 June, not from one tick mark to the next.</p></li>
+<li><p>Beyond the end of the chronology the state is <strong>unknown</strong>, not
+“expansion”. Keep it <code class="docutils literal notranslate"><span class="pre">NaN</span></code>; never <code class="docutils literal notranslate"><span class="pre">fillna(0)</span></code> blindly.</p></li>
+<li><p>Choose the dummy type to match the event: <strong>pulse</strong> for a one-off,
+<strong>step</strong> for a permanent shift, a <strong>slope dummy</strong> (interaction) when the
+relationship itself changes in recessions.</p></li>
+<li><p>Do not regress GDP on a recession dummy built from GDP and call it a
+finding: the dummy is defined by the outcome.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">11.14. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Read the Portuguese chronology and build the episodes table. What share of the quarters from 1980 to 2020 were in recession, and what is the average episode length? Reindex the indicator to 1980Q1–2026Q2 and check that the quarters after 2020Q4 are <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. <em>(Steps 2 and 3. Hint: <code class="docutils literal notranslate"><span class="pre">rec.sum()</span> <span class="pre">/</span> <span class="pre">len(rec)</span></code> and <code class="docutils literal notranslate"><span class="pre">ep[&quot;length&quot;].mean()</span></code>; for the reindex, use <code class="docutils literal notranslate"><span class="pre">rec.reindex(pd.period_range(&quot;1980Q1&quot;,</span> <span class="pre">&quot;2026Q2&quot;,</span> <span class="pre">freq=&quot;Q&quot;))</span></code> and <code class="docutils literal notranslate"><span class="pre">isna().sum()</span></code>.)</em></p></li>
+<li><p>Average the Portuguese 10-year yield (<code class="docutils literal notranslate"><span class="pre">IRLTLT01PTM156N</span></code>) to quarters and, for each recession episode from 1995 on, compute the rise from the peak quarter to the highest yield within the episode. Which episode stands out, and why was that recession different from the others? <em>(Steps 3 and 8. Hint: <code class="docutils literal notranslate"><span class="pre">y10.groupby(y10.index.asfreq(&quot;Q&quot;)).mean()</span></code> gives quarterly averages; then use <code class="docutils literal notranslate"><span class="pre">.loc[start:end].max()</span></code> for each episode.)</em></p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">around</span></code> to plot log Portuguese real GDP × 100 (<code class="docutils literal notranslate"><span class="pre">CLVMNACSCAB1GQPT</span></code>) relative to each recession peak since 1995, from 4 quarters before to 12 after. Which episode is deepest after four quarters, and which recovers its pre-recession level fastest? <em>(Step 8. Hint: pass <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">*</span> <span class="pre">np.log(gdp)</span></code> to <code class="docutils literal notranslate"><span class="pre">around</span></code> and only the peaks of 2002-03 and later, <code class="docutils literal notranslate"><span class="pre">ep[&quot;peak&quot;][2:]</span></code>.)</em></p></li>
+<li><p>Estimate the two-regime Markov-switching model on US quarterly GDP growth (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>, 1960–2019) and compute its concordance with <code class="docutils literal notranslate"><span class="pre">USRECQ</span></code>. Then allow the variance to switch (<code class="docutils literal notranslate"><span class="pre">switching_variance=True</span></code>): which version matches the NBER dating better, and why might a switching variance help or hurt? <em>(Step 10. Hint: load both series with <code class="docutils literal notranslate"><span class="pre">load(...).to_period(&quot;Q&quot;)</span></code> and reuse the code of Step 10 with the new data.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/10"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../09/diagnostics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Diagnostics: stationarity, autocorrelation, outliers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../11/paper-figures.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Paper-quality figures: impulse responses and decompositions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">11.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-three-economic-series">11.2. Step 1: Load the three economic series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-read-the-recession-chronology">11.3. Step 2: Read the recession chronology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-from-dummy-to-episodes-and-back">11.4. Step 3: From dummy to episodes and back</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-shade-the-recessions-as-grey-bands">11.5. Step 4: Shade the recessions as grey bands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-use-a-recession-dummy-in-a-regression">11.6. Step 5: Use a recession dummy in a regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-give-each-crisis-its-own-dummy">11.7. Step 6: Give each crisis its own dummy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-let-the-slope-change-in-recessions-okun-s-law">11.8. Step 7: Let the slope change in recessions (Okun’s law)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-line-the-crises-up-in-an-event-study">11.9. Step 8: Line the crises up in an event study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-other-kinds-of-dummy-pulse-step-ramp">11.10. Step 9: Other kinds of dummy: pulse, step, ramp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-shade-by-the-probability-of-recession">11.11. Step 10: Shade by the probability of recession</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">11.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">11.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">11.14. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

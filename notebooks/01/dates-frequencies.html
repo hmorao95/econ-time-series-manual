@@ -1,0 +1,1263 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Dates, periods and frequencies &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01/dates-frequencies';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3. Transformations: logs, growth rates, indices, deflators" href="../02/transformations.html" />
+    <link rel="prev" title="1. Data extraction and reproducibility" href="../12/data-extraction-reproducibility.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/01/dates-frequencies.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/01/dates-frequencies.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/01/dates-frequencies.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Dates, periods and frequencies</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">2.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-three-series-and-look-at-their-dates">2.2. Step 1: Load three series and look at their dates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-declare-the-frequency">2.3. Step 2: Declare the frequency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-switch-between-timestamps-and-periods">2.4. Step 3: Switch between timestamps and periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-do-arithmetic-with-periods">2.5. Step 4: Do arithmetic with periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-learn-the-frequency-codes">2.6. Step 5: Learn the frequency codes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-make-a-missing-month-visible">2.7. Step 6: Make a missing month visible</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-handle-business-days-and-holidays">2.8. Step 7: Handle business days and holidays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-work-with-fiscal-years">2.9. Step 8: Work with fiscal years</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-select-a-stretch-of-dates">2.10. Step 9: Select a stretch of dates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-merge-sources-that-stamp-their-dates-differently">2.11. Step 10: Merge sources that stamp their dates differently</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">2.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.14. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dates-periods-and-frequencies">
+<h1><span class="section-number">2. </span>Dates, periods and frequencies<a class="headerlink" href="#dates-periods-and-frequencies" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Most bugs in applied time-series work are date bugs: a quarter stamped on its
+first day in one file and its last day in another, a fiscal year that ends in
+June, a holiday that silently drops out of a daily series. Get the index right
+first; everything else in this manual assumes it.</p>
+<p>A time series in pandas is a column of numbers plus an <em>index</em>: the column of
+dates that labels each number. This chapter is about that index. You will work
+through ten steps:</p>
+<ol class="arabic simple">
+<li><p>load three series and look at their dates;</p></li>
+<li><p>declare the frequency of a series;</p></li>
+<li><p>switch between timestamps and periods;</p></li>
+<li><p>do arithmetic with periods;</p></li>
+<li><p>learn the frequency codes (the aliases);</p></li>
+<li><p>make a missing month visible;</p></li>
+<li><p>handle business days and holidays;</p></li>
+<li><p>work with fiscal years;</p></li>
+<li><p>select a stretch of dates;</p></li>
+<li><p>merge two sources that stamp their dates differently.</p></li>
+</ol>
+<p>A section on date pitfalls follows, then a summary and exercises.</p>
+<section id="before-you-start">
+<h2><span class="section-number">2.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Nothing from the earlier chapters. This chapter runs offline
+on the data bundled with the toolkit: <code class="docutils literal notranslate"><span class="pre">econts.load</span></code> reads a saved copy of the
+series from FRED, the database of the Federal Reserve Bank of St. Louis. You do
+not need an account, a key or an internet connection.</p>
+<p><strong>How to run it.</strong> A notebook is a list of <em>cells</em>. Click a cell and press
+<code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the cells in order, from the top: a cell uses the
+variables created by the cells above it. The first code cell only prepares the
+notebook (it sets how the figures look), so run it and move on. Installation
+and general errors are explained in chapter 1.</p>
+<p><strong>Errors you are likely to meet in this chapter.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'gdp'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code>: you skipped a cell. Run the cells
+above it again, in order. Step 1 creates <code class="docutils literal notranslate"><span class="pre">gdp</span></code>, <code class="docutils literal notranslate"><span class="pre">ip</span></code> and <code class="docutils literal notranslate"><span class="pre">brent</span></code>, and most
+later steps use them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">Invalid</span> <span class="pre">frequency:</span> <span class="pre">M</span></code>: you used an old frequency code on a
+timestamp index. Use <code class="docutils literal notranslate"><span class="pre">ME</span></code> for the end of the month and <code class="docutils literal notranslate"><span class="pre">MS</span></code> for its start
+(Step 5 shows the full list).</p></li>
+<li><p>A result with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> or with zero rows where you expected numbers: the dates
+of the two series do not match, or a month is missing. Steps 6 and 10 show
+how to see both.</p></li>
+</ul>
+</section>
+<section id="step-1-load-three-series-and-look-at-their-dates">
+<h2><span class="section-number">2.2. </span>Step 1: Load three series and look at their dates<a class="headerlink" href="#step-1-load-three-series-and-look-at-their-dates" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load three US series from FRED: real gross domestic product
+(GDP, the value of everything produced, adjusted for price changes), which is
+quarterly; industrial production, which is monthly; and the Brent oil price,
+which is daily. Then we print the last dates of the GDP series.</p>
+<p><strong>Why.</strong> The three series have three different <em>frequencies</em>. The frequency is
+how often a series is observed: once a quarter, once a month, once a day.
+Everything in this chapter depends on knowing which one you have.</p>
+<p><code class="docutils literal notranslate"><span class="pre">econts.load</span></code> takes a FRED identifier (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code> is real GDP) and returns a
+pandas <code class="docutils literal notranslate"><span class="pre">Series</span></code>, the numbers indexed by date. FRED stamps each period on its
+<strong>first day</strong>: <code class="docutils literal notranslate"><span class="pre">2026-07-01</span></code> stands for the third quarter of 2026, which
+runs from July to September. The index also carries no frequency, so pandas
+shows <code class="docutils literal notranslate"><span class="pre">freq</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>: it does not know that the dates are three months
+apart.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="n">gdp</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span>  <span class="c1"># real GDP, quarterly</span>
+<span class="n">ip</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">)</span>  <span class="c1"># industrial production, monthly</span>
+<span class="n">brent</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span>  <span class="c1"># Brent oil price, daily</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># the last three quarters, each stamped on its first day</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span><span class="p">)</span>  <span class="c1"># None: the index does not know its frequency</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">gdp</span><span class="p">),</span> <span class="s2">"quarters, from"</span><span class="p">,</span> <span class="n">gdp</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">gdp</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026-01-01    24274.383
+2026-04-01    24408.011
+2026-07-01    24611.077
+Name: GDPC1, dtype: float64
+None
+319 quarters, from 1947-01-01 to 2026-07-01
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Three rows: <code class="docutils literal notranslate"><span class="pre">2026-01-01</span></code>, <code class="docutils literal notranslate"><span class="pre">2026-04-01</span></code> and
+<code class="docutils literal notranslate"><span class="pre">2026-07-01</span></code>, with the values 24274.383, 24408.011 and 24611.077 (billions of
+dollars, at an annual rate). Below them comes <code class="docutils literal notranslate"><span class="pre">None</span></code>, the missing frequency,
+and a line saying that the series has 319 quarters, from 1947-01-01 to
+2026-07-01.</p>
+</section>
+<section id="step-2-declare-the-frequency">
+<h2><span class="section-number">2.3. </span>Step 2: Declare the frequency<a class="headerlink" href="#step-2-declare-the-frequency" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We tell pandas that the series is quarterly, with each quarter
+starting in January, April, July or October.</p>
+<p><strong>Why.</strong> A series with <code class="docutils literal notranslate"><span class="pre">freq=None</span></code> is a list of dates that pandas does not
+check. If a quarter went missing, nothing would warn you. Declaring the
+frequency with <code class="docutils literal notranslate"><span class="pre">asfreq(&quot;QS&quot;)</span></code> (“QS” is <em>quarter start</em>) makes pandas check the
+dates, and it adds a row of <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (“not a number”, pandas’ marker for a missing
+value) for any quarter that is absent.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># After asfreq the index knows its frequency.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span><span class="p">)</span>  <span class="c1"># &lt;QuarterBegin: startingMonth=1&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;QuarterBegin: startingMonth=1&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">&lt;QuarterBegin:</span> <span class="pre">startingMonth=1&gt;</span></code>: quarters that
+begin in January, April, July and October. The series itself did not change,
+because no quarter was missing.</p>
+</section>
+<section id="step-3-switch-between-timestamps-and-periods">
+<h2><span class="section-number">2.4. </span>Step 3: Switch between timestamps and periods<a class="headerlink" href="#step-3-switch-between-timestamps-and-periods" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn the quarterly series from timestamps into periods, look
+at what a period knows, and turn it back into timestamps at the end of each
+quarter.</p>
+<p><strong>Why.</strong> A <em>timestamp</em> is one instant, such as <code class="docutils literal notranslate"><span class="pre">2026-07-01</span></code>. A <em>period</em> is a
+span of time, such as the third quarter of 2026. Quarterly GDP describes a
+whole quarter, so a period is the more honest label. A period also knows its own
+start and end, which removes the question “first day or last day?”.</p>
+<p><code class="docutils literal notranslate"><span class="pre">to_period(&quot;Q&quot;)</span></code> converts to quarterly periods. <code class="docutils literal notranslate"><span class="pre">to_timestamp</span></code> converts back,
+and its <code class="docutils literal notranslate"><span class="pre">how</span></code> argument says whether you want the start or the end of each
+period.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdp_q</span> <span class="o">=</span> <span class="n">gdp</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>  <span class="c1"># 2026-07-01 becomes 2026Q3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_q</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># A period knows when it starts and when it ends.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_q</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">gdp_q</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end_time</span><span class="p">)</span>
+
+<span class="c1"># Back to timestamps, at the end of each period.</span>
+<span class="n">gdp_end</span> <span class="o">=</span> <span class="n">gdp_q</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">"end"</span><span class="p">)</span>
+<span class="n">gdp_end</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">gdp_end</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>  <span class="c1"># drop the time of day: 2026-09-30 00:00</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_end</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026Q1    24274.383
+2026Q2    24408.011
+2026Q3    24611.077
+Freq: Q-DEC, Name: GDPC1, dtype: float64
+2026-07-01 00:00:00 2026-09-30 23:59:59.999999
+date
+2026-03-31    24274.383
+2026-06-30    24408.011
+2026-09-30    24611.077
+Freq: QE-DEC, Name: GDPC1, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The same three values as in Step 1, now labelled
+<code class="docutils literal notranslate"><span class="pre">2026Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">2026Q2</span></code> and <code class="docutils literal notranslate"><span class="pre">2026Q3</span></code>, with <code class="docutils literal notranslate"><span class="pre">Freq:</span> <span class="pre">Q-DEC</span></code> (quarters of a year that ends in
+December). The next line gives the span of the last quarter: it starts at
+<code class="docutils literal notranslate"><span class="pre">2026-07-01</span> <span class="pre">00:00:00</span></code> and ends at <code class="docutils literal notranslate"><span class="pre">2026-09-30</span> <span class="pre">23:59:59.999999</span></code>, the last
+microsecond before October. The final print shows the same values stamped on the last day of
+each quarter (<code class="docutils literal notranslate"><span class="pre">2026-03-31</span></code>, <code class="docutils literal notranslate"><span class="pre">2026-06-30</span></code>, <code class="docutils literal notranslate"><span class="pre">2026-09-30</span></code>), with <code class="docutils literal notranslate"><span class="pre">Freq:</span> <span class="pre">QE-DEC</span></code>.
+That is how many national statistics offices stamp their quarters, and Step 10
+shows what goes wrong when two sources disagree on this.</p>
+</section>
+<section id="step-4-do-arithmetic-with-periods">
+<h2><span class="section-number">2.5. </span>Step 4: Do arithmetic with periods<a class="headerlink" href="#step-4-do-arithmetic-with-periods" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We add one to a quarter, convert a quarter into months, and
+build a list of months.</p>
+<p><strong>Why.</strong> Because a period knows its span, calendar arithmetic comes for free:
+adding 1 to a quarter gives the next quarter, even across a year end.
+<code class="docutils literal notranslate"><span class="pre">asfreq</span></code> on a period converts it to another frequency, and <code class="docutils literal notranslate"><span class="pre">how</span></code> picks the
+first or the last month of the quarter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="s2">"2024Q4"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">)</span>  <span class="c1"># the fourth quarter of 2024</span>
+<span class="c1"># Next quarter, then the first and last month of this quarter.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"start"</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"end"</span><span class="p">))</span>
+<span class="c1"># A list of four consecutive months.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="s2">"2024-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2025Q1 2024-10 2024-12
+PeriodIndex(['2024-01', '2024-02', '2024-03', '2024-04'], dtype='period[M]')
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first line is <code class="docutils literal notranslate"><span class="pre">2025Q1</span> <span class="pre">2024-10</span> <span class="pre">2024-12</span></code>: one
+quarter after 2024Q4 is 2025Q1, and 2024Q4 runs from October to December. The
+second print is a <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code> of four months, <code class="docutils literal notranslate"><span class="pre">2024-01</span></code> to <code class="docutils literal notranslate"><span class="pre">2024-04</span></code>.</p>
+</section>
+<section id="step-5-learn-the-frequency-codes">
+<h2><span class="section-number">2.6. </span>Step 5: Learn the frequency codes<a class="headerlink" href="#step-5-learn-the-frequency-codes" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We meet the short codes that name a frequency and try two of
+them.</p>
+<p><strong>Why.</strong> A <em>frequency alias</em> is a short text code for a frequency, such as <code class="docutils literal notranslate"><span class="pre">MS</span></code>
+for “month start”. You pass it to <code class="docutils literal notranslate"><span class="pre">asfreq</span></code>, <code class="docutils literal notranslate"><span class="pre">date_range</span></code>, <code class="docutils literal notranslate"><span class="pre">resample</span></code> and
+<code class="docutils literal notranslate"><span class="pre">to_period</span></code>. Timestamps and periods use slightly different codes, so keep this
+table at hand:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Meaning</p></th>
+<th class="head"><p>Timestamp alias (pandas 2.2 and later)</p></th>
+<th class="head"><p>Period alias</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Daily / business daily</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D</span></code> / <code class="docutils literal notranslate"><span class="pre">B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D</span></code> / <code class="docutils literal notranslate"><span class="pre">B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Weekly, ending Saturday</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W-SAT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W-SAT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Month start / end</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MS</span></code> / <code class="docutils literal notranslate"><span class="pre">ME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter start / end</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QS</span></code> / <code class="docutils literal notranslate"><span class="pre">QE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Q</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Year start / end</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YS</span></code> / <code class="docutils literal notranslate"><span class="pre">YE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fiscal year ending June</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YE-JUN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y-JUN</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fiscal quarters, year ending June</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QE-JUN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Q-JUN</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A period is a span, so its code has no “start” or “end” version: <code class="docutils literal notranslate"><span class="pre">M</span></code> is the
+whole month. The old timestamp codes <code class="docutils literal notranslate"><span class="pre">M</span></code>, <code class="docutils literal notranslate"><span class="pre">Q</span></code> and <code class="docutils literal notranslate"><span class="pre">A</span></code> were deprecated in
+pandas 2.2 (still allowed, with a warning). In the pandas used by this book
+(version 3) they raise an error, so use the <code class="docutils literal notranslate"><span class="pre">-E</span></code> and <code class="docutils literal notranslate"><span class="pre">-S</span></code> forms.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Month start and month end give different dates for the same months.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"MS"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"ME"</span><span class="p">))</span>
+
+<span class="c1"># The old code "M" is an error on timestamps in this version of pandas.</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DatetimeIndex(['2024-01-01', '2024-02-01', '2024-03-01'],
+              dtype='datetime64[us]', freq='MS')
+DatetimeIndex(['2024-01-31', '2024-02-29', '2024-03-31'],
+              dtype='datetime64[us]', freq='ME')
+ValueError: Invalid frequency: M. Failed to parse with error message: ValueError("'M' is no longer supported for offsets. Please use 'ME' instead.")
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two lists of three dates. With <code class="docutils literal notranslate"><span class="pre">MS</span></code> they are
+<code class="docutils literal notranslate"><span class="pre">2024-01-01</span></code>, <code class="docutils literal notranslate"><span class="pre">2024-02-01</span></code> and <code class="docutils literal notranslate"><span class="pre">2024-03-01</span></code>; with <code class="docutils literal notranslate"><span class="pre">ME</span></code> they are <code class="docutils literal notranslate"><span class="pre">2024-01-31</span></code>,
+<code class="docutils literal notranslate"><span class="pre">2024-02-29</span></code> and <code class="docutils literal notranslate"><span class="pre">2024-03-31</span></code> (2024 is a leap year). The last line starts with
+<code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">Invalid</span> <span class="pre">frequency:</span> <span class="pre">M</span></code> and says that <code class="docutils literal notranslate"><span class="pre">M</span></code> is no longer supported
+for offsets and that you should use <code class="docutils literal notranslate"><span class="pre">ME</span></code>. If you see no error, your pandas is
+older than 3 and the old code still works with a warning.</p>
+</section>
+<section id="step-6-make-a-missing-month-visible">
+<h2><span class="section-number">2.7. </span>Step 6: Make a missing month visible<a class="headerlink" href="#step-6-make-a-missing-month-visible" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We remove June 2019 from the monthly industrial production
+series, then put the month back as a <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+<p><strong>Why.</strong> If a month is missing and the index has no frequency, nothing shows
+it. Worse, <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code>, which means “the previous observation”, simply takes the
+row above, so July would be compared with May. <code class="docutils literal notranslate"><span class="pre">asfreq</span></code> reindexes the series
+to a regular calendar and inserts <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for every absent period, so the hole
+is visible and the next steps do not jump over it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">broken</span> <span class="o">=</span> <span class="n">ip</span><span class="p">[</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2019-06-01"</span><span class="p">))</span>  <span class="c1"># 2019 without June</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">broken</span><span class="p">),</span> <span class="n">broken</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span><span class="p">)</span>  <span class="c1"># 11 observations, no frequency</span>
+<span class="n">regular</span> <span class="o">=</span> <span class="n">broken</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>  <span class="c1"># back on a regular monthly calendar</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">regular</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>  <span class="c1"># the June gap is now a NaN</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>11 None
+1
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">11</span> <span class="pre">None</span></code> (eleven months, no frequency), then
+<code class="docutils literal notranslate"><span class="pre">1</span></code>: after <code class="docutils literal notranslate"><span class="pre">asfreq(&quot;MS&quot;)</span></code> the series has one <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, June.</p>
+<p>The next cell shows what the gap does to <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code>, which gives each month the
+value of the month before.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># On the broken series, the "previous month" of July is May.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">broken</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="s2">"2019-07-01"</span><span class="p">]</span> <span class="o">==</span> <span class="n">broken</span><span class="p">[</span><span class="s2">"2019-05-01"</span><span class="p">])</span>  <span class="c1"># True</span>
+<span class="c1"># On the regular series, July correctly sees the missing June.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">regular</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="s2">"2019-07-01"</span><span class="p">]))</span>  <span class="c1"># True</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two lines, <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code>. The first says that
+on the broken series July took May’s value as its “previous month”. The second
+says that on the regular series July sees the missing June, as <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+</section>
+<section id="step-7-handle-business-days-and-holidays">
+<h2><span class="section-number">2.8. </span>Step 7: Handle business days and holidays<a class="headerlink" href="#step-7-handle-business-days-and-holidays" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We print the Brent oil price around Christmas 2024, count the
+gaps, and build the list of US business days of January 2025.</p>
+<p><strong>Why.</strong> Daily market data skip weekends and are <code class="docutils literal notranslate"><span class="pre">NaN</span></code> on holidays. You must
+decide what a holiday means: “no observation” (drop it) or “the price did not
+change” (carry the last price forward). pandas can build a calendar of business
+days, taking holidays into account, so that your own calendars are explicit.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">brent</span><span class="p">[</span><span class="s2">"2024-12-20"</span><span class="p">:</span><span class="s2">"2025-01-03"</span><span class="p">]</span>  <span class="c1"># two weeks around the holidays</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>  <span class="c1"># NaN on Christmas, Boxing Day and New Year's Day</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"holidays in the window"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2024-12-20    73.19
+2024-12-23    72.12
+2024-12-24    73.50
+2024-12-25      NaN
+2024-12-26      NaN
+2024-12-27    73.77
+2024-12-30    74.24
+2024-12-31    74.58
+2025-01-01      NaN
+2025-01-02    76.14
+2025-01-03    76.72
+Name: DCOILBRENTEU, dtype: float64
+3 holidays in the window
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Eleven daily values from 2024-12-20 to
+2025-01-03. The weekend days (21, 22, 28 and 29 December) are not in the table at all. Three weekdays are <code class="docutils literal notranslate"><span class="pre">NaN</span></code>: 25 December, 26 December and
+1 January. The last line says <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">holidays</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">window</span></code>. Not all of them are
+US federal holidays: 26 December (Boxing Day) is a public holiday in the United
+Kingdom. Exercise 2 asks what this says about where the Brent price is set.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pandas.tseries.holiday</span><span class="w"> </span><span class="kn">import</span> <span class="n">USFederalHolidayCalendar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.tseries.offsets</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomBusinessDay</span>
+
+<span class="c1"># A business day that skips weekends and US federal holidays.</span>
+<span class="n">us_bday</span> <span class="o">=</span> <span class="n">CustomBusinessDay</span><span class="p">(</span><span class="n">calendar</span><span class="o">=</span><span class="n">USFederalHolidayCalendar</span><span class="p">())</span>
+<span class="n">trading_days</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2025-01-01"</span><span class="p">,</span> <span class="s2">"2025-01-31"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">us_bday</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">trading_days</span><span class="p">),</span> <span class="s2">"US federal business days in January 2025"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>21 US federal business days in January 2025
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">21</span> <span class="pre">US</span> <span class="pre">federal</span> <span class="pre">business</span> <span class="pre">days</span> <span class="pre">in</span> <span class="pre">January</span> <span class="pre">2025</span></code>.
+January 2025 has 23 weekdays; the calendar removes 1 January (New Year’s Day)
+and 20 January (Martin Luther King Jr. Day).</p>
+</section>
+<section id="step-8-work-with-fiscal-years">
+<h2><span class="section-number">2.9. </span>Step 8: Work with fiscal years<a class="headerlink" href="#step-8-work-with-fiscal-years" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We map four months onto fiscal years that end in June, and find
+the fiscal quarter of August 2024.</p>
+<p><strong>Why.</strong> Governments and many firms run a <em>fiscal year</em> that does not follow
+the calendar. A fiscal year ending in June is the period alias <code class="docutils literal notranslate"><span class="pre">Y-JUN</span></code>. Its
+label is the calendar year in which it <strong>ends</strong>: July 2024 is the first month of
+fiscal year 2025. Getting this label wrong shifts a whole year of data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">months</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="s2">"2024-05"</span><span class="p">,</span> <span class="s2">"2024-08"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<span class="c1"># Which fiscal year (ending in June) does each month belong to?</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">months</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"Y-JUN"</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">months</span><span class="p">))</span>
+<span class="c1"># The fiscal quarter of August 2024, for a fiscal year ending in June.</span>
+<span class="n">fq</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="s2">"2024-08"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"Q-JUN"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fq</span><span class="p">,</span> <span class="s2">"fiscal year"</span><span class="p">,</span> <span class="n">fq</span><span class="o">.</span><span class="n">qyear</span><span class="p">,</span> <span class="s2">"quarter"</span><span class="p">,</span> <span class="n">fq</span><span class="o">.</span><span class="n">quarter</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024-05    2024
+2024-06    2024
+2024-07    2025
+2024-08    2025
+Freq: M, dtype: period[Y-JUN]
+2025Q1 fiscal year 2025 quarter 1
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table in which May and June 2024 belong to fiscal
+year <code class="docutils literal notranslate"><span class="pre">2024</span></code> and July and August 2024 to <code class="docutils literal notranslate"><span class="pre">2025</span></code>: the year switches in July. The last line
+is <code class="docutils literal notranslate"><span class="pre">2025Q1</span> <span class="pre">fiscal</span> <span class="pre">year</span> <span class="pre">2025</span> <span class="pre">quarter</span> <span class="pre">1</span></code>: August 2024 is in the first
+fiscal quarter of fiscal year 2025 (July to September).</p>
+</section>
+<section id="step-9-select-a-stretch-of-dates">
+<h2><span class="section-number">2.10. </span>Step 9: Select a stretch of dates<a class="headerlink" href="#step-9-select-a-stretch-of-dates" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We pick the quarters of 2008 and 2009 from the timestamp series,
+and the four quarters of 2020 from the period series.</p>
+<p><strong>Why.</strong> <em>Slicing</em> means selecting a range of rows by their labels. On a date
+index you can slice with plain strings: <code class="docutils literal notranslate"><span class="pre">&quot;2008&quot;:&quot;2009&quot;</span></code> means “from the start of
+2008 to the end of 2009”, including both ends. This is called partial-string
+indexing. On a <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code> the same works with <code class="docutils literal notranslate"><span class="pre">.loc</span></code> and period labels.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="p">[</span><span class="s2">"2008"</span><span class="p">:</span><span class="s2">"2009"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># partial-string indexing, both ends included</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_q</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020Q1"</span><span class="p">:</span><span class="s2">"2020Q4"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># the same idea on a PeriodIndex</span>
+<span class="n">recent</span> <span class="o">=</span> <span class="n">gdp</span><span class="p">[</span><span class="n">gdp</span><span class="o">.</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="s2">"2015"</span><span class="p">]</span>  <span class="c1"># a condition on the dates also works</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2008-01-01    16843.0
+2008-04-01    16943.0
+2008-07-01    16854.0
+2008-10-01    16485.0
+2009-01-01    16298.0
+2009-04-01    16269.0
+2009-07-01    16326.0
+2009-10-01    16503.0
+Name: GDPC1, dtype: float64
+date
+2020Q1    20709.0
+2020Q2    19078.0
+2020Q3    20559.0
+2020Q4    20792.0
+Freq: Q-DEC, Name: GDPC1, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> First eight quarters, 2008-01-01 to 2009-10-01, with real
+GDP falling from 16943 (2008Q2) to a low of 16269 (2009Q2) before rising again. Then four rows labelled
+<code class="docutils literal notranslate"><span class="pre">2020Q1</span></code> to <code class="docutils literal notranslate"><span class="pre">2020Q4</span></code>: 20709, 19078 (the pandemic collapse in the second quarter),
+20559 and 20792. The last line, <code class="docutils literal notranslate"><span class="pre">recent</span></code>, selects with a condition and prints
+nothing.</p>
+</section>
+<section id="step-10-merge-sources-that-stamp-their-dates-differently">
+<h2><span class="section-number">2.11. </span>Step 10: Merge sources that stamp their dates differently<a class="headerlink" href="#step-10-merge-sources-that-stamp-their-dates-differently" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take two monthly series for 2024, shift the dates of one to
+the last day of the month, and try to join them twice: on timestamps, then on
+periods.</p>
+<p><strong>Why.</strong> A typical failure: one source stamps a month on its first day, another
+on its last. A join on timestamps then finds no common date and <em>silently</em>
+returns nothing. No error appears. Converting both to monthly periods first
+solves it, because a period ignores the day.</p>
+<p>In the cell, <code class="docutils literal notranslate"><span class="pre">a</span></code> is the unemployment rate (<code class="docutils literal notranslate"><span class="pre">UNRATE</span></code>, stamped on the first day
+of each month) and <code class="docutils literal notranslate"><span class="pre">b</span></code> is payroll employment (<code class="docutils literal notranslate"><span class="pre">PAYEMS</span></code>), whose dates we move to
+the last day of the month to imitate a source with another convention.
+<code class="docutils literal notranslate"><span class="pre">join=&quot;inner&quot;</span></code> keeps only the dates present in both series, and <code class="docutils literal notranslate"><span class="pre">.shape</span></code> gives
+the number of rows and columns of the result.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)[</span><span class="s2">"2024"</span><span class="p">]</span>  <span class="c1"># dates 2024-01-01, 2024-02-01, ...</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">)[</span><span class="s2">"2024"</span><span class="p">]</span>
+<span class="n">b</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># dates 2024-01-31, 2024-02-29, ...</span>
+<span class="c1"># Join on timestamps: no date is in both series.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (0, 2): no overlap!</span>
+
+<span class="c1"># Join on monthly periods: both stamps become the same month.</span>
+<span class="n">merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (12, 2)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0, 2)
+(12, 2)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">2)</span></code>: no rows and two columns, the empty
+result of the join on timestamps, with no warning. Then <code class="docutils literal notranslate"><span class="pre">(12,</span> <span class="pre">2)</span></code>: twelve months
+and two series, once both are converted to periods. Convert to periods when you
+load a file and the problem disappears.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">2.12. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<p>These are the date mistakes beginners meet most often. Each one comes with a
+short cell that you can run.</p>
+<p><strong>1. Day first or month first.</strong> The text <code class="docutils literal notranslate"><span class="pre">01/02/2024</span></code> is 2 January in the
+United States and 1 February in most of Europe. pandas assumes the American
+reading unless you say otherwise: pass <code class="docutils literal notranslate"><span class="pre">dayfirst=True</span></code> or
+<code class="docutils literal notranslate"><span class="pre">format=&quot;%d/%m/%Y&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="s2">"01/02/2024"</span><span class="p">))</span>  <span class="c1"># read as month first: 2 January</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="s2">"01/02/2024"</span><span class="p">,</span> <span class="n">dayfirst</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># read as day first: 1 February</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="s2">"01/02/2024"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%d</span><span class="s2">/%m/%Y"</span><span class="p">))</span>  <span class="c1"># the same, fully explicit</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024-01-02 00:00:00
+2024-02-01 00:00:00
+2024-02-01 00:00:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">2024-01-02</span></code>, then <code class="docutils literal notranslate"><span class="pre">2024-02-01</span></code> twice.</p>
+<p><strong>2. Spreadsheet period codes.</strong> Dates written as <code class="docutils literal notranslate"><span class="pre">2024Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">2024M01</span></code> or
+<code class="docutils literal notranslate"><span class="pre">2024-W05</span></code> are not ordinary dates. Parse quarters with
+<code class="docutils literal notranslate"><span class="pre">pd.PeriodIndex(...,</span> <span class="pre">freq=&quot;Q&quot;)</span></code>. For months, first change the string
+(<code class="docutils literal notranslate"><span class="pre">s.str.replace(&quot;M&quot;,</span> <span class="pre">&quot;-&quot;)</span></code>) and then parse. For a week code, name the year, the
+week and a weekday in the format string (here Monday, <code class="docutils literal notranslate"><span class="pre">1</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">PeriodIndex</span><span class="p">([</span><span class="s2">"2024Q1"</span><span class="p">,</span> <span class="s2">"2024Q3"</span><span class="p">],</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"Q"</span><span class="p">))</span>
+<span class="n">months_text</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"2024M01"</span><span class="p">,</span> <span class="s2">"2024M02"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">PeriodIndex</span><span class="p">(</span><span class="n">months_text</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="s2">"2024-W05-1"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%G</span><span class="s2">-W%V-</span><span class="si">%u</span><span class="s2">"</span><span class="p">))</span>  <span class="c1"># Monday of ISO week 5</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PeriodIndex(['2024Q1', '2024Q3'], dtype='period[Q-DEC]')
+PeriodIndex(['2024-01', '2024-02'], dtype='period[M]')
+2024-01-29 00:00:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should see a quarterly <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code> (<code class="docutils literal notranslate"><span class="pre">2024Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">2024Q3</span></code>), a monthly one
+(<code class="docutils literal notranslate"><span class="pre">2024-01</span></code>, <code class="docutils literal notranslate"><span class="pre">2024-02</span></code>) and the date <code class="docutils literal notranslate"><span class="pre">2024-01-29</span></code>, the Monday of week 5 of 2024.</p>
+<p><strong>3. A dropped row hides in <code class="docutils literal notranslate"><span class="pre">pct_change</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">pct_change</span></code> compares each value
+with the previous <em>row</em>. If a row has been dropped, it compares across the gap.
+Call <code class="docutils literal notranslate"><span class="pre">.asfreq(...)</span></code> first, as in Step 6, so that the gap produces a <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># On the broken series, July is compared with May (two months apart).</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">broken</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="s2">"2019-07-01"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="c1"># On the regular series, July is compared with June, which is missing.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">regular</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="s2">"2019-07-01"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-0.0044
+nan
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">-0.0044</span></code> and then <code class="docutils literal notranslate"><span class="pre">nan</span></code>. The first number looks like a
+normal monthly change but is a two-month change. The second is honest: June is
+missing, so July has nothing to compare with.</p>
+<p><strong>4. Time zones.</strong> They only matter for data observed within the day. Attach a
+zone once (<code class="docutils literal notranslate"><span class="pre">tz_localize(&quot;Europe/Lisbon&quot;)</span></code>), convert it when needed
+(<code class="docutils literal notranslate"><span class="pre">tz_convert</span></code>), and never mix timestamps with and without a zone.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2024-06-01 12:00"</span><span class="p">)</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"Europe/Lisbon"</span><span class="p">)</span>  <span class="c1"># local noon</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">))</span>  <span class="c1"># the same instant on the UTC clock</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024-06-01 12:00:00+01:00 = 2024-06-01 11:00:00+00:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">2024-06-01</span> <span class="pre">12:00:00+01:00</span> <span class="pre">=</span> <span class="pre">2024-06-01</span> <span class="pre">11:00:00+00:00</span></code>:
+Lisbon is one hour ahead of UTC in summer, and the two are the same instant.</p>
+</section>
+<section id="summary">
+<h2><span class="section-number">2.13. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Use a <strong><code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code></strong> for economic data that describe a span (a month,
+a quarter, a year). Use a <strong><code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code></strong> for data observed at an
+instant (daily prices, tick data).</p></li>
+<li><p>Make the frequency <strong>explicit</strong> (<code class="docutils literal notranslate"><span class="pre">.asfreq</span></code>, <code class="docutils literal notranslate"><span class="pre">.to_period</span></code>). An index with
+<code class="docutils literal notranslate"><span class="pre">freq=None</span></code> hides gaps.</p></li>
+<li><p>Merge sources on <strong>periods</strong>, never on raw timestamps.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">2.14. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread and gives a hint.</p>
+<ol class="arabic simple">
+<li><p>Convert industrial production (<code class="docutils literal notranslate"><span class="pre">INDPRO</span></code>) to a monthly <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code>. Using period slicing, find the highest month in 2007–2008 and the lowest month in 2009, and compute the percentage fall between them. <em>(Steps 3 and 9. Hint: <code class="docutils literal notranslate"><span class="pre">.to_period(&quot;M&quot;)</span></code>, then <code class="docutils literal notranslate"><span class="pre">.loc[&quot;2007&quot;:&quot;2008&quot;].idxmax()</span></code> and <code class="docutils literal notranslate"><span class="pre">.min()</span></code>; the fall is <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">*</span> <span class="pre">(low</span> <span class="pre">/</span> <span class="pre">high</span> <span class="pre">-</span> <span class="pre">1)</span></code>.)</em></p></li>
+<li><p>Count the missing values of daily Brent (<code class="docutils literal notranslate"><span class="pre">DCOILBRENTEU</span></code>) in each year from 2015 to 2024, and check which of the missing dates are US federal holidays (<code class="docutils literal notranslate"><span class="pre">USFederalHolidayCalendar</span></code>). What do the remaining dates have in common, and what does that tell you about where the price is set? <em>(Step 7. Hint: <code class="docutils literal notranslate"><span class="pre">brent.isna().groupby(brent.index.year).sum()</span></code>, and <code class="docutils literal notranslate"><span class="pre">USFederalHolidayCalendar().holidays(start,</span> <span class="pre">end)</span></code> lists the holidays.)</em></p></li>
+<li><p>Restamp nominal GDP (<code class="docutils literal notranslate"><span class="pre">GDP</span></code>) on the last day of each quarter, as many national sources do, and join it with real GDP (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>) first on timestamps and then on quarterly periods. With the join that works, compute the implicit deflator 100 × <code class="docutils literal notranslate"><span class="pre">GDP</span></code> / <code class="docutils literal notranslate"><span class="pre">GDPC1</span></code> for 2015–2025 and compare it with <code class="docutils literal notranslate"><span class="pre">GDPDEF</span></code>. <em>(Steps 3 and 10. Hint: move the dates with <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">pd.offsets.QuarterEnd(0)</span></code>, as Step 10 does with <code class="docutils literal notranslate"><span class="pre">MonthEnd(0)</span></code>.)</em></p></li>
+<li><p>Convert weekly initial claims (<code class="docutils literal notranslate"><span class="pre">ICSA</span></code>, weeks ending Saturday) to a <code class="docutils literal notranslate"><span class="pre">W-SAT</span></code> <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code> and list the weeks of 2025 that straddle two months. What does <code class="docutils literal notranslate"><span class="pre">.asfreq(&quot;M&quot;)</span></code> return for such a week, and is that a sound basis for building monthly totals? <em>(Steps 3 and 5. Hint: <code class="docutils literal notranslate"><span class="pre">.to_period(&quot;W-SAT&quot;)</span></code>; compare <code class="docutils literal notranslate"><span class="pre">start_time.month</span></code> with <code class="docutils literal notranslate"><span class="pre">end_time.month</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../12/data-extraction-reproducibility.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Data extraction and reproducibility</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../02/transformations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">3. </span>Transformations: logs, growth rates, indices, deflators</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">2.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-three-series-and-look-at-their-dates">2.2. Step 1: Load three series and look at their dates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-declare-the-frequency">2.3. Step 2: Declare the frequency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-switch-between-timestamps-and-periods">2.4. Step 3: Switch between timestamps and periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-do-arithmetic-with-periods">2.5. Step 4: Do arithmetic with periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-learn-the-frequency-codes">2.6. Step 5: Learn the frequency codes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-make-a-missing-month-visible">2.7. Step 6: Make a missing month visible</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-handle-business-days-and-holidays">2.8. Step 7: Handle business days and holidays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-work-with-fiscal-years">2.9. Step 8: Work with fiscal years</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-select-a-stretch-of-dates">2.10. Step 9: Select a stretch of dates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-merge-sources-that-stamp-their-dates-differently">2.11. Step 10: Merge sources that stamp their dates differently</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">2.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.14. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

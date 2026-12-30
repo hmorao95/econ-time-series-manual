@@ -1,0 +1,1157 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10. Diagnostics: stationarity, autocorrelation, outliers &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/09/diagnostics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="11. Crisis dummies and recession bands: Portugal" href="../10/crisis-dummies.html" />
+    <link rel="prev" title="9. Business cycles: turning points and stylized facts" href="../08/business-cycles.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/09/diagnostics.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/09/diagnostics.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/09/diagnostics.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Diagnostics: stationarity, autocorrelation, outliers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">10.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-series">10.2. Step 1: Load the series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-write-a-function-that-runs-two-stationarity-tests">10.3. Step 2: Write a function that runs two stationarity tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-run-the-tests-and-read-the-verdicts">10.4. Step 3: Run the tests and read the verdicts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-check-whether-a-structural-break-changes-the-answer">10.5. Step 4: Check whether a structural break changes the answer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-look-at-the-autocorrelations">10.6. Step 5: Look at the autocorrelations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-test-whether-a-series-is-white-noise">10.7. Step 6: Test whether a series is white noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-flag-outliers-with-a-robust-rule">10.8. Step 7: Flag outliers with a robust rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-decide-what-to-do-with-outliers">10.9. Step 8: Decide what to do with outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">10.10. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">10.11. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">10.12. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diagnostics-stationarity-autocorrelation-outliers">
+<h1><span class="section-number">10. </span>Diagnostics: stationarity, autocorrelation, outliers<a class="headerlink" href="#diagnostics-stationarity-autocorrelation-outliers" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Before you fit a model, a few quick checks save a lot of trouble. Is the
+series <em>stationary</em>, that is, does it keep the same average, spread and
+pattern of persistence over time? If not, which transformation makes it so?
+How much does today’s value depend on the past? Are there extreme values
+that will drive the results?</p>
+<p>You will work through eight steps:</p>
+<ol class="arabic simple">
+<li><p>load the series used in the chapter;</p></li>
+<li><p>write a function that runs two stationarity tests together;</p></li>
+<li><p>run it and read the verdicts;</p></li>
+<li><p>check whether a structural break changes the answer;</p></li>
+<li><p>look at autocorrelations;</p></li>
+<li><p>test whether a series is white noise;</p></li>
+<li><p>flag outliers with a robust rule;</p></li>
+<li><p>decide what to do with them.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">10.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 1 explains how to install the packages and how to
+run a notebook. Chapter 3 (transformations) explains logarithms, growth rates
+and differences, which are used throughout. The chapter runs offline: the
+series are bundled with the toolkit.</p>
+<p><strong>How to run it.</strong> Run the cells in order, from the top, with <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>.
+Each cell uses variables made by the cells above it. For installation problems
+and general errors, see chapter 1.</p>
+<p><strong>If something goes wrong.</strong> In this chapter, three problems are likely:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'dy'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">claims</span></code>): you skipped a
+cell. Run the cells above it again, in order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MissingDataError:</span> <span class="pre">exog</span> <span class="pre">contains</span> <span class="pre">inf</span> <span class="pre">or</span> <span class="pre">nans</span></code>, or <code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">cannot</span> <span class="pre">convert</span> <span class="pre">float</span> <span class="pre">NaN</span> <span class="pre">to</span> <span class="pre">integer</span></code>: you passed a series with a missing value to a test.
+Taking a difference or a percentage change always leaves the first value
+missing. Add <code class="docutils literal notranslate"><span class="pre">.dropna()</span></code>, as Step 1 does for <code class="docutils literal notranslate"><span class="pre">dy</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InterpolationWarning:</span> <span class="pre">The</span> <span class="pre">test</span> <span class="pre">statistic</span> <span class="pre">is</span> <span class="pre">outside</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">range</span> <span class="pre">of</span> <span class="pre">p-values</span> <span class="pre">available</span></code>: this is a warning, not an error. It appears when you call <code class="docutils literal notranslate"><span class="pre">kpss</span></code>
+yourself. It means that the p-value is at most 0.01 or at least 0.10 (see
+Step 3). The function of Step 2 hides it for you.</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-series">
+<h2><span class="section-number">10.2. </span>Step 1: Load the series<a class="headerlink" href="#step-1-load-the-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load US real GDP (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>, quarterly), take 100 times its
+logarithm and keep the data up to 2019. We call this <code class="docutils literal notranslate"><span class="pre">y</span></code>. We take its
+quarter-on-quarter difference, <code class="docutils literal notranslate"><span class="pre">dy</span></code>, which is the GDP growth rate. We also
+load the unemployment rate (<code class="docutils literal notranslate"><span class="pre">UNRATE</span></code>, monthly, in percent) up to 2019.</p>
+<p><strong>Why.</strong> Log GDP rises over time, so its average is not constant: it is the
+typical <em>trending</em> series. Its difference is the growth rate, in percent per
+quarter (a log difference is close to a percentage change). The unemployment
+rate does not trend, but it is very persistent. These three series, with
+different behaviour, will show what the tests can and cannot tell us. We stop
+in 2019 because 2020 is so extreme that it distorts the tests (see
+“Pitfalls”). <code class="docutils literal notranslate"><span class="pre">.dropna()</span></code> removes the first growth value, which is missing
+because there is nothing to subtract from.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span><span class="p">,</span> <span class="n">kpss</span><span class="p">,</span> <span class="n">zivot_andrews</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tools.sm_exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InterpolationWarning</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="c1"># 100 x log of real GDP, up to 2019</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">))</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">]</span>
+<span class="c1"># Quarterly growth: the difference of the log (drop the first, missing value)</span>
+<span class="n">dy</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="c1"># Unemployment rate in percent, monthly, up to 2019</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">]</span>
+
+<span class="c1"># A first look at the three series</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"log GDP: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> quarters, </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GDP growth: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dy</span><span class="p">)</span><span class="si">}</span><span class="s2"> quarters, mean </span><span class="si">{</span><span class="n">dy</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, standard deviation </span><span class="si">{</span><span class="n">dy</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unemployment: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, </span><span class="si">{</span><span class="n">u</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">u</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">, range </span><span class="si">{</span><span class="n">u</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">u</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>log GDP: 292 quarters, 1947-01 to 2019-10
+GDP growth: 291 quarters, mean 0.78, standard deviation 0.93
+unemployment: 864 months, 1948-01 to 2019-12, range 2.5 to 10.8
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Three lines. Log GDP has 292 quarters, from 1947-01 to 2019-10 (the dates show the first
+month of each quarter, so 2019-10 is the fourth quarter of 2019). GDP growth has
+291 values, with a mean of 0.78 percent per quarter and a standard deviation of 0.93.
+The unemployment rate has 864 months, from January 1948 to December 2019, and
+runs from 2.5 to 10.8 percent.</p>
+</section>
+<section id="step-2-write-a-function-that-runs-two-stationarity-tests">
+<h2><span class="section-number">10.3. </span>Step 2: Write a function that runs two stationarity tests<a class="headerlink" href="#step-2-write-a-function-that-runs-two-stationarity-tests" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define <code class="docutils literal notranslate"><span class="pre">unit_root_table</span></code>, a function that runs two tests on
+each series it receives and gives a joint verdict. Defining it prints nothing.</p>
+<p><strong>Why.</strong> A series with a <em>unit root</em> is one whose shocks never fade: after a
+rise, it does not come back, so it wanders without a fixed average (log GDP is
+the usual example). A <em>stationary</em> series is pulled back to a stable average.
+The distinction matters: regressions between wandering series can show strong
+relations that are not real.</p>
+<p>There are two tests, with opposite starting assumptions (<em>null hypotheses</em>):</p>
+<ul class="simple">
+<li><p>the <em>ADF</em> test (augmented Dickey-Fuller) starts from “the series has a unit
+root”. A small p-value (below 0.05) rejects that, which is evidence of stationarity;</p></li>
+<li><p>the <em>KPSS</em> test (Kwiatkowski, Phillips, Schmidt and Shin) starts from “the
+series is stationary”. A small p-value rejects that, which is evidence of a unit root.</p></li>
+</ul>
+<p>The <em>p-value</em> is the probability of seeing data at least this extreme if the
+starting assumption were true. We use both tests because each one alone is
+weak. The function says “stationary” when ADF rejects and KPSS does not, “unit
+root” when KPSS rejects and ADF does not, and “unclear” otherwise (both reject, or
+neither does).</p>
+<p>The argument <code class="docutils literal notranslate"><span class="pre">regression</span></code> says what the series is allowed to do under the
+alternative: <code class="docutils literal notranslate"><span class="pre">&quot;c&quot;</span></code> is a constant average, <code class="docutils literal notranslate"><span class="pre">&quot;ct&quot;</span></code> is a constant plus a linear trend.
+Use <code class="docutils literal notranslate"><span class="pre">&quot;ct&quot;</span></code> for a series that trends, such as log GDP. The settings <code class="docutils literal notranslate"><span class="pre">autolag=&quot;AIC&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">nlags=&quot;auto&quot;</span></code> choose the number of lags automatically.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">unit_root_table</span><span class="p">(</span><span class="n">series</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""ADF and KPSS p-values; `regression` is 'ct' (trend) or 'c' (constant)."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># one entry per series</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">reg</span><span class="p">)</span> <span class="ow">in</span> <span class="n">series</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="c1"># ADF test: the null hypothesis is a unit root</span>
+        <span class="n">adf_p</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">regression</span><span class="o">=</span><span class="n">reg</span><span class="p">,</span> <span class="n">autolag</span><span class="o">=</span><span class="s2">"AIC"</span><span class="p">,</span> <span class="n">result_object</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">pvalue</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>  <span class="c1"># KPSS p-values are bounded</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">InterpolationWarning</span><span class="p">)</span>
+            <span class="c1"># KPSS test: the null hypothesis is stationarity</span>
+            <span class="n">kpss_p</span> <span class="o">=</span> <span class="n">kpss</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">regression</span><span class="o">=</span><span class="n">reg</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">result_object</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">pvalue</span>
+        <span class="c1"># Combine the two p-values into one verdict, at the 5 percent level</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"stationary"</span>
+            <span class="k">if</span> <span class="n">adf_p</span> <span class="o">&lt;</span> <span class="mf">0.05</span> <span class="ow">and</span> <span class="n">kpss_p</span> <span class="o">&gt;</span> <span class="mf">0.05</span>
+            <span class="k">else</span> <span class="s2">"unit root"</span>
+            <span class="k">if</span> <span class="n">adf_p</span> <span class="o">&gt;</span> <span class="mf">0.05</span> <span class="ow">and</span> <span class="n">kpss_p</span> <span class="o">&lt;</span> <span class="mf">0.05</span>
+            <span class="k">else</span> <span class="s2">"unclear"</span>
+        <span class="p">)</span>
+        <span class="n">rows</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"ADF p (H0: unit root)"</span><span class="p">:</span> <span class="n">adf_p</span><span class="p">,</span>
+            <span class="s2">"KPSS p (H0: stationary)"</span><span class="p">:</span> <span class="n">kpss_p</span><span class="p">,</span>
+            <span class="s2">"verdict"</span><span class="p">:</span> <span class="n">verdict</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">infer_objects</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing is printed. A function was stored under the
+name <code class="docutils literal notranslate"><span class="pre">unit_root_table</span></code>, and the next step calls it.</p>
+</section>
+<section id="step-3-run-the-tests-and-read-the-verdicts">
+<h2><span class="section-number">10.4. </span>Step 3: Run the tests and read the verdicts<a class="headerlink" href="#step-3-run-the-tests-and-read-the-verdicts" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We call the function on three series: log GDP (with a trend),
+GDP growth, and the unemployment rate (both with a constant).</p>
+<p><strong>Why.</strong> Each series should give a different answer, and so illustrate how to
+read the table. We expect log GDP to wander (unit root) and its growth rate to
+be stationary. The unemployment rate is the hard case.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Call the function; each entry is: name -&gt; (series, 'c' or 'ct')</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">unit_root_table</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"log GDP (trend)"</span><span class="p">:</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s2">"ct"</span><span class="p">),</span>
+            <span class="s2">"GDP growth"</span><span class="p">:</span> <span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span>
+            <span class="s2">"unemployment rate"</span><span class="p">:</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                   ADF p (H0: unit root)  KPSS p (H0: stationary)     verdict
+log GDP (trend)                    0.627                    0.010   unit root
+GDP growth                         0.000                    0.071  stationary
+unemployment rate                  0.037                    0.033     unclear
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per series and three columns of results.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Series</p></th>
+<th class="head"><p>ADF p-value</p></th>
+<th class="head"><p>KPSS p-value</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>log GDP (trend)</p></td>
+<td><p>0.627</p></td>
+<td><p>0.010</p></td>
+<td><p>unit root</p></td>
+</tr>
+<tr class="row-odd"><td><p>GDP growth</p></td>
+<td><p>0.000</p></td>
+<td><p>0.071</p></td>
+<td><p>stationary</p></td>
+</tr>
+<tr class="row-even"><td><p>unemployment rate</p></td>
+<td><p>0.037</p></td>
+<td><p>0.033</p></td>
+<td><p>unclear</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">0.000</span></code> is a rounded value: the true p-value is below 0.0005.)</p>
+<p><strong>How to read it.</strong> Log GDP: ADF does not reject the unit root (0.627) and KPSS rejects stationarity (0.010),
+so the verdict is “unit root”. GDP growth: ADF rejects the unit root and KPSS does not
+reject stationarity, so it is “stationary”. Together these are the usual result for a
+trending macro series: the level wanders, the growth rate does not, so you work with growth rates.</p>
+<p>The unemployment rate is the typical “unclear” case. Both p-values are below 0.05: ADF
+rejects the unit root, and KPSS rejects stationarity. The rate is very persistent, but it is bounded
+(it cannot fall below zero or exceed 100 percent), so it is a near-unit-root process. For
+most macro work, treat it as stationary in levels, and check that your results
+survive when you use its first difference instead.</p>
+<p>KPSS p-values are tabulated only between 0.01 and 0.10. The 0.010 for log GDP is at that bound,
+so read it as “at most 0.01”. In the same way, a printed 0.100 would mean “at least 0.10”.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.diagnostics import unit_root_table
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-4-check-whether-a-structural-break-changes-the-answer">
+<h2><span class="section-number">10.5. </span>Step 4: Check whether a structural break changes the answer<a class="headerlink" href="#step-4-check-whether-a-structural-break-changes-the-answer" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We run the Zivot-Andrews test on log GDP.</p>
+<p><strong>Why.</strong> A <em>structural break</em> is a date at which the behaviour of a series
+changes, for example the trend becomes flatter. A break in the trend can make a
+stationary series look like it has a unit root, so ADF and KPSS can be fooled.
+Zivot and Andrews test the unit root against a <em>trend-stationary</em> alternative
+(stationary around a trend) that allows one break, and they choose the break
+date themselves. The test reports a statistic, a p-value, the break position, and critical
+values: the statistic must be <em>below</em> the critical value to reject the unit root.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># "ct": the break may change both the level and the trend; bp is the break position</span>
+<span class="n">stat</span><span class="p">,</span> <span class="n">pval</span><span class="p">,</span> <span class="n">crit</span><span class="p">,</span> <span class="n">lags</span><span class="p">,</span> <span class="n">bp</span> <span class="o">=</span> <span class="n">zivot_andrews</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">regression</span><span class="o">=</span><span class="s2">"ct"</span><span class="p">,</span> <span class="n">autolag</span><span class="o">=</span><span class="s2">"AIC"</span><span class="p">)</span>
+<span class="c1"># 5 percent critical value: reject the unit root only if the statistic is below it</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"5</span><span class="si">% c</span><span class="s2">ritical value:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">crit</span><span class="p">[</span><span class="s2">"5%"</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ZA stat </span><span class="si">{</span><span class="n">stat</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, p = </span><span class="si">{</span><span class="n">pval</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, break at </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">bp</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5% critical value: -5.07
+ZA stat -3.83, p = 0.62, break at 1997-01
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two lines. The 5 percent critical value is -5.07. The statistic is -3.83, which is
+not below it, and the p-value is 0.62, so the unit root is not rejected. The test places the most likely
+break at 1997-01 (the first quarter of 1997). So allowing for one break in the trend is not enough to make US
+log GDP trend-stationary: the “unit root” verdict of Step 3 is not just the effect of a break.</p>
+</section>
+<section id="step-5-look-at-the-autocorrelations">
+<h2><span class="section-number">10.6. </span>Step 5: Look at the autocorrelations<a class="headerlink" href="#step-5-look-at-the-autocorrelations" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We plot the autocorrelation function (ACF) and the partial
+autocorrelation function (PACF) of GDP growth, and print their first values.</p>
+<p><strong>Why.</strong> The <em>autocorrelation</em> at lag <em>k</em> is the correlation between the series
+and itself <em>k</em> periods earlier. It shows how persistent the series is. The
+<em>partial</em> autocorrelation at lag <em>k</em> is the same correlation after removing
+the effect of the lags in between, so it shows what lag <em>k</em> adds. The ACF
+shows persistence; the PACF suggests the order of an AR model (autoregression,
+a model in which today’s value depends on its own past values): an
+AR(1) has one PACF spike, an AR(2) two. The shaded band is an approximate
+95 percent range around zero: bars inside it are not distinguishable from zero.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Two plots side by side; lags=16 means up to 16 quarters back</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">graphics</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">plot_acf</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"ACF, GDP growth"</span><span class="p">)</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">graphics</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">plot_pacf</span><span class="p">(</span>  <span class="c1"># "ywm" is the Yule-Walker estimate of the PACF</span>
+    <span class="n">dy</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"PACF, GDP growth"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ywm"</span>
+<span class="p">)</span>
+
+<span class="c1"># The first lags as numbers, and the half-width of the band in the PACF plot</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ACF"</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">acf</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="s2">"PACF"</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">pacf</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ywm"</span><span class="p">)})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"band: +/-"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mf">1.96</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dy</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    ACF  PACF
+0  1.00  1.00
+1  0.36  0.36
+2  0.22  0.11
+3  0.01 -0.11
+4 -0.07 -0.07
+band: +/- 0.11
+</pre></div>
+</div>
+<img alt="../../_images/8a43cca844660eede685df6cf9b664f827f7153fd557ca6f4613788b0225a623.png" src="../../_images/8a43cca844660eede685df6cf9b664f827f7153fd557ca6f4613788b0225a623.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Two plots side by side, then a small table and the width of the band. In each plot the
+bar at lag 0 is 1, by construction. In the ACF (left), the bars at lag 1 and lag 2 (0.36
+and 0.22) are above the shaded band; from lag 3 on (0.01) they are mostly inside it. So GDP
+growth is positively persistent for about two quarters. In the PACF (right), the bar at
+lag 1 (0.36) is clearly outside the band, while the bars at lags 2 and 3 (0.11 and -0.11) sit on its
+edge, which is plus and minus 0.11 as the last line shows. A single clear spike suggests an AR(1) as a first
+model. A bar at lag 12, a long way back, leaves the band slightly; with 16 lags, one
+bar in twenty is expected to do so by chance.</p>
+</section>
+<section id="step-6-test-whether-a-series-is-white-noise">
+<h2><span class="section-number">10.7. </span>Step 6: Test whether a series is white noise<a class="headerlink" href="#step-6-test-whether-a-series-is-white-noise" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We apply the Ljung-Box test to GDP growth at 4 and 8 lags.</p>
+<p><strong>Why.</strong> <em>White noise</em> is a series with no pattern over time: no
+autocorrelation at any lag. The Ljung-Box test starts from that assumption. It
+combines the first <em>k</em> autocorrelations into one statistic (<code class="docutils literal notranslate"><span class="pre">lb_stat</span></code>) and gives a p-value
+(<code class="docutils literal notranslate"><span class="pre">lb_pvalue</span></code>). A small p-value means: there is some autocorrelation, so the
+series (or the model residuals, if you test those) is not white noise. In practice you apply it
+to a model’s residuals, hoping <em>not</em> to reject: if the residuals still have a
+pattern, the model has missed something.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Test the first 4 and the first 8 autocorrelations jointly</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">acorr_ljungbox</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">return_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   lb_stat  lb_pvalue
+4  53.8564        0.0
+8  59.7674        0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per number of lags. With 4 lags the statistic is 53.86, and with 8 lags it is 59.77. In
+both rows the p-value shows as 0.0, which means below 0.00005. The test rejects white noise: GDP
+growth has autocorrelation, as the ACF showed in Step 5.</p>
+</section>
+<section id="step-7-flag-outliers-with-a-robust-rule">
+<h2><span class="section-number">10.8. </span>Step 7: Flag outliers with a robust rule<a class="headerlink" href="#step-7-flag-outliers-with-a-robust-rule" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define a function that gives each point a robust z-score
+and flags points that are far from the typical value. We apply it to US weekly
+initial claims for unemployment insurance (<code class="docutils literal notranslate"><span class="pre">ICSA</span></code>), in logs, and look at 2020.</p>
+<p><strong>Why.</strong> An <em>outlier</em> is a value far from the rest. The usual z-score uses the
+mean and the standard deviation, but both are dragged by the very outliers we
+want to find. The <em>robust</em> version uses the <em>median</em> (the middle value) and the
+<em>MAD</em> (median absolute deviation: the median of the distances from the median),
+which a few extreme values hardly move. We compute them in a <em>rolling window</em>
+of 21 observations centred on each point, so the “typical value” follows the
+series. Multiplying the MAD by 1.4826 turns it into the equivalent of a standard
+deviation for normally distributed data. A point more than <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (4) such
+units from the rolling median is flagged.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">robust_outliers</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">21</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Flag points more than `threshold` robust SDs from the rolling median."""</span>
+    <span class="c1"># Rolling median: the "typical" value around each point</span>
+    <span class="n">med</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="n">window</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="c1"># Rolling median of the distances from that median (the MAD)</span>
+    <span class="n">mad</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">med</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="n">window</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="c1"># Distance from the median in robust standard deviations</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">med</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.4826</span> <span class="o">*</span> <span class="n">mad</span><span class="p">)</span>  <span class="c1"># 1.4826 * MAD = SD under normality</span>
+    <span class="k">return</span> <span class="n">z</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">threshold</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Weekly initial jobless claims; flag outliers in the log, where changes are proportional</span>
+<span class="n">claims</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"ICSA"</span><span class="p">)</span>
+<span class="n">flags</span> <span class="o">=</span> <span class="n">robust_outliers</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">claims</span><span class="p">))</span>
+<span class="c1"># Count the flags, and show the weeks around the start of the 2020 surge</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">flags</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"weeks flagged in total,"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">flags</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of them in 2020"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">claims</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020-03-07"</span><span class="p">:</span><span class="s2">"2020-04-04"</span><span class="p">]</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">flagged</span><span class="o">=</span><span class="n">flags</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">claims</span><span class="p">[</span><span class="n">flags</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>  <span class="c1"># the March-April 2020 surge</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>64 weeks flagged in total, 6 of them in 2020
+                 ICSA  flagged
+date                          
+2020-03-07   208000.0    False
+2020-03-14   273000.0    False
+2020-03-21  2914000.0    False
+2020-03-28  5946000.0     True
+2020-04-04  6137000.0     True
+date
+2020-03-28    5946000.0
+2020-04-04    6137000.0
+2020-04-11    4869000.0
+2020-04-18    4201000.0
+2020-04-25    3446000.0
+Name: ICSA, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> First line: 64 weeks are flagged in the whole sample, 6 of them in 2020. Then a table
+of the weeks around the start of the pandemic. Claims were 208,000 and 273,000 in
+the weeks of 7 and 14 March (not flagged), then 2,914,000, 5,946,000 and 6,137,000. Only
+the last two are flagged. The week of 21 March, with 2,914,000 claims (more than ten
+times the week before), is not flagged: the 21-week window around it already contains weeks of the surge, so
+the rule no longer sees it as unusual. A robust rule works as long as the extremes are a
+minority of the window. Last, the first five flagged weeks of 2020: from 28 March
+(5,946,000) to 25 April (3,446,000), the claims falling back after the peak.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.diagnostics import robust_outliers, winsorize
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-8-decide-what-to-do-with-outliers">
+<h2><span class="section-number">10.9. </span>Step 8: Decide what to do with outliers<a class="headerlink" href="#step-8-decide-what-to-do-with-outliers" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We clip GDP growth at its 1st and 99th percentiles, and build two
+dummy variables for 2020.</p>
+<p><strong>Why.</strong> First find out why the point is extreme, then choose one of three actions:</p>
+<ul class="simple">
+<li><p><strong>correct</strong> it, if it is a data error;</p></li>
+<li><p><strong>add a dummy</strong> if it is a genuine one-off (a strike, a hurricane, a lockdown): a
+<em>dummy variable</em> is a column that is 1 in the affected period and 0
+elsewhere, and it lets the regression explain that period separately;</p></li>
+<li><p><strong>winsorize</strong> if the extremes are just noise: replace every value below the
+1st percentile by the 1st percentile, and every value above the 99th percentile by the 99th (a
+<em>percentile</em> is the value below which that share of the data falls).</p></li>
+</ul>
+<p>Here we apply the second and third to GDP growth in 2020. For the dummies we
+use one per quarter, because the crash and the rebound have opposite signs,
+so a single 2020 dummy would absorb neither (chapter 11 explains this).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># GDP growth over the whole sample, including 2020</span>
+<span class="n">dy_full</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">))</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="c1"># The 1st and the 99th percentile of growth</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">dy_full</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">])</span>
+<span class="c1"># Winsorize: values outside [lo, hi] are replaced by lo or hi</span>
+<span class="n">dy_wins</span> <span class="o">=</span> <span class="n">dy_full</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"clipping limits: </span><span class="si">{</span><span class="n">lo</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">hi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">dy_full</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">dy_wins</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>clipping limits: -1.99 and 3.70
+[-1.33, -8.2, 7.48, 1.13] -&gt; [-1.33, -1.99, 3.7, 1.13]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># one pulse per quarter: the crash and the rebound have opposite signs,</span>
+<span class="c1"># so a single 2020Q2-Q3 dummy would absorb neither (chapter 11)</span>
+<span class="n">covid</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">dy_full</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020Q2"</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">])</span>
+<span class="n">covid</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020-04-01"</span><span class="p">,</span> <span class="s2">"2020Q2"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">covid</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020-07-01"</span><span class="p">,</span> <span class="s2">"2020Q3"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">covid</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            2020Q2  2020Q3
+date                      
+2020-01-01     0.0     0.0
+2020-04-01     1.0     0.0
+2020-07-01     0.0     1.0
+2020-10-01     0.0     0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> First the limits: growth below -1.99 or above 3.70 will be clipped. The four quarters of
+2020 had growth of -1.33, -8.20, 7.48 and 1.13 percent. After winsorizing they are -1.33, -1.99,
+3.70 and 1.13: only the second quarter (the lockdown crash) and the third (the rebound) change,
+because the other two lie between the limits. Then a table with four rows, one per quarter of
+2020. The column <code class="docutils literal notranslate"><span class="pre">2020Q2</span></code> is 1 on 2020-04-01 and 0 elsewhere, and <code class="docutils literal notranslate"><span class="pre">2020Q3</span></code> is 1 on 2020-07-01. These
+columns are not used further in this chapter; chapter 11 shows how to add them to a regression.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">10.10. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Adjusted data and ADF.</strong> Suppose you run ADF on a series that has already
+been seasonally adjusted (chapter 6). The adjustment filter itself makes the test say “unit root”
+too often (Ghysels and Perron, 1993). With unadjusted data, add seasonal dummies to the test regression
+instead.</p></li>
+<li><p><strong>The year 2020.</strong> If you run the tests on a sample that includes 2020, many
+series look stationary (a huge spike that returns to normal) or non-stationary (a
+jump in the level that stays). The verdict then reflects one event, not the
+behaviour of the series. This is why Step 1 stops in 2019.</p></li>
+<li><p><strong>“Fail to reject” is not “accept”.</strong> When ADF does not reject a unit root,
+it has not shown that there is one. With 60 years of quarterly data, ADF cannot tell a unit
+root from a root of 0.95, a series that does return to its average, only slowly.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">10.11. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Run <strong>ADF</strong> (null: unit root) and <strong>KPSS</strong> (null: stationary) together.
+Conclusions are strongest when they agree.</p></li>
+<li><p>Include a trend in the test when the series trends (log GDP); omit it
+for growth rates and rates (unemployment).</p></li>
+<li><p>Unit-root tests have low power in short samples and are fooled by
+structural breaks. Use economics as well as p-values.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">10.12. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Run ADF and KPSS on log CPI (<code class="docutils literal notranslate"><span class="pre">CPIAUCSL</span></code>, with trend), on monthly CPI inflation (constant) and on the Portuguese 10-year yield (<code class="docutils literal notranslate"><span class="pre">IRLTLT01PTM156N</span></code>, constant), all ending in 2019. Which verdicts are clear and which are “unclear”? <em>Reread Steps 1 to 3. Hint: build each series as in Step 1 (log, then difference for inflation), and call <code class="docutils literal notranslate"><span class="pre">unit_root_table</span></code> once with all three.</em></p></li>
+<li><p>Run Zivot-Andrews on log Portuguese real GDP (<code class="docutils literal notranslate"><span class="pre">CLVMNACSCAB1GQPT</span></code>, 1995–2019). Where does it place the break, does it reject the unit root, and does the date make economic sense? <em>Reread Step 4. Hint: compare the statistic with the 5% critical value, not only the p-value, and convert the position <code class="docutils literal notranslate"><span class="pre">bp</span></code> into a date with <code class="docutils literal notranslate"><span class="pre">index[bp]</span></code>.</em></p></li>
+<li><p>Fit an AR(1) to quarterly US GDP growth (1947–2019) and apply the Ljung-Box test to its residuals at lags 4 and 8. Is one lag enough? Compare with what the PACF of GDP growth suggests. <em>Reread Steps 5 and 6. Hint: <code class="docutils literal notranslate"><span class="pre">sm.tsa.AutoReg(dy.to_numpy(),</span> <span class="pre">lags=1).fit().resid</span></code> gives the residuals; a large p-value means no pattern is left.</em></p></li>
+<li><p>Repeat the ADF and KPSS tests on the US unemployment rate over 1948 to the end of the sample instead of 1948–2019. Does including 2020 change the verdict, and in which direction would you expect a large, quickly reversed spike to push each test? <em>Reread Step 3 and the pitfall on 2020. Hint: remove <code class="docutils literal notranslate"><span class="pre">.loc[:&quot;2019&quot;]</span></code> when you load <code class="docutils literal notranslate"><span class="pre">UNRATE</span></code>.</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/09"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../08/business-cycles.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Business cycles: turning points and stylized facts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../10/crisis-dummies.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">11. </span>Crisis dummies and recession bands: Portugal</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">10.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-series">10.2. Step 1: Load the series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-write-a-function-that-runs-two-stationarity-tests">10.3. Step 2: Write a function that runs two stationarity tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-run-the-tests-and-read-the-verdicts">10.4. Step 3: Run the tests and read the verdicts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-check-whether-a-structural-break-changes-the-answer">10.5. Step 4: Check whether a structural break changes the answer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-look-at-the-autocorrelations">10.6. Step 5: Look at the autocorrelations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-test-whether-a-series-is-white-noise">10.7. Step 6: Test whether a series is white noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-flag-outliers-with-a-robust-rule">10.8. Step 7: Flag outliers with a robust rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-decide-what-to-do-with-outliers">10.9. Step 8: Decide what to do with outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">10.10. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">10.11. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">10.12. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

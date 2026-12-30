@@ -1,0 +1,1580 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9. Business cycles: turning points and stylized facts &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/08/business-cycles';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="10. Diagnostics: stationarity, autocorrelation, outliers" href="../09/diagnostics.html" />
+    <link rel="prev" title="8. Rolling windows, smoothing, lags and leads" href="../07/rolling-smoothing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/08/business-cycles.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/08/business-cycles.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/08/business-cycles.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Business cycles: turning points and stylized facts</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">9.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-us-real-gdp-and-the-recession-record">9.2. Step 1: Load US real GDP and the recession record</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-write-a-function-that-finds-turning-points">9.3. Step 2: Write a function that finds turning points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-date-the-us-cycle-and-compare-it-with-the-nber-s">9.4. Step 3: Date the US cycle and compare it with the NBER’s</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-expansions-and-contractions">9.5. Step 4: Measure expansions and contractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-draw-the-cycle">9.6. Step 5: Draw the cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-extract-the-cycle-of-five-variables">9.7. Step 6: Extract the cycle of five variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-compute-the-stylized-facts">9.8. Step 7: Compute the stylized facts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-write-robust-measures-of-asymmetry-and-fat-tails">9.9. Step 8: Write robust measures of asymmetry and fat tails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-the-measures-with-and-without-2020">9.10. Step 9: Compare the measures with and without 2020</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-assemble-five-monthly-indicators">9.11. Step 10: Assemble five monthly indicators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-extract-the-common-factor">9.12. Step 11: Extract the common factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-12-draw-the-factor-against-the-recessions">9.13. Step 12: Draw the factor against the recessions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">9.14. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">9.15. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.16. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="business-cycles-turning-points-and-stylized-facts">
+<h1><span class="section-number">9. </span>Business cycles: turning points and stylized facts<a class="headerlink" href="#business-cycles-turning-points-and-stylized-facts" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Business cycles are the recurring swings of the economy between growth and decline.
+A period in which output rises is an <em>expansion</em>. A period in which it falls is a
+<em>contraction</em>, and a long or deep one is a <em>recession</em>. This chapter does two classic
+descriptive exercises: <strong>dating</strong> the cycle (when did recessions start and end?) and
+<strong>summarizing</strong> it (how volatile, persistent and procyclical is each variable?).</p>
+<p>You will work through twelve steps:</p>
+<ol class="arabic simple">
+<li><p>load US real GDP and the official recession record;</p></li>
+<li><p>write a function that finds the turning points of a series (the BBQ algorithm);</p></li>
+<li><p>date the US cycle with it and compare the dates with the official ones;</p></li>
+<li><p>measure how long and how deep each expansion and contraction was;</p></li>
+<li><p>draw the cycle;</p></li>
+<li><p>extract the cyclical component of five variables;</p></li>
+<li><p>compute the table of stylized facts: volatility, persistence and co-movement;</p></li>
+<li><p>write two measures of asymmetry and fat tails that outliers cannot dominate;</p></li>
+<li><p>compare them with the classical measures, with and without the 2020 quarters;</p></li>
+<li><p>assemble five monthly indicators;</p></li>
+<li><p>extract the common movement of the indicators (a coincident index);</p></li>
+<li><p>draw it against the recession record.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">9.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> The chapter uses only the packages and the data that come with the
+book: nothing to download, no account, and no internet connection. Chapter 1 explains
+the installation and the general errors. The chapter is easier if you know three
+earlier ones: chapter 2 (quarterly periods), chapter 3 (logarithms and growth rates)
+and chapter 7 (the Hodrick-Prescott filter, which Step 6 uses).</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>. Run the cells in order, from
+the top: a cell uses the variables created by the cells above it.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'tp'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">cyc</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">monthly</span></code>): you
+skipped a cell. Run the cells above it again, in order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> when you call <code class="docutils literal notranslate"><span class="pre">load(&quot;...&quot;)</span></code> with a series code of your own: the
+book bundles only the series listed in <code class="docutils literal notranslate"><span class="pre">econts.data.SERIES</span></code>. Check the spelling of
+the code, or pass <code class="docutils literal notranslate"><span class="pre">online=True</span></code> to fetch another series from FRED (needs the internet).</p></li>
+<li><p>You run <code class="docutils literal notranslate"><span class="pre">bbq</span></code> on a monthly series and get dozens of turning points: the default
+settings are for quarterly data. For monthly data pass <code class="docutils literal notranslate"><span class="pre">window=5,</span> <span class="pre">phase=6,</span> <span class="pre">cycle=15</span></code>
+(Step 2 explains these three numbers).</p></li>
+</ul>
+</section>
+<section id="step-1-load-us-real-gdp-and-the-recession-record">
+<h2><span class="section-number">9.2. </span>Step 1: Load US real GDP and the recession record<a class="headerlink" href="#step-1-load-us-real-gdp-and-the-recession-record" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load real GDP (series <code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>) and the quarterly recession indicator
+of the National Bureau of Economic Research (NBER), <code class="docutils literal notranslate"><span class="pre">USRECQ</span></code>.</p>
+<p><strong>Why.</strong> Real GDP is output corrected for inflation, so a fall in it is a real fall in
+production. The NBER is the body that officially dates US recessions. Its indicator is 1
+in every quarter it calls a recession and 0 otherwise. We will date the cycle ourselves
+from GDP and then compare our dates with the NBER’s.</p>
+<p>We take the natural logarithm of GDP and multiply it by 100. The <em>logarithm</em> turns
+growth into addition: a difference between two quarters of <span class="math notranslate nohighlight">\(100 \log(\text{GDP})\)</span> is
+the percentage change between them, to a good approximation. <code class="docutils literal notranslate"><span class="pre">to_period(&quot;Q&quot;)</span></code> labels
+each observation with its quarter (“1947Q1”) instead of a date (chapter 2).
+<code class="docutils literal notranslate"><span class="pre">reindex</span></code> makes the recession indicator cover exactly the same quarters as GDP.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="c1"># log real GDP x 100: differences are approximately percentage changes</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">))</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>
+<span class="c1"># NBER indicator, 1 = recession quarter, on the same quarters as GDP</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"USRECQ"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> quarters"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"quarters the NBER calls a recession:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1947Q1 to 2026Q3, 319 quarters
+quarters the NBER calls a recession: 43
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One line with the sample, 1947Q1 to 2026Q3, which is 319
+quarters, and one line saying the NBER calls 43 of them a recession.</p>
+</section>
+<section id="step-2-write-a-function-that-finds-turning-points">
+<h2><span class="section-number">9.3. </span>Step 2: Write a function that finds turning points<a class="headerlink" href="#step-2-write-a-function-that-finds-turning-points" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define <code class="docutils literal notranslate"><span class="pre">bbq</span></code>, a function that takes a series and returns, for each
+quarter, +1 if it is a peak, -1 if it is a trough and 0 otherwise. A <em>peak</em> is the
+highest point before a decline and a <em>trough</em> the lowest point before a recovery; together
+they are the <em>turning points</em> of the cycle.</p>
+<p><strong>Why.</strong> Harding and Pagan (2002) wrote the NBER’s rule of thumb as an algorithm, so
+that anyone gets the same dates from the same data. It is called BBQ, after Bry and
+Boschan, who first wrote it down for monthly data. This is a compact port of the BBQ
+routine in EMT’s <code class="docutils literal notranslate"><span class="pre">date_</span></code> (by James Engel, Adrian Pagan, Don Harding and Fabio Canova).
+The rules are:</p>
+<ol class="arabic simple">
+<li><p>A quarter is a candidate peak (trough) if it is the highest (lowest) point within
+two quarters on each side (<code class="docutils literal notranslate"><span class="pre">window=2</span></code>).</p></li>
+<li><p>Peaks and troughs must alternate. If two peaks come in a row, keep the higher one.</p></li>
+<li><p>A phase (the stretch from a peak to the next trough, or the reverse) must last at
+least two quarters (<code class="docutils literal notranslate"><span class="pre">phase=2</span></code>), and a full cycle (peak to peak) at least five
+(<code class="docutils literal notranslate"><span class="pre">cycle=5</span></code>). Shorter ones are dropped as noise.</p></li>
+<li><p>The first and last turning points must not be beaten by the data between them and
+the edge of the sample. Otherwise they are dropped, because the sample may have
+ended before the true turning point.</p></li>
+</ol>
+<p>The three numbers are in quarters. For monthly data multiply them by about three:
+<code class="docutils literal notranslate"><span class="pre">window=5,</span> <span class="pre">phase=6,</span> <span class="pre">cycle=15</span></code>.</p>
+<p>The cell only defines the function, so it prints nothing. Read the comments to see
+which rule each block applies.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">bbq</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">phase</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cycle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Harding-Pagan turning points: +1 peak, -1 trough, 0 otherwise.</span>
+
+<span class="sd">    Defaults are for quarterly data; for monthly use window=5, phase=6,</span>
+<span class="sd">    cycle=15.</span>
+<span class="sd">    """</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># plain array of numbers</span>
+    <span class="c1"># 1. local extrema</span>
+    <span class="n">tps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">-</span> <span class="n">window</span><span class="p">):</span>
+        <span class="n">seg</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="n">window</span> <span class="p">:</span> <span class="n">t</span> <span class="o">+</span> <span class="n">window</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># the quarter and its neighbours</span>
+        <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">seg</span><span class="o">.</span><span class="n">max</span><span class="p">():</span>
+            <span class="n">tps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">seg</span><span class="o">.</span><span class="n">min</span><span class="p">():</span>
+            <span class="n">tps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">alternate</span><span class="p">(</span><span class="n">tps</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Among consecutive peaks keep the highest; troughs, the lowest."""</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tps</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">out</span> <span class="ow">and</span> <span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>  <span class="c1"># same kind twice in a row</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">v</span><span class="p">[</span><span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]]):</span>
+                    <span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="c1"># 2. censoring: alternation, minimum phase, minimum cycle</span>
+    <span class="n">tps</span> <span class="o">=</span> <span class="n">alternate</span><span class="p">(</span><span class="n">tps</span><span class="p">)</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># repeat until no rule removes anything</span>
+    <span class="k">while</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tps</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">phase</span><span class="p">:</span>  <span class="c1"># phase too short</span>
+                <span class="k">del</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+                <span class="n">tps</span><span class="p">,</span> <span class="n">changed</span> <span class="o">=</span> <span class="n">alternate</span><span class="p">(</span><span class="n">tps</span><span class="p">),</span> <span class="kc">True</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tps</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">cycle</span><span class="p">:</span>  <span class="c1"># cycle too short</span>
+                <span class="k">del</span> <span class="n">tps</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span>
+                <span class="n">tps</span><span class="p">,</span> <span class="n">changed</span> <span class="o">=</span> <span class="n">alternate</span><span class="p">(</span><span class="n">tps</span><span class="p">),</span> <span class="kc">True</span>
+                <span class="k">break</span>
+
+    <span class="c1"># 3. end rules: the first/last peak (trough) must not be exceeded</span>
+    <span class="c1">#    (undercut) between it and the edge of the sample</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">violates</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rest</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">rest</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="n">rest</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">rest</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+
+    <span class="k">while</span> <span class="n">tps</span> <span class="ow">and</span> <span class="n">violates</span><span class="p">(</span><span class="o">*</span><span class="n">tps</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:</span> <span class="n">tps</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]]):</span>
+        <span class="n">tps</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">tps</span> <span class="ow">and</span> <span class="n">violates</span><span class="p">(</span><span class="o">*</span><span class="n">tps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="n">tps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]):</span>
+        <span class="n">tps</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="c1"># turn the list of (position, kind) pairs back into a series</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"turning_point"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tps</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span>
+    <span class="k">return</span> <span class="n">out</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing: defining a function prints no output. If you see an
+error, check that the cell of Step 1 ran first (the function needs <code class="docutils literal notranslate"><span class="pre">pd</span></code>, which Step 1
+imports).</p>
+</section>
+<section id="step-3-date-the-us-cycle-and-compare-it-with-the-nber-s">
+<h2><span class="section-number">9.4. </span>Step 3: Date the US cycle and compare it with the NBER’s<a class="headerlink" href="#step-3-date-the-us-cycle-and-compare-it-with-the-nber-s" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We run <code class="docutils literal notranslate"><span class="pre">bbq</span></code> on log GDP and print the BBQ peaks and troughs next to the
+NBER’s.</p>
+<p><strong>Why.</strong> If a rule that uses GDP alone reproduces the NBER’s dates, it is a fair
+automatic stand-in for the committee. The NBER’s peak is the last quarter before the
+indicator switches to 1 and its trough is the last quarter with a 1, which is what the
+two <code class="docutils literal notranslate"><span class="pre">index[...]</span></code> lines pick out. (<code class="docutils literal notranslate"><span class="pre">rec.shift(-1)</span></code> is the next quarter’s value.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tp</span> <span class="o">=</span> <span class="n">bbq</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># +1 peak, -1 trough, 0 otherwise</span>
+<span class="c1"># NBER peak: expansion quarter followed by a recession quarter</span>
+<span class="n">nber_peaks</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">rec</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="c1"># NBER trough: recession quarter followed by an expansion quarter</span>
+<span class="n">nber_troughs</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">rec</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BBQ peaks:   "</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tp</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">tp</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NBER peaks:  "</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">nber_peaks</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BBQ troughs: "</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tp</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">tp</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NBER troughs:"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">nber_troughs</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BBQ peaks:    1948Q4 1953Q2 1957Q3 1960Q1 1969Q3 1973Q4 1980Q1 1981Q3 1990Q3 2008Q2 2019Q4
+NBER peaks:   1948Q4 1953Q2 1957Q3 1960Q2 1969Q4 1973Q4 1980Q1 1981Q3 1990Q3 2001Q1 2007Q4 2019Q4
+BBQ troughs:  1947Q3 1949Q2 1954Q1 1958Q1 1960Q4 1970Q4 1975Q1 1980Q3 1982Q1 1991Q1 2009Q2 2020Q2
+NBER troughs: 1949Q4 1954Q2 1958Q2 1961Q1 1970Q4 1975Q1 1980Q3 1982Q4 1991Q1 2001Q4 2009Q2 2020Q2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four lines of quarters. BBQ finds 11 peaks and 12 troughs; the
+NBER lists 12 of each. Most dates agree or differ by one quarter:</p>
+<ul class="simple">
+<li><p>Eight BBQ peaks match an NBER peak exactly (1948Q4, 1953Q2, 1957Q3, 1973Q4, 1980Q1,
+1981Q3, 1990Q3 and 2019Q4). Two are one quarter early (1960Q1 against 1960Q2, 1969Q3
+against 1969Q4). One is later: 2008Q2 against 2007Q4.</p></li>
+<li><p>Six BBQ troughs match exactly (1970Q4, 1975Q1, 1980Q3, 1991Q1, 2009Q2, 2020Q2). Three
+are one quarter early (1954Q1, 1958Q1, 1960Q4), and two are further off (1949Q2
+against 1949Q4, and 1982Q1 against 1982Q4).</p></li>
+<li><p>BBQ misses the 2001 recession entirely, and it has one extra trough, 1947Q3, with no
+NBER counterpart: the NBER lists no recession then.</p></li>
+</ul>
+<p>GDP alone therefore dates most recessions within a quarter of the NBER. It misses 2001
+because in the current data GDP fell in 2001Q1 and 2001Q3 but never two quarters in a
+row, and stayed within 0.6 per cent of its 2000Q4 level. It dates the Great Recession
+peak in 2008Q2 because GDP in 2008Q2 was marginally higher (0.2 per cent) than in
+2007Q4, so 2008Q2 is the highest point. The NBER looks at many monthly indicators,
+employment above all, not at GDP alone.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import bbq, states
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-4-measure-expansions-and-contractions">
+<h2><span class="section-number">9.5. </span>Step 4: Measure expansions and contractions<a class="headerlink" href="#step-4-measure-expansions-and-contractions" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> From the turning points we build a table with one row per complete phase:
+its type, its first and last quarter, its <strong>duration</strong> (in quarters) and its
+<strong>amplitude</strong> (the change in log GDP x 100, so roughly the percentage change).</p>
+<p><strong>Why.</strong> Dates tell you when, but the length and depth of each phase tell you how bad.
+The function walks through the turning points two at a time. A phase that starts at a
+peak is a contraction (GDP falls until the next trough). A phase that starts at a
+trough is an expansion.</p>
+<p>The cell prints two things: the last four phases, and the average duration and
+amplitude of the two kinds of phase over the whole sample.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">phases</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">tp</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One row per complete phase: type, start, end, duration, amplitude."""</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="n">tp</span><span class="p">[</span><span class="n">tp</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># keep only the turning points</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="c1"># pair each turning point with the next one</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">k0</span><span class="p">),</span> <span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="nb">list</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">items</span><span class="p">())[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"phase"</span><span class="p">:</span> <span class="s2">"contraction"</span> <span class="k">if</span> <span class="n">k0</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"expansion"</span><span class="p">,</span>
+                <span class="s2">"start"</span><span class="p">:</span> <span class="n">t0</span><span class="p">,</span>
+                <span class="s2">"end"</span><span class="p">:</span> <span class="n">t1</span><span class="p">,</span>
+                <span class="s2">"duration"</span><span class="p">:</span> <span class="p">(</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">n</span><span class="p">,</span>  <span class="c1"># quarters</span>
+                <span class="s2">"amplitude"</span><span class="p">:</span> <span class="n">y</span><span class="p">[</span><span class="n">t1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">t0</span><span class="p">],</span>  <span class="c1"># log points x 100 = %</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ph</span> <span class="o">=</span> <span class="n">phases</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">tp</span><span class="p">)</span>
+<span class="c1"># the last four phases, then the average of each kind of phase</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ph</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"amplitude"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ph</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"phase"</span><span class="p">)[[</span><span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"amplitude"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      phase  start    end  duration  amplitude
+  expansion 1991Q1 2008Q2        69       53.2
+contraction 2008Q2 2009Q2         4       -4.1
+  expansion 2009Q2 2019Q4        42       25.5
+contraction 2019Q4 2020Q2         2       -9.5
+             duration  amplitude
+phase                           
+contraction       2.9       -3.0
+expansion        23.5       22.8
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> First, four rows, the last four phases:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>phase</p></th>
+<th class="head"><p>start</p></th>
+<th class="head"><p>end</p></th>
+<th class="head"><p>duration</p></th>
+<th class="head"><p>amplitude</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>expansion</p></td>
+<td><p>1991Q1</p></td>
+<td><p>2008Q2</p></td>
+<td><p>69</p></td>
+<td><p>53.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>contraction</p></td>
+<td><p>2008Q2</p></td>
+<td><p>2009Q2</p></td>
+<td><p>4</p></td>
+<td><p>-4.1</p></td>
+</tr>
+<tr class="row-even"><td><p>expansion</p></td>
+<td><p>2009Q2</p></td>
+<td><p>2019Q4</p></td>
+<td><p>42</p></td>
+<td><p>25.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>contraction</p></td>
+<td><p>2019Q4</p></td>
+<td><p>2020Q2</p></td>
+<td><p>2</p></td>
+<td><p>-9.5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So the expansion from 1991 lasted 69 quarters (more than 17 years), and GDP grew 53
+per cent. The Great Recession lasted four quarters with a fall of 4.1 per cent, the
+2020 recession two quarters with a fall of 9.5 per cent. Second, the averages over the
+whole sample: contractions last 2.9 quarters on average and lose 3.0 per cent;
+expansions last 23.5 quarters and gain 22.8 per cent. Contractions are short and
+expansions long.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import phases
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-5-draw-the-cycle">
+<h2><span class="section-number">9.6. </span>Step 5: Draw the cycle<a class="headerlink" href="#step-5-draw-the-cycle" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We build a 0/1 indicator of the state of the economy and draw log GDP
+with the BBQ contractions shaded and the turning points marked.</p>
+<p><strong>Why.</strong> A picture shows at once whether the dates make sense. The indicator, called
+<code class="docutils literal notranslate"><span class="pre">state</span></code>, is 1 in an expansion and 0 in a contraction. Following the NBER convention, a
+contraction covers the quarters after a peak up to and including the next trough. The
+code carries the last turning point forward (<code class="docutils literal notranslate"><span class="pre">ffill</span></code>) and shifts it by one quarter.
+Quarters before the first turning point count as expansion.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># expansion (1) / contraction (0) indicator, after EMT `states`</span>
+<span class="c1"># contraction = the quarters after a peak up to and including the trough,</span>
+<span class="c1"># the NBER convention (USRECQ starts recessions the quarter after the peak)</span>
+<span class="c1"># carry the latest turning point forward: +1 after a peak, -1 after a trough</span>
+<span class="n">regime</span> <span class="o">=</span> <span class="n">tp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># after a peak -&gt; contraction (0); after a trough -&gt; expansion (1)</span>
+<span class="n">state</span> <span class="o">=</span> <span class="n">regime</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="mi">1</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"quarters in contraction:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">state</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>quarters in contraction: 32 of 319
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">()</span>  <span class="c1"># the plot needs dates, not periods</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">ts</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">contr</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span>  <span class="c1"># True in contraction quarters</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
+    <span class="n">where</span><span class="o">=</span><span class="n">contr</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"0.8"</span><span class="p">,</span>
+    <span class="n">step</span><span class="o">=</span><span class="s2">"post"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"BBQ contraction"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ts</span><span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"v"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"peak"</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+    <span class="n">ts</span><span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+    <span class="s2">"^"</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"trough"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Log real GDP x 100 and BBQ turning points"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x1fcf78a4fe0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/86a3d6bd6ea845545f1fbab2c7b34fba10f5bb31d3cf60e6a8d247fc97dcfbed.png" src="../../_images/86a3d6bd6ea845545f1fbab2c7b34fba10f5bb31d3cf60e6a8d247fc97dcfbed.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> First, a line saying that 32 of the 319 quarters are in
+contraction, about one in ten. Then a figure: the black line is
+log real GDP x 100, rising from about 770 in 1947 to about 1,010 at the end, with
+only small dips. The legend in the top left names the grey bands and the two markers. The grey bands are the BBQ contractions, and they are thin because
+contractions are short. The widest are around 1970, 1974 to 1975 and 2008 to 2009; the
+2020 one is a narrow sliver. A red triangle pointing down marks each peak and a green
+triangle pointing up each trough. Each band starts just after a red triangle and ends
+at a green one.</p>
+</section>
+<section id="step-6-extract-the-cycle-of-five-variables">
+<h2><span class="section-number">9.7. </span>Step 6: Extract the cycle of five variables<a class="headerlink" href="#step-6-extract-the-cycle-of-five-variables" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We assemble five US variables at quarterly frequency, from 1960 to 2019,
+and split each into a trend and a cycle with the Hodrick-Prescott (HP) filter.</p>
+<p><strong>Why.</strong> The turning-point method dates the cycle of a level. The second exercise,
+the <em>stylized facts</em>, needs the cyclical component: what is left of a series once the
+slow-moving trend is removed (chapter 7). We use the HP filter with its quarterly
+smoothing value of 1600, and keep the first output, the cycle.</p>
+<p>The five variables are real GDP, industrial production, payroll employment, the
+unemployment rate and the GDP deflator (an index of the price of everything produced).
+Four of them are in logarithms times 100, so their cycles are in per cent of the trend.
+The unemployment rate is already a percentage, so we leave it as it is and its
+cycle is in percentage points. Three of the series are monthly. The helper <code class="docutils literal notranslate"><span class="pre">q</span></code> turns
+a monthly series into a quarterly one: <code class="docutils literal notranslate"><span class="pre">to_period(&quot;M&quot;)</span></code> labels months,
+<code class="docutils literal notranslate"><span class="pre">resample(&quot;Q&quot;).mean()</span></code> averages the three months of each quarter (chapter 4).</p>
+<p>We stop at 2019 because the 2020 quarters are so extreme that they would dominate every
+moment (Steps 8 and 9 show this).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">sid</span><span class="p">:</span> <span class="n">load</span><span class="p">(</span><span class="n">sid</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># monthly -&gt; quarterly</span>
+<span class="c1"># one column per variable, quarterly, 1960 to 2019</span>
+<span class="n">levels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"GDP"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)),</span>
+        <span class="s2">"industrial production"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">)),</span>
+        <span class="s2">"payroll employment"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">)),</span>
+        <span class="s2">"unemployment rate"</span><span class="p">:</span> <span class="n">q</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">),</span>  <span class="c1"># already in percent: no log</span>
+        <span class="s2">"GDP deflator"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"GDPDEF"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)),</span>
+    <span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1960"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>
+
+<span class="c1"># HP filter on each column; [0] is the cycle, [1] would be the trend</span>
+<span class="n">cyc</span> <span class="o">=</span> <span class="n">levels</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hpfilter</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">lamb</span><span class="o">=</span><span class="mi">1600</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cyc</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">cyc</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cyc</span><span class="p">)</span><span class="si">}</span><span class="s2"> quarters"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cyc</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1960Q1 to 2019Q4, 240 quarters
+         GDP  industrial production  payroll employment  unemployment rate  \
+date                                                                         
+2019Q2 -0.14                  -0.12               -0.19               0.15   
+2019Q3  0.36                  -0.35               -0.29               0.24   
+2019Q4  0.39                  -1.09               -0.38               0.36   
+
+        GDP deflator  
+date                  
+2019Q2          0.29  
+2019Q3          0.18  
+2019Q4          0.07  
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The sample line, 1960Q1 to 2019Q4, which is 240 quarters, and
+the last three rows of the cycles: five columns of small numbers around zero (for
+example GDP is 0.39 per cent above its trend in 2019Q4, industrial production 1.09 per
+cent below it, and the unemployment rate 0.36 percentage points above it).</p>
+</section>
+<section id="step-7-compute-the-stylized-facts">
+<h2><span class="section-number">9.8. </span>Step 7: Compute the stylized facts<a class="headerlink" href="#step-7-compute-the-stylized-facts" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> For each variable’s cycle we compute its volatility, its persistence and
+its correlation with the GDP cycle at several leads and lags. This is the
+Kydland-Prescott table (EMT <code class="docutils literal notranslate"><span class="pre">autocor</span></code>).</p>
+<p><strong>Why.</strong> These numbers are the standard summary of what the cycle looks like.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">std</span> <span class="pre">(%)</span></code> is the <em>standard deviation</em> of the cycle: how far it typically strays from
+zero. This is the <em>volatility</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">relative</span> <span class="pre">std</span></code> divides it by the standard deviation of GDP’s cycle, so GDP itself is 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AR(1)</span></code> is the correlation of the cycle with itself one quarter earlier. It measures
+<em>persistence</em>: close to 1 means that a good quarter is usually followed by another.</p></li>
+<li><p>The last five columns are <code class="docutils literal notranslate"><span class="pre">corr</span> <span class="pre">x(t+k),</span> <span class="pre">GDP(t)</span></code>: the correlation of the variable <span class="math notranslate nohighlight">\(k\)</span>
+quarters from now with GDP today. If it is high at <span class="math notranslate nohighlight">\(k = 0\)</span> the variable moves with
+GDP (<em>procyclical</em> if positive, <em>countercyclical</em> if negative). If it peaks at a
+negative <span class="math notranslate nohighlight">\(k\)</span> the variable moves first (it <em>leads</em> GDP); if it peaks at a positive <span class="math notranslate nohighlight">\(k\)</span>
+it moves later (it <em>lags</em> GDP).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># volatility, relative volatility and persistence</span>
+<span class="n">facts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"std (%)"</span><span class="p">:</span> <span class="n">cyc</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+        <span class="s2">"relative std"</span><span class="p">:</span> <span class="n">cyc</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">/</span> <span class="n">cyc</span><span class="p">[</span><span class="s2">"GDP"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+        <span class="s2">"AR(1)"</span><span class="p">:</span> <span class="n">cyc</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">autocorr</span><span class="p">()),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="c1"># correlation with GDP at leads and lags, in quarters</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]:</span>
+    <span class="c1"># corr(x[t+k], GDP[t]): high at k &lt; 0 means x leads GDP</span>
+    <span class="n">facts</span><span class="p">[</span><span class="sa">f</span><span class="s2">"corr x(t</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">+d</span><span class="si">}</span><span class="s2">), GDP(t)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cyc</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">cyc</span><span class="p">[</span><span class="s2">"GDP"</span><span class="p">])</span>
+    <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">facts</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                       std (%)  relative std  AR(1)  corr x(t-4), GDP(t)  corr x(t-2), GDP(t)  corr x(t+0), GDP(t)  corr x(t+2), GDP(t)  corr x(t+4), GDP(t)
+GDP                       1.43          1.00   0.86                 0.24                 0.67                 1.00                 0.67                 0.24
+industrial production     3.07          2.14   0.89                 0.17                 0.57                 0.89                 0.67                 0.25
+payroll employment        1.27          0.89   0.95                -0.05                 0.37                 0.80                 0.88                 0.64
+unemployment rate         0.73          0.51   0.92                -0.10                -0.50                -0.86                -0.80                -0.43
+GDP deflator              0.76          0.53   0.94                -0.51                -0.56                -0.46                -0.24                 0.02
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import cycle_moments
+</pre></div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with five rows and eight numeric columns. Read it row
+by row (1960 to 2019, HP cycles):</p>
+<ul class="simple">
+<li><p>GDP: standard deviation 1.43 per cent, by definition 1.00 relative, persistence 0.86.
+Its correlation with GDP is 1.00 at <span class="math notranslate nohighlight">\(k=0\)</span> by construction, and 0.67 at <span class="math notranslate nohighlight">\(k=\pm 2\)</span>.</p></li>
+<li><p>Industrial production: relative standard deviation 2.14, so it is about twice as
+volatile as GDP, and its correlation with GDP at <span class="math notranslate nohighlight">\(k=0\)</span> is 0.89: strongly procyclical.</p></li>
+<li><p>Payroll employment: relative standard deviation 0.89. Its correlation with GDP is
+largest at <span class="math notranslate nohighlight">\(k=+2\)</span> (0.88, against 0.80 at <span class="math notranslate nohighlight">\(k=0\)</span>), so it <strong>lags</strong>: employment follows
+output by about two quarters.</p></li>
+<li><p>Unemployment rate: -0.86 at <span class="math notranslate nohighlight">\(k=0\)</span>, strongly countercyclical, mostly at the same time.</p></li>
+<li><p>GDP deflator: negative at every lead and lag shown, from -0.56 at <span class="math notranslate nohighlight">\(k=-2\)</span> and -0.51 at
+<span class="math notranslate nohighlight">\(k=-4\)</span> to -0.46 at <span class="math notranslate nohighlight">\(k=0\)</span>, then close to zero at <span class="math notranslate nohighlight">\(k=+4\)</span>. The price level is
+countercyclical, and slightly more so before the GDP cycle than during it. Kydland and
+Prescott (1990) read this as evidence of supply shocks.</p></li>
+</ul>
+</section>
+<section id="step-8-write-robust-measures-of-asymmetry-and-fat-tails">
+<h2><span class="section-number">9.9. </span>Step 8: Write robust measures of asymmetry and fat tails<a class="headerlink" href="#step-8-write-robust-measures-of-asymmetry-and-fat-tails" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define two functions: <code class="docutils literal notranslate"><span class="pre">robust_skewness</span></code> and <code class="docutils literal notranslate"><span class="pre">robust_kurtosis</span></code>. Each
+returns the classical measure and three robust ones.</p>
+<p><strong>Why.</strong> Are recessions sharper than expansions? <em>Skewness</em> answers that: it is 0 for a
+symmetric distribution and negative when the big moves are downward. <em>Kurtosis</em> measures
+fat tails: how often extreme values occur compared with a normal (“bell curve”)
+distribution. The classical formulas square or cube every deviation, so a few extreme
+quarters dominate them. The robust versions use <strong>quantiles</strong> instead. A quantile is a
+value below which a given share of the data falls; the quartiles are the 25%, 50% (the
+median) and 75% points. Quantile-based measures barely react to a few outliers (EMT
+<code class="docutils literal notranslate"><span class="pre">skewness_</span></code> and <code class="docutils literal notranslate"><span class="pre">kurtosis_</span></code>).</p>
+<p>Each has a known value if the data were normal: 0 for every skewness measure, and 3, 1.23,
+2.59 and 2.91 for the four kurtosis measures. Distance from these values is what to read.</p>
+<p>The cell only defines the functions, so it prints nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">robust_skewness</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">q3</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"classical"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">skew</span><span class="p">(),</span>
+            <span class="c1"># three measures built from quantiles, robust to outliers</span>
+            <span class="s2">"Bowley (quartiles)"</span><span class="p">:</span> <span class="p">(</span><span class="n">q3</span> <span class="o">+</span> <span class="n">q1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">q2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">),</span>
+            <span class="s2">"Groeneveld-Meeden"</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">q2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">q2</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+            <span class="s2">"Kendall-Stuart"</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">q2</span><span class="p">)</span> <span class="o">/</span> <span class="n">s</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">robust_kurtosis</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.625</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.875</span><span class="p">,</span> <span class="mf">0.975</span><span class="p">])</span>
+    <span class="n">v</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">tail</span><span class="p">,</span> <span class="n">half</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.05</span> <span class="o">*</span> <span class="n">n</span><span class="p">)),</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"classical"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">kurt</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span>  <span class="c1"># pandas reports excess kurtosis</span>
+            <span class="s2">"Moors (octiles)"</span><span class="p">:</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mf">0.875</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.625</span><span class="p">]</span> <span class="o">+</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.375</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.125</span><span class="p">])</span>
+            <span class="o">/</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mf">0.75</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.25</span><span class="p">]),</span>
+            <span class="s2">"Hogg"</span><span class="p">:</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="n">tail</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:</span><span class="n">tail</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+            <span class="o">/</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+            <span class="s2">"Crow-Siddiqui"</span><span class="p">:</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mf">0.975</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.025</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mf">0.75</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mf">0.25</span><span class="p">]),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import robust_skewness, robust_kurtosis
+</pre></div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing: the cell only defines two functions.</p>
+</section>
+<section id="step-9-compare-the-measures-with-and-without-2020">
+<h2><span class="section-number">9.10. </span>Step 9: Compare the measures with and without 2020<a class="headerlink" href="#step-9-compare-the-measures-with-and-without-2020" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We apply both functions to quarterly GDP growth, once up to 2019 and once
+up to the end of the sample (2026), and print two tables.</p>
+<p><strong>Why.</strong> The two columns differ only by the 2020 quarters (the Covid fall and rebound).
+If a measure is robust, adding them should change it little. Quarterly GDP growth <code class="docutils literal notranslate"><span class="pre">g</span></code>
+is the first difference of log GDP x 100, so it is in per cent.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>  <span class="c1"># quarterly GDP growth, log points</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"to 2019"</span><span class="p">:</span> <span class="n">g</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">],</span> <span class="s2">"to 2026"</span><span class="p">:</span> <span class="n">g</span><span class="p">}</span>
+<span class="c1"># one column per sample, one row per measure</span>
+<span class="n">skew</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">robust_skewness</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">kurt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">robust_kurtosis</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="c1"># the value each measure takes for normally distributed data</span>
+<span class="n">kurt</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.23</span><span class="p">,</span> <span class="mf">2.59</span><span class="p">,</span> <span class="mf">2.91</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">skew</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kurt</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                    to 2019  to 2026
+classical             -0.09    -1.03
+Bowley (quartiles)     0.02    -0.03
+Groeneveld-Meeden      0.01    -0.01
+Kendall-Stuart         0.01    -0.01
+                 to 2019  to 2026  normal
+classical           4.65    20.67    3.00
+Moors (octiles)     1.71     1.73    1.23
+Hogg                3.12     3.55    2.59
+Crow-Siddiqui       3.89     4.23    2.91
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two tables with two columns each.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>to 2019</p></th>
+<th class="head"><p>to 2026</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>classical skewness</p></td>
+<td><p>-0.09</p></td>
+<td><p>-1.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bowley</p></td>
+<td><p>0.02</p></td>
+<td><p>-0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>Groeneveld-Meeden</p></td>
+<td><p>0.01</p></td>
+<td><p>-0.01</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kendall-Stuart</p></td>
+<td><p>0.01</p></td>
+<td><p>-0.01</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>to 2019</p></th>
+<th class="head"><p>to 2026</p></th>
+<th class="head"><p>normal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>classical kurtosis</p></td>
+<td><p>4.65</p></td>
+<td><p>20.67</p></td>
+<td><p>3.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moors</p></td>
+<td><p>1.71</p></td>
+<td><p>1.73</p></td>
+<td><p>1.23</p></td>
+</tr>
+<tr class="row-even"><td><p>Hogg</p></td>
+<td><p>3.12</p></td>
+<td><p>3.55</p></td>
+<td><p>2.59</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crow-Siddiqui</p></td>
+<td><p>3.89</p></td>
+<td><p>4.23</p></td>
+<td><p>2.91</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Adding the 2020 quarters turns classical skewness from about 0 to about -1 and
+multiplies classical kurtosis by more than four (4.65 to 20.67). The robust measures
+move little (Moors almost not at all: 1.71 to 1.73) and the robust skewness stays at
+about 0. All the kurtosis measures sit above their normal values even before 2020:
+GDP growth has fat tails, but no clear asymmetry. Two observations should not change a
+stylized fact, so report a robust measure next to the classical one.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import robust_skewness, robust_kurtosis
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-10-assemble-five-monthly-indicators">
+<h2><span class="section-number">9.11. </span>Step 10: Assemble five monthly indicators<a class="headerlink" href="#step-10-assemble-five-monthly-indicators" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We build a table with five monthly indicators of economic activity, from
+1993 to 2019, all in growth rates.</p>
+<p><strong>Why.</strong> No single indicator is “the cycle”. Each one is noisy, and they do not always
+move together. The idea of a <em>coincident index</em> is to extract what they have in common.
+For that, the indicators must be comparable:</p>
+<ul class="simple">
+<li><p>Each is in growth rates (monthly change), not levels, so that trends do not dominate.
+<code class="docutils literal notranslate"><span class="pre">np.log(...).diff()</span></code> x 100 is the monthly growth rate in per cent.</p></li>
+<li><p>Each is signed so that a rise is good news. Unemployment and jobless claims rise in
+bad times, so we put a minus sign in front (the <code class="docutils literal notranslate"><span class="pre">(-)</span></code> in their names).</p></li>
+<li><p>Real retail sales divide retail sales by the consumer price index (CPI), to remove
+inflation.</p></li>
+<li><p>Jobless claims are weekly, so we average them to months first (<code class="docutils literal notranslate"><span class="pre">resample(&quot;MS&quot;).mean()</span></code>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">dropna()</span></code> drops any month in which an indicator is missing. Here it drops nothing, but
+the first month of a differenced series is always missing, so it is a safeguard.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># five monthly indicators in growth rates, signed so that a rise is good news</span>
+<span class="n">monthly</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"industrial production"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">))</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>
+            <span class="s2">"payrolls"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">))</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>
+            <span class="s2">"real retail sales"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"RSXFS"</span><span class="p">)</span> <span class="o">/</span> <span class="n">load</span><span class="p">(</span><span class="s2">"CPIAUCSL"</span><span class="p">))</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>
+            <span class="s2">"unemployment (-)"</span><span class="p">:</span> <span class="o">-</span><span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>
+            <span class="s2">"jobless claims (-)"</span><span class="p">:</span> <span class="o">-</span><span class="mi">100</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"ICSA"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1993"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>
+    <span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">monthly</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">monthly</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">monthly</span><span class="p">)</span><span class="si">}</span><span class="s2"> months"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1993-01 to 2019-12, 324 months
+            industrial production  payrolls  real retail sales  \
+date                                                             
+1993-01-01                   0.38      0.26               0.81   
+1993-02-01                   0.48      0.23              -0.60   
+1993-03-01                  -0.09     -0.04              -0.94   
+
+            unemployment (-)  jobless claims (-)  
+date                                              
+1993-01-01               0.1               -1.93  
+1993-02-01               0.2                2.15  
+1993-03-01               0.1               -3.70  
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The sample, 1993-01 to 2019-12, which is 324 months (27 years),
+and the first three rows of the table: five columns of small monthly changes. For
+example, in January 1993 industrial production grew 0.38 per cent, payrolls 0.26 per
+cent and real retail sales 0.81 per cent, and the unemployment rate fell by 0.1
+percentage point (so its entry, with the sign flipped, is +0.1). The sample starts in
+January 1993 because the differencing uses December 1992, which the data holds, and the
+<code class="docutils literal notranslate"><span class="pre">.loc[&quot;1993&quot;:&quot;2019&quot;]</span></code> slice is taken after it.</p>
+</section>
+<section id="step-11-extract-the-common-factor">
+<h2><span class="section-number">9.12. </span>Step 11: Extract the common factor<a class="headerlink" href="#step-11-extract-the-common-factor" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We standardize the indicators, take their first principal component and
+print how much of their variance it explains, how strongly it loads on each indicator
+and how it correlates with GDP growth.</p>
+<p><strong>Why.</strong> A <em>principal component</em> is the weighted average of the indicators that carries
+as much of their joint variation as possible. Here it is the simple coincident index. In
+matrix form, the standardized data are a matrix <span class="math notranslate nohighlight">\(\mathbf{Z}\)</span> with one row per month and
+one column per indicator, and the factor is <span class="math notranslate nohighlight">\(\mathbf{f}\)</span>, normalized so that
+<span class="math notranslate nohighlight">\(\mathbf{f}'\mathbf{f}/T = 1\)</span> (EMT <code class="docutils literal notranslate"><span class="pre">pc_T</span></code>).</p>
+<ul class="simple">
+<li><p><em>Standardizing</em> means subtracting each column’s mean and dividing by its standard
+deviation. Otherwise the most volatile series would dominate the average.</p></li>
+<li><p>The code finds the component with the <em>singular value decomposition</em> (<code class="docutils literal notranslate"><span class="pre">np.linalg.svd</span></code>),
+a standard way to compute principal components.</p></li>
+<li><p>The sign of a principal component is arbitrary, so we flip it, if necessary, to make
+the loadings mostly positive.</p></li>
+<li><p>A <em>loading</em> says how strongly an indicator moves with the factor.</p></li>
+<li><p>The <em>variance share</em> of a component is the fraction of the total variance of the five
+indicators that it explains. The five shares add up to 1.</p></li>
+<li><p>To compare with GDP growth, the factor is averaged to quarters first.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">monthly</span> <span class="o">-</span> <span class="n">monthly</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">monthly</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>  <span class="c1"># standardize</span>
+<span class="c1"># singular value decomposition: the first column of U is the first component</span>
+<span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">T</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+<span class="c1"># scale so that the factor has unit variance</span>
+<span class="n">factor</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">U</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">Z</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>  <span class="c1"># F'F/T = 1</span>
+<span class="n">loadings</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">Vt</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">Z</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">loadings</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># sign is arbitrary</span>
+    <span class="n">factor</span><span class="p">,</span> <span class="n">loadings</span> <span class="o">=</span> <span class="o">-</span><span class="n">factor</span><span class="p">,</span> <span class="o">-</span><span class="n">loadings</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"variance share of each component:"</span><span class="p">,</span> <span class="p">(</span><span class="n">S</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">S</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loadings</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">factor_q</span> <span class="o">=</span> <span class="n">factor</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"corr with GDP growth:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">factor_q</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">factor_q</span><span class="o">.</span><span class="n">index</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>variance share of each component: [0.42 0.2  0.17 0.12 0.1 ]
+industrial production    0.77
+payrolls                 0.80
+real retail sales        0.38
+unemployment (-)         0.64
+jobless claims (-)       0.55
+dtype: float64
+corr with GDP growth: 0.7
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.cycles import pc_factors
+
+factors, loadings, share = pc_factors(monthly, n=1)
+</pre></div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first line gives five variance shares: 0.42, 0.20, 0.17,
+0.12 and 0.10. So the first component explains 42 per cent of the variance of the five
+indicators, about two-fifths, and the others much less. Next, the loadings, all positive:
+payrolls 0.80, industrial production 0.77, unemployment (-) 0.64, jobless claims (-) 0.55
+and real retail sales 0.38. Last, the correlation of the factor (averaged to quarters)
+with quarterly GDP growth is 0.70.</p>
+</section>
+<section id="step-12-draw-the-factor-against-the-recessions">
+<h2><span class="section-number">9.13. </span>Step 12: Draw the factor against the recessions<a class="headerlink" href="#step-12-draw-the-factor-against-the-recessions" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We average the factor over three months to smooth it and draw it with the
+NBER recessions shaded.</p>
+<p><strong>Why.</strong> A good coincident index should fall in recessions. The monthly factor is noisy,
+so we smooth it with a 3-month average (<code class="docutils literal notranslate"><span class="pre">rolling(3).mean()</span></code>, chapter 8). The shaded
+areas are the quarters in which the NBER indicator equals 1; <code class="docutils literal notranslate"><span class="pre">start_time</span></code> and <code class="docutils literal notranslate"><span class="pre">end_time</span></code>
+give the first and last instant of each quarter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smooth</span> <span class="o">=</span> <span class="n">factor</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># average of the last three months</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">smooth</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">smooth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="c1"># one shaded band per NBER recession quarter</span>
+<span class="n">on</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1993"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">qtr</span> <span class="ow">in</span> <span class="n">on</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">on</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">qtr</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">qtr</span><span class="o">.</span><span class="n">end_time</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.85"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Coincident factor (3-month average) and NBER recessions"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Coincident factor (3-month average) and NBER recessions')
+</pre></div>
+</div>
+<img alt="../../_images/3b9c653ecd5043cdbf96d5f1825ca5df7f0117bed5ffa05d81b143e4e56b26c2.png" src="../../_images/3b9c653ecd5043cdbf96d5f1825ca5df7f0117bed5ffa05d81b143e4e56b26c2.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A black line, with grey bands for the two NBER recessions of the
+sample, 2001 and 2007 to 2009. The line falls sharply in both: to about -1.7 in the
+2001 recession, and to about -4.5 in early 2009, the deepest point of the sample. It
+mostly stays between about -1.2 and +1.2 outside the recessions and ends 2019 below
+zero, at about -0.6. (The 2020 recession is outside the sample.)</p>
+<p>One component explains about two-fifths of the variance of the five indicators, loads
+positively on all of them, and correlates 0.7 with GDP growth. With many series (dozens
+to hundreds), choose the number of factors with the Bai and Ng (2002) criteria (EMT
+<code class="docutils literal notranslate"><span class="pre">numbfactor</span></code>) and handle missing data with the EM algorithm or <code class="docutils literal notranslate"><span class="pre">sm.tsa.DynamicFactorMQ</span></code>,
+which also mixes monthly and quarterly series.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">9.14. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Too many turning points.</strong> BBQ on a noisy series finds spurious cycles. Smooth the
+series, or use a longer window, for monthly data (<code class="docutils literal notranslate"><span class="pre">window=5,</span> <span class="pre">phase=6,</span> <span class="pre">cycle=15</span></code>).</p></li>
+<li><p><strong>Too few recessions to average.</strong> Phase statistics from a handful of recessions
+have huge sampling error: the sample has only a dozen contractions.</p></li>
+<li><p><strong>Leads and lags from filtered data.</strong> A two-sided filter such as HP uses data from
+both sides of each date, so cross-correlations of filtered series mix leads and lags.
+Leads and lags of a few quarters are not robust evidence of causality.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">9.15. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Date turning points on the <strong>level</strong> of (log) activity: the classical cycle. Dating a
+detrended series gives the growth cycle, a different object with more turning points.</p></li>
+<li><p>BBQ on GDP alone reproduces most NBER dates within a quarter, but it misses 2001 and
+dates the 2008 peak two quarters late.</p></li>
+<li><p>Moments of the cycle depend on the filter (chapter 7). State which one.</p></li>
+<li><p>Exclude 2020 when estimating moments, or show results with and without. Report a
+robust measure next to the classical one.</p></li>
+<li><p>The first principal component of standardized indicators is a simple coincident index.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">9.16. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Run BBQ on monthly log payroll employment (<code class="docutils literal notranslate"><span class="pre">PAYEMS</span></code>, 1948–2019) with the monthly settings (<code class="docutils literal notranslate"><span class="pre">window=5</span></code>, <code class="docutils literal notranslate"><span class="pre">phase=6</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle=15</span></code>). Compare its peaks with the NBER peaks from <code class="docutils literal notranslate"><span class="pre">USRECQ</span></code>: does employment catch the 2001 recession that GDP misses? <em>(Steps 2 and 3. Hint: multiply <code class="docutils literal notranslate"><span class="pre">np.log(load(&quot;PAYEMS&quot;))</span></code> by 100 and call <code class="docutils literal notranslate"><span class="pre">bbq</span></code> on it directly; compare the quarter of each monthly peak with <code class="docutils literal notranslate"><span class="pre">nber_peaks</span></code>.)</em></p></li>
+<li><p>Date the Portuguese cycle with BBQ on log real GDP (<code class="docutils literal notranslate"><span class="pre">CLVMNACSCAB1GQPT</span></code>, 1995 to the end of the sample). Report the number of contractions and their average duration and amplitude, and compare them with the US figures in the chapter. <em>(Steps 1, 3 and 4. Hint: copy the Step 1 lines, changing the series code, and slice the series from 1995 before calling <code class="docutils literal notranslate"><span class="pre">bbq</span></code>.)</em></p></li>
+<li><p>Recompute the stylized-facts table (1960–2019) with Hamilton-filter cycles (chapter 7) instead of HP cycles. Does payroll employment still lag GDP, and does the countercyclical price level survive? <em>(Steps 6 and 7. Hint: replace the <code class="docutils literal notranslate"><span class="pre">hpfilter</span></code> call by <code class="docutils literal notranslate"><span class="pre">hamilton_filter</span></code> from <code class="docutils literal notranslate"><span class="pre">econts.filters</span></code>; it returns the cycle first.)</em></p></li>
+<li><p>Compute classical and robust skewness of quarterly changes in the unemployment rate (<code class="docutils literal notranslate"><span class="pre">UNRATE</span></code> averaged to quarters, 1948–2019). Do unemployment increases look sharper than declines, and do the robust measures agree with the classical one? <em>(Steps 8 and 9. Hint: build the quarterly series with <code class="docutils literal notranslate"><span class="pre">q(&quot;UNRATE&quot;).diff()</span></code> from Step 6, slice it, and call <code class="docutils literal notranslate"><span class="pre">robust_skewness</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../07/rolling-smoothing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Rolling windows, smoothing, lags and leads</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../09/diagnostics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Diagnostics: stationarity, autocorrelation, outliers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">9.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-us-real-gdp-and-the-recession-record">9.2. Step 1: Load US real GDP and the recession record</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-write-a-function-that-finds-turning-points">9.3. Step 2: Write a function that finds turning points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-date-the-us-cycle-and-compare-it-with-the-nber-s">9.4. Step 3: Date the US cycle and compare it with the NBER’s</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-expansions-and-contractions">9.5. Step 4: Measure expansions and contractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-draw-the-cycle">9.6. Step 5: Draw the cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-extract-the-cycle-of-five-variables">9.7. Step 6: Extract the cycle of five variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-compute-the-stylized-facts">9.8. Step 7: Compute the stylized facts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-write-robust-measures-of-asymmetry-and-fat-tails">9.9. Step 8: Write robust measures of asymmetry and fat tails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-the-measures-with-and-without-2020">9.10. Step 9: Compare the measures with and without 2020</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-assemble-five-monthly-indicators">9.11. Step 10: Assemble five monthly indicators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-extract-the-common-factor">9.12. Step 11: Extract the common factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-12-draw-the-factor-against-the-recessions">9.13. Step 12: Draw the factor against the recessions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">9.14. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">9.15. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.16. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

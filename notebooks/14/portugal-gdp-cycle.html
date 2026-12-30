@@ -1,0 +1,1431 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14. Case study: the Portuguese GDP cycle &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/14/portugal-gdp-cycle';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="15. Case study: Portuguese industrial production" href="../15/industrial-production.html" />
+    <link rel="prev" title="13. Case study: Portuguese tax revenue" href="../13/tax-revenue.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/14/portugal-gdp-cycle.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/14/portugal-gdp-cycle.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/14/portugal-gdp-cycle.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Case study: the Portuguese GDP cycle</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">14.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">14.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-gdp-series">14.3. Step 2: Fetch the GDP series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-take-the-logarithm">14.4. Step 3: Take the logarithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-read-the-recession-chronology-and-shade-the-recessions">14.5. Step 4: Read the recession chronology and shade the recessions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-the-hodrick-prescott-filter-two-sided-and-one-sided">14.6. Step 5: The Hodrick-Prescott filter, two-sided and one-sided</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-the-hamilton-filter">14.7. Step 6: The Hamilton filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-the-band-pass-filters-of-baxter-and-king-and-of-christiano-and-fitzgerald">14.8. Step 7: The band-pass filters of Baxter and King and of Christiano and Fitzgerald</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-a-haar-wavelet">14.9. Step 8: A Haar wavelet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-the-six-cycles-in-a-table">14.10. Step 9: Compare the six cycles in a table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-draw-the-cycles-in-one-figure">14.11. Step 10: Draw the cycles in one figure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-which-cycle-lines-up-with-the-recessions">14.12. Step 11: Which cycle lines up with the recessions?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">14.13. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-projects">14.14. In your projects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">14.15. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">14.16. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="case-study-the-portuguese-gdp-cycle">
+<h1><span class="section-number">14. </span>Case study: the Portuguese GDP cycle<a class="headerlink" href="#case-study-the-portuguese-gdp-cycle" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit and the BPstat wrapper on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual" bpstat-client
+    <span class="o">!</span>git<span class="w"> </span>clone<span class="w"> </span>-q<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/hmorao95/econ-time-series-manual<span class="w"> </span>/content/manual
+    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"/content/manual/notebooks/14"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">bk</span><span class="p">,</span> <span class="n">cf</span><span class="p">,</span> <span class="n">haar_cycle</span><span class="p">,</span> <span class="n">hamilton_filter</span><span class="p">,</span> <span class="n">hp</span><span class="p">,</span> <span class="n">hp_one_sided</span><span class="p">,</span> <span class="n">poly_detrend</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wrapkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">io</span><span class="p">,</span> <span class="n">provenance</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>This chapter applies the book to one real series, from the first step to the last. It
+fetches the Banco de Portugal’s historical series of real GDP with the code of chapter 1,
+and then measures the business cycle of Portugal with the six filters of chapter 7. The
+<em>business cycle</em> is the movement of output around its trend: above the trend in a boom,
+below it in a slump. The series is <strong>real GDP</strong>, <em>chain-linked volume</em> (prices of a
+fixed base year, so that only quantities change), in millions of euros, one value per
+quarter, <strong>seasonally and calendar adjusted</strong>. It runs from the first quarter of 1977 to
+the fourth quarter of 2025 and comes from BPstat’s dataset <em>Time series for the Portuguese
+economy</em> (series 12562600). It is fetched with a provenance record and a committed
+snapshot (<code class="docutils literal notranslate"><span class="pre">snapshot-bpstat-gdp</span></code>), so the notebook runs offline and gives the same numbers
+every time.</p>
+<p>You will work through eleven steps:</p>
+<ol class="arabic simple">
+<li><p>write a function that builds a series from the saved snapshot, with a provenance record;</p></li>
+<li><p>fetch the GDP series;</p></li>
+<li><p>take the logarithm, the scale on which a cycle is measured;</p></li>
+<li><p>read the recession chronology and shade the recessions;</p></li>
+<li><p>split GDP into trend and cycle with the Hodrick-Prescott filter, two-sided and one-sided;</p></li>
+<li><p>measure the cycle with the Hamilton filter;</p></li>
+<li><p>measure it with the band-pass filters of Baxter-King and Christiano-Fitzgerald;</p></li>
+<li><p>measure it with a Haar wavelet;</p></li>
+<li><p>compare the six cycles in a table;</p></li>
+<li><p>draw them in one figure;</p></li>
+<li><p>check which of them lines up with the recessions.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">14.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 1 shows how a series is fetched by its code and replayed from
+a snapshot, and the chapter reuses it in Steps 1 and 2. Chapter 7 explains the six
+filters, and chapter 11 the recession chronology and the grey bands. Each step says what
+it uses. On your own computer, install the packages once, in a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"</span><span class="w"> </span>bpstat-client
+</pre></div>
+</div>
+<p>No account, key or internet connection is needed: the answers were recorded in the
+folder <code class="docutils literal notranslate"><span class="pre">snapshot-bpstat-gdp</span></code>, next to the notebook, and the chapter replays them.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>. Run the cells in order, from the
+top: a cell uses the variables created by the cells above it.</p>
+<p><strong>If something goes wrong.</strong> Chapter 1 explains the general errors. The ones you are most
+likely to meet here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">The</span> <span class="pre">snapshot</span> <span class="pre">folder</span> <span class="pre">'snapshot-bpstat-gdp'</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>: the
+notebook is not running in its own folder, so it cannot find the snapshot. Open the
+notebook from <code class="docutils literal notranslate"><span class="pre">notebooks/14</span></code>, or move to that folder first. (On Google Colab, the first
+cell does this for you.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'y'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">rec</span></code>, <code class="docutils literal notranslate"><span class="pre">cyc_hp</span></code>, <code class="docutils literal notranslate"><span class="pre">cycles</span></code>): you skipped a
+cell. Run the cells above it again, in order.</p></li>
+<li><p>A Baxter-King cycle that is empty at the start and at the end: that is not an error.
+The filter needs 12 quarters on each side and cannot be computed for the first and the
+last 12. Step 7 shows it.</p></li>
+</ul>
+</section>
+<section id="step-1-write-a-function-that-builds-a-series-from-the-snapshot">
+<h2><span class="section-number">14.2. </span>Step 1: Write a function that builds a series from the snapshot<a class="headerlink" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, a function that fetches a series, writes it to a
+CSV file in a temporary folder, writes a record of where it came from next to it, and
+returns both the data and the record.</p>
+<p><strong>Why.</strong> Chapter 1 explained the idea: a series downloaded by hand cannot be rebuilt, a
+series fetched by code can. A <em>snapshot</em> is a folder with the raw answers of the data
+provider, saved once. In <em>replay</em> mode the wrapper reads the answers from that folder
+instead of asking the provider, so the notebook needs no network and always gives the
+same numbers. The two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines switch replay on and say which folder to read.
+The <em>provenance</em> record lists the requests, the time and the file fingerprints behind the
+data. <code class="docutils literal notranslate"><span class="pre">log.mark()</span></code> notes the position in the session log before the fetch, and
+<code class="docutils literal notranslate"><span class="pre">log.since(mark)</span></code> returns only what happened after it.</p>
+<p>The cell only defines the function (and the setup cell above created the temporary folder
+<code class="docutils literal notranslate"><span class="pre">out</span></code>), so it prints nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_pt</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">fetch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build one series with provenance from a snapshot folder; return frame and record."""</span>
+    <span class="c1"># replay mode: read the saved answers instead of asking the provider</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"replay"</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="n">folder</span>
+    <span class="c1"># note where the session log stands now, so the record covers only this fetch</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>  <span class="c1"># the function we are given does the actual request</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="c1"># write the CSV and, next to it, the provenance record</span>
+    <span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">frame</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing: defining a function prints no output.</p>
+</section>
+<section id="step-2-fetch-the-gdp-series">
+<h2><span class="section-number">14.3. </span>Step 2: Fetch the GDP series<a class="headerlink" href="#step-2-fetch-the-gdp-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask BPstat (the Banco de Portugal’s statistics service) for one series
+by its numeric code, from 1977 to 2025, and look at the start of the table.</p>
+<p><strong>Why.</strong> The series code is the address of the series. BPstat groups its series in
+<em>domains</em>; this one is in the domain <em>Time series for the Portuguese economy: GDP and main
+components of expenditure</em>, which reaches back to 1977, much further than the national
+accounts that Eurostat publishes (they start in 1995). That is why the chapter can
+cover four business cycles and not two. The same dataset has the components of GDP (private
+consumption, investment, exports, imports) in current prices, in volume and as deflators.
+The wrapper returns a <em>tidy</em> table: one row per observation, with the date, the series
+code, the value and the unit.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">GDP_ID</span> <span class="o">=</span> <span class="mi">12562600</span>  <span class="c1"># TSPE-GDP-Quarterly-Chain-linked volume-M€</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_gdp</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">bpstat</span>  <span class="c1"># the BPstat wrapper</span>
+
+    <span class="k">with</span> <span class="n">bpstat</span><span class="o">.</span><span class="n">BPStatClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span><span class="n">GDP_ID</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"1977"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2025"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">gdp_long</span><span class="p">,</span> <span class="n">gdp_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"bpstat_gdp"</span><span class="p">,</span> <span class="s2">"snapshot-bpstat-gdp"</span><span class="p">,</span> <span class="n">fetch_gdp</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gdp_record</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows, </span><span class="si">{</span><span class="n">gdp_long</span><span class="p">[</span><span class="s1">'date'</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">gdp_long</span><span class="p">[</span><span class="s1">'date'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"unit:"</span><span class="p">,</span> <span class="n">gdp_long</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">gdp_long</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>196 rows, 1977-01 to 2025-10
+unit: Millions of euros
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>series_id</th>
+      <th>value</th>
+      <th>unit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1977-01-01</td>
+      <td>12562600</td>
+      <td>22977.7</td>
+      <td>Millions of euros</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1977-04-01</td>
+      <td>12562600</td>
+      <td>22974.1</td>
+      <td>Millions of euros</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1977-07-01</td>
+      <td>12562600</td>
+      <td>23062.6</td>
+      <td>Millions of euros</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> A line saying <code class="docutils literal notranslate"><span class="pre">196</span> <span class="pre">rows,</span> <span class="pre">1977-01</span> <span class="pre">to</span> <span class="pre">2025-10</span></code>: 49 years of 4
+quarters. BPstat labels each quarter with its first day, so <code class="docutils literal notranslate"><span class="pre">2025-10</span></code> is the fourth
+quarter of 2025. A second line with the unit, <code class="docutils literal notranslate"><span class="pre">Millions</span> <span class="pre">of</span> <span class="pre">euros</span></code>. Below, the first three
+rows of the table: the dates 1977-01-01, 1977-04-01 and 1977-07-01, for series
+<code class="docutils literal notranslate"><span class="pre">12562600</span></code>, with the values 22977.7, 22974.1 and 23062.6.</p>
+</section>
+<section id="step-3-take-the-logarithm">
+<h2><span class="section-number">14.4. </span>Step 3: Take the logarithm<a class="headerlink" href="#step-3-take-the-logarithm" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn the table into a series with a quarterly date index, take its
+natural logarithm and multiply it by 100, and plot it.</p>
+<p><strong>Why.</strong> A business cycle is measured as a percentage deviation from the trend. On the
+logarithmic scale, a difference of one unit is a difference of about one per cent (chapter
+3), so a cycle computed from <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">*</span> <span class="pre">log(GDP)</span></code> is already in per cent. The filters of
+chapter 7 are applied to this series. <code class="docutils literal notranslate"><span class="pre">gdp.index.freq</span> <span class="pre">=</span> <span class="pre">&quot;QS&quot;</span></code> tells pandas that the
+dates are quarter starts, one per quarter (chapter 2); several filters need it. Checking
+for missing quarters first costs one line and avoids a silent error later.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdp</span> <span class="o">=</span> <span class="n">gdp_long</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># one value per quarter, in millions of euros</span>
+<span class="n">gdp</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="s2">"QS"</span>  <span class="c1"># tell pandas the dates are quarter starts (chapter 2)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gdp</span><span class="p">)</span>  <span class="c1"># log real GDP x 100</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing quarters:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GDP, first and last quarter:"</span><span class="p">,</span> <span class="n">gdp</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">gdp</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Log GDP x 100, first and last quarter:"</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average growth per year:"</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">y</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal real GDP, log x 100"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Missing quarters: 0
+GDP, first and last quarter: 22978.0 62884.0
+Log GDP x 100, first and last quarter: 1004.2 1104.9
+Average growth per year: 2.07 %
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Portugal real GDP, log x 100')
+</pre></div>
+</div>
+<img alt="../../_images/5d79ad26b430dba958be364a10e0c321664e324e1d7fb6830e604605ee86f8ef.png" src="../../_images/5d79ad26b430dba958be364a10e0c321664e324e1d7fb6830e604605ee86f8ef.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Four lines. There are no missing quarters. GDP goes from 22,978
+million euros in the first quarter of 1977 to 62,884 in the fourth quarter of 2025, which
+is 1004.2 and 1104.9 on the log scale: the economy grew by 100 log points, about 2.07 per
+cent per year on average. The plot shows a line that rises with a few dips: around 1983,
+1993, 2009, from 2011 to 2013, and 2020, the sharpest, a fall in one quarter that no other
+period matches. A trend and a cycle cannot be told apart by eye in this figure, and that
+is what the filters are for.</p>
+</section>
+<section id="step-4-read-the-recession-chronology-and-shade-the-recessions">
+<h2><span class="section-number">14.5. </span>Step 4: Read the recession chronology and shade the recessions<a class="headerlink" href="#step-4-read-the-recession-chronology-and-shade-the-recessions" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We read the chronology of Portuguese recessions that comes with the
+toolkit, turn its dates into quarters that match the GDP series, and define
+<code class="docutils literal notranslate"><span class="pre">shade_recessions</span></code>, a function that paints a grey band behind each recession.</p>
+<p><strong>Why.</strong> The filters give a number for every quarter, but not a verdict on which
+quarters are bad. The chronology is an independent record of the recessions, one that does
+not come from our data, so we can use it later to check the filters (Step 11). Chapter 11
+explains how the file is read and why the dates are read day first. Here we use the
+same code in short form. The chronology covers 1980 to 2020, so the quarters after 2020
+are <em>missing</em> (unknown), not zero, and the function treats them as no recession only when
+drawing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">"pt_recessions.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># tab-separated</span>
+<span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%d</span><span class="s2">/%m/%Y"</span><span class="p">)</span>  <span class="c1"># day first</span>
+<span class="c1"># 1 in a recession quarter, 0 in the others, and missing after the end of the chronology</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"indicador"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">dates</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chronology:"</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">last_valid_index</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Recession quarters:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">rec</span><span class="o">=</span><span class="n">rec</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Shade the recession quarters of the chronology (chapter 11)."""</span>
+    <span class="n">on</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>  <span class="c1"># True in recession quarters</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">on</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">on</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">on</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>  <span class="c1"># first quarter of each recession</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="n">on</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">on</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">on</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>  <span class="c1"># last quarter</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">):</span>  <span class="c1"># one grey band per recession</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">QuarterEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.85"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal real GDP, log x 100 (recessions shaded)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Chronology: 1980-01-01 to 2020-10-01
+Recession quarters: 30 of 164
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Portugal real GDP, log x 100 (recessions shaded)')
+</pre></div>
+</div>
+<img alt="../../_images/57a34f5b11965eb79fdf99e7220b91035d8445ad4ba77a639803aca39bcfc02e.png" src="../../_images/57a34f5b11965eb79fdf99e7220b91035d8445ad4ba77a639803aca39bcfc02e.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A first line saying that the chronology runs from <code class="docutils literal notranslate"><span class="pre">1980-01-01</span></code> to
+<code class="docutils literal notranslate"><span class="pre">2020-10-01</span></code> and a second saying there are 30 recession quarters out of 164. The plot is
+the log GDP of Step 3 with six grey bands: 1983 to 1984, 1992 to 1993, 2002 to 2003, 2008
+to 2009, a long band from the end of 2010 to the beginning of 2013, and a narrow one in
+2020. The dips of Step 3 fall inside the bands. The band of 2002 to 2003 marks a
+stagnation, not a fall, that is hard to see in the level.</p>
+</section>
+<section id="step-5-the-hodrick-prescott-filter-two-sided-and-one-sided">
+<h2><span class="section-number">14.6. </span>Step 5: The Hodrick-Prescott filter, two-sided and one-sided<a class="headerlink" href="#step-5-the-hodrick-prescott-filter-two-sided-and-one-sided" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We split log GDP into trend and cycle with the Hodrick-Prescott (HP)
+filter, in two versions, and print what is different between them.</p>
+<p><strong>Why.</strong> The HP filter chooses the trend that follows the data closely but smoothly; the
+setting <code class="docutils literal notranslate"><span class="pre">lamb=1600</span></code> is the standard for quarterly data (chapter 7). The <em>two-sided</em>
+version estimates the trend of each quarter with the whole sample, including the quarters
+after it. That is fine for a history, but a forecaster or a policy maker standing in
+2011 does not have 2012. The <em>one-sided</em> version uses only the data up to each quarter,
+so it is what one would have seen in real time. Every function in <code class="docutils literal notranslate"><span class="pre">econts.filters</span></code> returns
+the cycle first and the trend second. The last line prints the two cycles around the
+sovereign debt crisis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cyc_hp</span><span class="p">,</span> <span class="n">trend_hp</span> <span class="o">=</span> <span class="n">hp</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># two-sided: uses the whole sample for every quarter</span>
+<span class="n">cyc_hp1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">hp_one_sided</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># one-sided: uses only the data up to each quarter</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation, two-sided:"</span><span class="p">,</span> <span class="n">cyc_hp</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation, one-sided:"</span><span class="p">,</span> <span class="n">cyc_hp1</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest fall, two-sided:"</span><span class="p">,</span> <span class="n">cyc_hp</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">cyc_hp</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest fall, one-sided:"</span><span class="p">,</span> <span class="n">cyc_hp1</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">cyc_hp1</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="p">(</span><span class="n">cyc_hp</span> <span class="o">-</span> <span class="n">cyc_hp1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest gap between the two:"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">gap</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"two-sided"</span><span class="p">:</span> <span class="n">cyc_hp</span><span class="p">,</span> <span class="s2">"one-sided"</span><span class="p">:</span> <span class="n">cyc_hp1</span><span class="p">})</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2010-10-01"</span><span class="p">:</span><span class="s2">"2012-10-01"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Standard deviation, two-sided: 2.2
+Standard deviation, one-sided: 2.38
+Largest fall, two-sided: 2020-04-01 -16.76
+Largest fall, one-sided: 2020-04-01 -16.39
+Largest gap between the two: 1987-01-01 4.74
+            two-sided  one-sided
+date                            
+2010-10-01        2.1       -0.2
+2011-01-01        2.0       -0.5
+2011-04-01        1.6       -1.0
+2011-07-01        1.2       -1.3
+2011-10-01        0.2       -2.1
+2012-01-01       -0.0       -2.0
+2012-04-01       -1.2       -2.7
+2012-07-01       -2.0       -2.8
+2012-10-01       -3.4       -3.3
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The standard deviation of the cycle is 2.20 per cent for the
+two-sided and 2.38 for the one-sided filter. Both find their largest fall in the second
+quarter of 2020, at -16.76 and -16.39 per cent. The largest gap between the two cycles is
+4.74 points, in the first quarter of 1987, near the start of the sample, where the
+one-sided filter has little data. The table shows the two versions from the fourth
+quarter of 2010 to the fourth quarter of 2012, and they disagree about the beginning
+of the recession. At the end of 2010, the two-sided cycle is still at +2.1 per cent and the
+one-sided one is already at -0.2; in the fourth quarter of 2011 they are +0.2 and -2.1. The
+two-sided filter learns later that 2011 was bad because it also sees the low
+quarters of 2012 and 2013, which pull its trend down. (The chronology puts the start of
+that recession in the fourth quarter of 2010.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"log GDP x 100"</span><span class="p">)</span>
+<span class="n">trend_hp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"HP trend"</span><span class="p">)</span>
+<span class="n">cyc_hp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"HP (two-sided)"</span><span class="p">)</span>
+<span class="n">cyc_hp1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"HP one-sided"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% o</span><span class="s2">f trend"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"HP trend (top) and the two HP cycles (bottom)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/8357a12e708af53c354584dd5171ee061e79c47255381f04eccba89f94a5e228.png" src="../../_images/8357a12e708af53c354584dd5171ee061e79c47255381f04eccba89f94a5e228.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A figure with two panels, with the recessions shaded. At the top
+is the log GDP and its HP trend, which follows it closely and smoothly. At the bottom, the
+two HP cycles. They move together most of the time, but the one-sided cycle (orange) is
+lower than the two-sided one in the years 2010 to 2012, and in 2020 both fall to about
+-16 per cent.</p>
+</section>
+<section id="step-6-the-hamilton-filter">
+<h2><span class="section-number">14.7. </span>Step 6: The Hamilton filter<a class="headerlink" href="#step-6-the-hamilton-filter" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the cycle with the Hamilton filter.</p>
+<p><strong>Why.</strong> Hamilton’s idea is to forecast each quarter from data that are two years old,
+using a regression, and call the forecast error the cycle. It needs no choice of
+smoothing parameter, and it does not use the future. The settings <code class="docutils literal notranslate"><span class="pre">h=8,</span> <span class="pre">p=4</span></code> (a horizon of
+8 quarters and 4 lags) are Hamilton’s recommendation for quarterly data. The regression
+cannot be run for the first quarters, which do not have enough past data, so they are
+missing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cyc_ham</span><span class="p">,</span> <span class="n">trend_ham</span> <span class="o">=</span> <span class="n">hamilton_filter</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># h = 8 quarters, p = 4 lags (the quarterly default)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First quarter with a Hamilton value:"</span><span class="p">,</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cyc_ham</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation of the cycle:"</span><span class="p">,</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest fall:"</span><span class="p">,</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest rise:"</span><span class="p">,</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">cyc_ham</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>First quarter with a Hamilton value: 1979-10-01
+Missing values: 11
+Standard deviation of the cycle: 4.68
+Largest fall: 2020-04-01 -18.83
+Largest rise: 2022-04-01 19.94
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first Hamilton value is in the fourth quarter of 1979, and 11
+quarters are missing (the horizon of 8 plus 4 lags, minus 1). The standard deviation of
+the cycle is 4.68 per cent, more than twice that of HP. The largest fall is -18.83 per
+cent in the second quarter of 2020, and the largest <em>rise</em> is +19.94 per cent in the second
+quarter of 2022. The rise is the 2020 fall seen again: two years after the collapse, the
+forecast made from the pre-collapse level was far too low, so the error is large and
+positive. A cycle from this filter has this echo whenever a very large fall happens.</p>
+</section>
+<section id="step-7-the-band-pass-filters-of-baxter-and-king-and-of-christiano-and-fitzgerald">
+<h2><span class="section-number">14.8. </span>Step 7: The band-pass filters of Baxter and King and of Christiano and Fitzgerald<a class="headerlink" href="#step-7-the-band-pass-filters-of-baxter-and-king-and-of-christiano-and-fitzgerald" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We keep only the cycles that last between 6 and 32 quarters (a year and a
+half to 8 years), the usual definition of a business cycle, with two band-pass filters.</p>
+<p><strong>Why.</strong> A band-pass filter passes the movements inside a band of frequencies and removes
+slower movements (the trend) and faster ones (noise). The Baxter-King filter is
+symmetric and needs 12 quarters on each side, so it loses 24 quarters. The
+Christiano-Fitzgerald filter is asymmetric: near the ends it uses all the data it
+has, so it gives a value for every quarter, at the price of a less reliable end.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cyc_bk</span> <span class="o">=</span> <span class="n">bk</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># Baxter-King: cycles of 6 to 32 quarters, loses 12 quarters at each end</span>
+<span class="n">cyc_cf</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cf</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># Christiano-Fitzgerald: the same band, no loss at the ends</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values, BK:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cyc_bk</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">" CF:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cyc_cf</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BK defined from"</span><span class="p">,</span> <span class="n">cyc_bk</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">cyc_bk</span><span class="o">.</span><span class="n">last_valid_index</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation, BK:"</span><span class="p">,</span> <span class="n">cyc_bk</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">" CF:"</span><span class="p">,</span> <span class="n">cyc_cf</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Correlation of BK and CF where both exist:"</span><span class="p">,</span> <span class="n">cyc_bk</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">cyc_cf</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Missing values, BK: 24  CF: 0
+BK defined from 1980-01-01 to 2022-10-01
+Standard deviation, BK: 1.95  CF: 1.54
+Correlation of BK and CF where both exist: 0.81
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> BK has 24 missing values and CF none. BK is defined from the first
+quarter of 1980 to the fourth quarter of 2022. Its standard deviation is 1.95 per cent and
+that of CF is 1.54, much smaller than HP and Hamilton, because the band leaves out the long
+swings. The two cycles are correlated at 0.81 where both exist.</p>
+</section>
+<section id="step-8-a-haar-wavelet">
+<h2><span class="section-number">14.9. </span>Step 8: A Haar wavelet<a class="headerlink" href="#step-8-a-haar-wavelet" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We remove the straight-line drift of log GDP, and then keep the
+components of the wavelet decomposition with periods of 8 to 32 quarters.</p>
+<p><strong>Why.</strong> A wavelet splits a series into components by the length of the cycle, like the
+band-pass filters, but each component is a difference between averages of neighbouring
+periods, so it is local in time: it uses only the past. The Haar wavelet is the simplest.
+<code class="docutils literal notranslate"><span class="pre">haar_cycle</span></code> returns the sum of the components <code class="docutils literal notranslate"><span class="pre">D3</span></code> and <code class="docutils literal notranslate"><span class="pre">D4</span></code>, which are the cycles of 8 to
+32 quarters. The wavelet reacts to the growth rate, so the drift is removed first with
+<code class="docutils literal notranslate"><span class="pre">poly_detrend</span></code> (chapter 7); <code class="docutils literal notranslate"><span class="pre">order=1</span></code> is a straight line.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">detrended</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">poly_detrend</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove the linear drift first</span>
+<span class="n">cyc_wav</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">haar_cycle</span><span class="p">(</span><span class="n">detrended</span><span class="p">)</span>  <span class="c1"># D3 + D4: cycles of 8 to 32 quarters</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cyc_wav</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation of the cycle:"</span><span class="p">,</span> <span class="n">cyc_wav</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest fall:"</span><span class="p">,</span> <span class="n">cyc_wav</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">cyc_wav</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Missing values: 15
+Standard deviation of the cycle: 3.26
+Largest fall: 2021-01-01 -8.48
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> 15 values are missing at the start, the quarters the wavelet needs
+to compute its first averages. The standard deviation of the cycle is 3.26 per cent, and
+its largest fall is -8.48 per cent in the first quarter of 2021: this filter, which averages
+over several quarters, smears the 2020 fall over the quarters that follow, instead of
+putting it all in the second quarter of 2020.</p>
+</section>
+<section id="step-9-compare-the-six-cycles-in-a-table">
+<h2><span class="section-number">14.10. </span>Step 9: Compare the six cycles in a table<a class="headerlink" href="#step-9-compare-the-six-cycles-in-a-table" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We put the six cycles in one table, and we compute three numbers for each, for
+1980 to 2019.</p>
+<p><strong>Why.</strong> The sample stops before 2020, because one quarter of -16 per cent would decide
+the numbers. The <em>standard deviation</em> measures the size of the cycle. The <em>first
+autocorrelation</em>, AR(1), measures its persistence: values near 1 mean that the cycle
+changes slowly from one quarter to the next. The <em>correlation with HP</em> measures how
+similar a method is to the most common one. The last lines print the quarter where each
+cycle is at its lowest.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cycles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>  <span class="c1"># one column per method</span>
+    <span class="p">{</span>
+        <span class="s2">"HP"</span><span class="p">:</span> <span class="n">cyc_hp</span><span class="p">,</span>
+        <span class="s2">"HP one-sided"</span><span class="p">:</span> <span class="n">cyc_hp1</span><span class="p">,</span>
+        <span class="s2">"Hamilton"</span><span class="p">:</span> <span class="n">cyc_ham</span><span class="p">,</span>
+        <span class="s2">"BK"</span><span class="p">:</span> <span class="n">cyc_bk</span><span class="p">,</span>
+        <span class="s2">"CF"</span><span class="p">:</span> <span class="n">cyc_cf</span><span class="p">,</span>
+        <span class="s2">"wavelet"</span><span class="p">:</span> <span class="n">cyc_wav</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">cycles</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1980"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>  <span class="c1"># stop before the 2020 collapse</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"std"</span><span class="p">:</span> <span class="n">sample</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>  <span class="c1"># size of the cycle</span>
+        <span class="s2">"AR(1)"</span><span class="p">:</span> <span class="n">sample</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">autocorr</span><span class="p">()),</span>  <span class="c1"># persistence</span>
+        <span class="s2">"corr with HP"</span><span class="p">:</span> <span class="n">sample</span><span class="o">.</span><span class="n">corrwith</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"HP"</span><span class="p">]),</span>  <span class="c1"># similarity to HP</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Quarter of the lowest value, 1980-2019:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>               std  AR(1)  corr with HP
+HP            1.81   0.92          1.00
+HP one-sided  2.00   0.94          0.23
+Hamilton      3.97   0.96          0.62
+BK            1.60   0.95          0.95
+CF            1.12   0.90          0.61
+wavelet       3.19   0.99          0.60
+Quarter of the lowest value, 1980-2019:
+HP              1986-01-01
+HP one-sided    1993-04-01
+Hamilton        2012-10-01
+BK              1986-01-01
+CF              2009-04-01
+wavelet         2013-04-01
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per method.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>std</p></th>
+<th class="head"><p>AR(1)</p></th>
+<th class="head"><p>corr with HP</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HP</p></td>
+<td><p>1.81</p></td>
+<td><p>0.92</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>HP one-sided</p></td>
+<td><p>2.00</p></td>
+<td><p>0.94</p></td>
+<td><p>0.23</p></td>
+</tr>
+<tr class="row-even"><td><p>Hamilton</p></td>
+<td><p>3.97</p></td>
+<td><p>0.96</p></td>
+<td><p>0.62</p></td>
+</tr>
+<tr class="row-odd"><td><p>BK</p></td>
+<td><p>1.60</p></td>
+<td><p>0.95</p></td>
+<td><p>0.95</p></td>
+</tr>
+<tr class="row-even"><td><p>CF</p></td>
+<td><p>1.12</p></td>
+<td><p>0.90</p></td>
+<td><p>0.61</p></td>
+</tr>
+<tr class="row-odd"><td><p>wavelet</p></td>
+<td><p>3.19</p></td>
+<td><p>0.99</p></td>
+<td><p>0.60</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The size of the cycle depends on the method by a factor of 3.5: from 1.12 per cent (CF)
+to 3.97 (Hamilton). All cycles are persistent (AR(1) between 0.90 and 0.99). The two-sided
+HP and BK are almost the same (0.95), but the one-sided HP has a correlation of only 0.23 with
+the two-sided one: the same filter gives a very different history when it can only look
+back. The last lines give the lowest quarter in each method. They are not the same: the first
+quarter of 1986 (HP and BK), the second quarter of 1993 (one-sided HP), the second of 2009
+(CF), the fourth of 2012 (Hamilton) and the second of 2013 (wavelet). Two of them, the
+one-sided HP and Hamilton, are inside a recession of the chronology (1992 to 1993 and 2010
+to 2013). CF and the wavelet are one quarter after the end of one (2008 to 2009 and 2010
+to 2013). HP and BK are in 1986, two years after the last recession of the chronology.</p>
+</section>
+<section id="step-10-draw-the-cycles-in-one-figure">
+<h2><span class="section-number">14.11. </span>Step 10: Draw the cycles in one figure<a class="headerlink" href="#step-10-draw-the-cycles-in-one-figure" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We plot the six cycles in two panels, from 1980, with the recessions
+shaded.</p>
+<p><strong>Why.</strong> The table gives a summary, and the figure shows when the methods agree. The panels
+split the methods into the three that depend on a trend choice or a forecast (top) and
+the three that keep a band of frequencies (bottom), so that the lines are easier to read.
+This is the figure at the top of the README of the repository.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># two panels, shared time axis</span>
+<span class="n">cycles</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1980"</span><span class="p">:,</span> <span class="p">[</span><span class="s2">"HP"</span><span class="p">,</span> <span class="s2">"HP one-sided"</span><span class="p">,</span> <span class="s2">"Hamilton"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">cycles</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1980"</span><span class="p">:,</span> <span class="p">[</span><span class="s2">"BK"</span><span class="p">,</span> <span class="s2">"CF"</span><span class="p">,</span> <span class="s2">"wavelet"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>  <span class="c1"># same decoration on both panels</span>
+    <span class="n">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% o</span><span class="s2">f trend"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal real GDP cycle, recessions shaded"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/86002a7a2c068035f9bedfed9fe52569638b397afca49b4974b1523c994509d8.png" src="../../_images/86002a7a2c068035f9bedfed9fe52569638b397afca49b4974b1523c994509d8.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Two panels with grey bands. In the top panel, the three cycles
+move together between 1993 and 2008 inside a band of about plus or minus 5 per cent, and then
+fall in the recessions of 2010 to 2013 and in 2020. The Hamilton cycle (green) is the widest. It
+reaches -10 per cent in 2012 and +20 in 2022, the echo of Step 6. In the bottom panel, the BK
+and CF cycles are smoother and nearly equal in 2020, at about -8 per cent, while the wavelet
+(green) has long swings: +6 per cent in 1988 to 1990, and -7 per cent in 2013. BK stops in
+2022. After 2020 the chronology ends, so no band is drawn for the later years.</p>
+</section>
+<section id="step-11-which-cycle-lines-up-with-the-recessions">
+<h2><span class="section-number">14.12. </span>Step 11: Which cycle lines up with the recessions?<a class="headerlink" href="#step-11-which-cycle-lines-up-with-the-recessions" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> For each method, we compute the average cycle in the recession quarters
+of the chronology and in the other quarters, from 1980 to 2019.</p>
+<p><strong>Why.</strong> A good measure of the cycle should be low in a recession and high outside it.
+The chronology comes from a different source, so it is a fair test. <code class="docutils literal notranslate"><span class="pre">in_rec</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> in
+the recession quarters, and <code class="docutils literal notranslate"><span class="pre">~in_rec</span></code> (not <code class="docutils literal notranslate"><span class="pre">in_rec</span></code>) selects the others. The difference
+between the two averages shows how well each method separates recessions from the rest.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">in_rec</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1980"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>  <span class="c1"># recession quarters of the chronology</span>
+<span class="n">avg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"recession"</span><span class="p">:</span> <span class="n">sample</span><span class="p">[</span><span class="n">in_rec</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>  <span class="c1"># average cycle in recession quarters</span>
+        <span class="s2">"expansion"</span><span class="p">:</span> <span class="n">sample</span><span class="p">[</span><span class="o">~</span><span class="n">in_rec</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>  <span class="c1"># average cycle in the other quarters</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">avg</span><span class="p">[</span><span class="s2">"difference"</span><span class="p">]</span> <span class="o">=</span> <span class="n">avg</span><span class="p">[</span><span class="s2">"expansion"</span><span class="p">]</span> <span class="o">-</span> <span class="n">avg</span><span class="p">[</span><span class="s2">"recession"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">in_rec</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"recession quarters and"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">in_rec</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"other quarters"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">avg</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>28 recession quarters and 132 other quarters
+              recession  expansion  difference
+HP                -0.16       0.29        0.45
+HP one-sided      -2.48       0.41        2.89
+Hamilton          -3.70       0.45        4.15
+BK                -0.04       0.29        0.33
+CF                 0.01       0.19        0.18
+wavelet           -1.75       0.64        2.40
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first line: 28 recession quarters and 132 other quarters (two of
+the 30 quarters of the chronology are in 2020). The table of averages is</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>recession</p></th>
+<th class="head"><p>expansion</p></th>
+<th class="head"><p>difference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HP</p></td>
+<td><p>-0.16</p></td>
+<td><p>0.29</p></td>
+<td><p>0.45</p></td>
+</tr>
+<tr class="row-odd"><td><p>HP one-sided</p></td>
+<td><p>-2.48</p></td>
+<td><p>0.41</p></td>
+<td><p>2.89</p></td>
+</tr>
+<tr class="row-even"><td><p>Hamilton</p></td>
+<td><p>-3.70</p></td>
+<td><p>0.45</p></td>
+<td><p>4.15</p></td>
+</tr>
+<tr class="row-odd"><td><p>BK</p></td>
+<td><p>-0.04</p></td>
+<td><p>0.29</p></td>
+<td><p>0.33</p></td>
+</tr>
+<tr class="row-even"><td><p>CF</p></td>
+<td><p>0.01</p></td>
+<td><p>0.19</p></td>
+<td><p>0.18</p></td>
+</tr>
+<tr class="row-odd"><td><p>wavelet</p></td>
+<td><p>-1.75</p></td>
+<td><p>0.64</p></td>
+<td><p>2.40</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three methods separate the recessions clearly: Hamilton (a gap of 4.15 points), the
+one-sided HP (2.89) and the wavelet (2.40). They have in common that the value for a
+quarter is built from that quarter and earlier ones. The two-sided HP and the band-pass
+filters barely distinguish the recessions: the average cycle in a recession is -0.16 per
+cent for HP, -0.04 for BK and +0.01 for CF, all close to zero, because the filters smooth
+over the long recessions and leave part of them in the trend. For a long recession, as in
+Portugal in 2010 to 2013, the choice of filter changes what is called a recession.</p>
+</section>
+<section id="what-to-keep-in-mind">
+<h2><span class="section-number">14.13. </span>What to keep in mind<a class="headerlink" href="#what-to-keep-in-mind" title="Link to this heading">#</a></h2>
+<p>Four points about reading these cycles.</p>
+<ul class="simple">
+<li><p><strong>The cycle is the filter.</strong> The same series gives cycles whose size differs by a factor
+of 3.5 and whose lowest points are in different decades. State which filter and which
+settings you used, and show at least one other.</p></li>
+<li><p><strong>The end of the sample.</strong> Two-sided and band-pass filters change at the end of the
+sample when a new quarter arrives. The one-sided HP and the Hamilton filter do not use
+the future, so they are the ones to use for real-time work.</p></li>
+<li><p><strong>Outliers.</strong> The collapse of the second quarter of 2020 is the largest value of every
+filter, and the Hamilton filter repeats it with the opposite sign two years later. Report
+results with and without 2020.</p></li>
+<li><p><strong>Revisions.</strong> The national accounts are revised, so a cycle computed today changes
+when the series is revised. This is why the snapshot and the provenance record are kept
+with the results.</p></li>
+</ul>
+</section>
+<section id="in-your-projects">
+<h2><span class="section-number">14.14. </span>In your projects<a class="headerlink" href="#in-your-projects" title="Link to this heading">#</a></h2>
+<p>The recipes of this chapter are in the toolkit: <code class="docutils literal notranslate"><span class="pre">econts.filters</span></code> has <code class="docutils literal notranslate"><span class="pre">hp</span></code>, <code class="docutils literal notranslate"><span class="pre">hp_one_sided</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hamilton_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">bk</span></code>, <code class="docutils literal notranslate"><span class="pre">cf</span></code>, <code class="docutils literal notranslate"><span class="pre">poly_detrend</span></code> and <code class="docutils literal notranslate"><span class="pre">haar_cycle</span></code>, all returning the
+cycle first. The command line has the same filters:
+<code class="docutils literal notranslate"><span class="pre">econts</span> <span class="pre">filter</span> <span class="pre">gdp.csv</span> <span class="pre">--log</span> <span class="pre">--method</span> <span class="pre">hamilton</span> <span class="pre">--out</span> <span class="pre">cycle.csv</span></code>. (See the toolkit page for
+the full list.)</p>
+</section>
+<section id="summary">
+<h2><span class="section-number">14.15. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>BPstat’s historical series of real GDP starts in 1977, so it covers four business
+cycles; the series of Eurostat starts in 1995.</p></li>
+<li><p>Take <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">*</span> <span class="pre">log</span></code> of the level, and the cycle comes out in per cent.</p></li>
+<li><p>Six filters applied to the same series give cycles of very different size (a
+standard deviation from 1.1 to 4.0 per cent) and with different lowest points.</p></li>
+<li><p>The two-sided HP filter and the band-pass filters barely separate the recessions of the
+chronology from the rest; the one-sided HP, the Hamilton filter and the wavelet do.</p></li>
+<li><p>One quarter, the second of 2020, decides the largest value of every filter. Report the
+results with and without it.</p></li>
+<li><p>Keep the source, the snapshot and the provenance record with the results.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">14.16. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Repeat Step 5 with <code class="docutils literal notranslate"><span class="pre">lamb=400</span></code> instead of 1600. Does the standard deviation of the
+cycle rise or fall? Why? <em>(Hint: a smaller <code class="docutils literal notranslate"><span class="pre">lamb</span></code> lets the trend follow the data
+more closely.)</em></p></li>
+<li><p>Print the quarter of the lowest value of each cycle between 2008 and 2014 only. Which
+method puts it closest to the fourth quarter of 2012? <em>(Step 9. Hint:
+<code class="docutils literal notranslate"><span class="pre">cycles.loc[&quot;2008-01-01&quot;:&quot;2014-10-01&quot;].idxmin()</span></code>.)</em></p></li>
+<li><p>Repeat Step 11 for 2008 to 2019 only. Do the three methods that separate the
+recessions still do so? <em>(Hint: <code class="docutils literal notranslate"><span class="pre">sample.loc[&quot;2008-01-01&quot;:]</span></code> and <code class="docutils literal notranslate"><span class="pre">in_rec.loc[&quot;2008-01-01&quot;:]</span></code>.)</em></p></li>
+<li><p>Save the figure of Step 10 as a PNG file with <code class="docutils literal notranslate"><span class="pre">fig.savefig(&quot;cycles.png&quot;,</span> <span class="pre">dpi=150)</span></code>.
+Add a title that names the series and the sample.</p></li>
+<li><p>Do the same for private consumption (series 12562585), which is in the same dataset.
+Is its cycle larger or smaller than that of GDP? <em>(Steps 2 and 3. This needs an
+internet connection, because the snapshot holds only GDP: in <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, delete the two
+<code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines, and change <code class="docutils literal notranslate"><span class="pre">GDP_ID</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/14"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../13/tax-revenue.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>Case study: Portuguese tax revenue</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../15/industrial-production.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">15. </span>Case study: Portuguese industrial production</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">14.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">14.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-gdp-series">14.3. Step 2: Fetch the GDP series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-take-the-logarithm">14.4. Step 3: Take the logarithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-read-the-recession-chronology-and-shade-the-recessions">14.5. Step 4: Read the recession chronology and shade the recessions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-the-hodrick-prescott-filter-two-sided-and-one-sided">14.6. Step 5: The Hodrick-Prescott filter, two-sided and one-sided</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-the-hamilton-filter">14.7. Step 6: The Hamilton filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-the-band-pass-filters-of-baxter-and-king-and-of-christiano-and-fitzgerald">14.8. Step 7: The band-pass filters of Baxter and King and of Christiano and Fitzgerald</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-a-haar-wavelet">14.9. Step 8: A Haar wavelet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-the-six-cycles-in-a-table">14.10. Step 9: Compare the six cycles in a table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-draw-the-cycles-in-one-figure">14.11. Step 10: Draw the cycles in one figure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-which-cycle-lines-up-with-the-recessions">14.12. Step 11: Which cycle lines up with the recessions?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">14.13. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-projects">14.14. In your projects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">14.15. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">14.16. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

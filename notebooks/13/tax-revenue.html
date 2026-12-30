@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>13. Case study: Portuguese tax revenue &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/13/tax-revenue';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="14. Case study: the Portuguese GDP cycle" href="../14/portugal-gdp-cycle.html" />
+    <link rel="prev" title="12. Paper-quality figures: impulse responses and decompositions" href="../11/paper-figures.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/13/tax-revenue.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/13/tax-revenue.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/13/tax-revenue.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Case study: Portuguese tax revenue</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">13.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">13.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-four-tax-series">13.3. Step 2: Fetch the four tax series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-turn-the-cumulated-series-into-monthly-amounts">13.4. Step 3: Turn the cumulated series into monthly amounts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-check-the-monthly-amounts-against-the-annual-totals">13.5. Step 4: Check the monthly amounts against the annual totals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compute-the-trailing-12-month-sum">13.6. Step 5: Compute the trailing 12-month sum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-take-out-the-seasonal-pattern">13.7. Step 6: Take out the seasonal pattern</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-check-what-the-adjustment-does-to-the-12-month-sums">13.8. Step 7: Check what the adjustment does to the 12-month sums</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-split-the-12-month-sums-into-trend-and-cycle">13.9. Step 8: Split the 12-month sums into trend and cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">13.10. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">13.11. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.12. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="case-study-portuguese-tax-revenue">
+<h1><span class="section-number">13. </span>Case study: Portuguese tax revenue<a class="headerlink" href="#case-study-portuguese-tax-revenue" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit and the BPstat wrapper on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual" bpstat-client
+    <span class="o">!</span>git<span class="w"> </span>clone<span class="w"> </span>-q<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/hmorao95/econ-time-series-manual<span class="w"> </span>/content/manual
+    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"/content/manual/notebooks/13"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wrapkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">io</span><span class="p">,</span> <span class="n">provenance</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>This chapter applies the book to one real dataset, from the first step to the last. It
+fetches four monthly series from the Banco de Portugal’s budget outturn with the code of
+chapter 1, and then turns them into annual totals, seasonally adjusts them and splits them
+into trend and cycle with the tools of chapters 4, 6, 7 and 8. The <em>budget outturn</em> is
+the record of what the State actually collected and spent. The series are the State’s
+revenue from</p>
+<ul class="simple">
+<li><p><strong>IVA</strong>, value added tax (series 88877),</p></li>
+<li><p><strong>ISP</strong>, the tax on oil products (series 88878),</p></li>
+<li><p><strong>IRS</strong>, personal income tax (series 88899), and</p></li>
+<li><p><strong>IRC</strong>, corporate income tax (series 88900),</p></li>
+</ul>
+<p>in millions of euros, <strong>cumulated since January</strong>: each month holds the total collected
+from January up to that month, and the count starts again in the next January. The data
+run from January 2000 to December 2024. They come from one request, with a provenance
+record and a committed snapshot (<code class="docutils literal notranslate"><span class="pre">snapshot-bpstat-tax</span></code>), so the notebook runs offline
+and gives the same numbers every time.</p>
+<p>You will work through eight steps:</p>
+<ol class="arabic simple">
+<li><p>write a function that builds a series from the saved snapshot, with a provenance record;</p></li>
+<li><p>fetch the four tax series and reshape them into one table;</p></li>
+<li><p>turn the cumulated series into monthly amounts;</p></li>
+<li><p>add the months up into annual totals, as a check, and look at the months with a
+negative amount;</p></li>
+<li><p>compute the trailing 12-month sum, a revenue figure that updates every month;</p></li>
+<li><p>take out the seasonal pattern;</p></li>
+<li><p>check how much the seasonal adjustment changes the 12-month sums;</p></li>
+<li><p>split the 12-month sums into trend and cycle.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">13.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 1 shows how a series is fetched by its code and replayed
+from a snapshot, and the chapter reuses it in Steps 1 and 2. It also helps to know
+chapter 3 (differences), chapter 4 (annual totals), chapter 6 (seasonal adjustment),
+chapter 7 (the Hodrick-Prescott filter) and chapter 8 (rolling windows). Each step
+says what it uses. On your own computer, install the packages once, in a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"</span><span class="w"> </span>bpstat-client
+</pre></div>
+</div>
+<p>No account, key or internet connection is needed: the answers were recorded in the
+folder <code class="docutils literal notranslate"><span class="pre">snapshot-bpstat-tax</span></code>, next to the notebook, and the chapter replays them.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>. Run the cells in order, from
+the top: a cell uses the variables created by the cells above it. Step 6 takes about
+half a minute: it runs the seasonal adjustment eight times.</p>
+<p><strong>If something goes wrong.</strong> Chapter 1 explains the general errors. The ones you are
+most likely to meet here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">The</span> <span class="pre">snapshot</span> <span class="pre">folder</span> <span class="pre">'snapshot-bpstat-tax'</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>: the
+notebook is not running in its own folder, so it cannot find the snapshot. Open the
+notebook from <code class="docutils literal notranslate"><span class="pre">notebooks/13</span></code>, or move to that folder first. (On Google Colab, the first
+cell does this for you.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'ytd'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">flow</span></code>, <code class="docutils literal notranslate"><span class="pre">rolling</span></code>, <code class="docutils literal notranslate"><span class="pre">adjusted</span></code>): you skipped
+a cell. Run the cells above it again, in order.</p></li>
+<li><p>The seasonally adjusted series is empty (all <code class="docutils literal notranslate"><span class="pre">NaN</span></code>), or a warning about a logarithm
+of a negative number: you called <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> without <code class="docutils literal notranslate"><span class="pre">log=False</span></code> on a series with
+negative months (IRS and IRC). Step 6 explains why.</p></li>
+</ul>
+</section>
+<section id="step-1-write-a-function-that-builds-a-series-from-the-snapshot">
+<h2><span class="section-number">13.2. </span>Step 1: Write a function that builds a series from the snapshot<a class="headerlink" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, a function that fetches a series, writes it to a
+CSV file in a temporary folder, writes a record of where it came from next to it, and
+returns both the data and the record.</p>
+<p><strong>Why.</strong> Chapter 1 explained the idea: a series downloaded by hand cannot be rebuilt, a
+series fetched by code can. A <em>snapshot</em> is a folder with the raw answers of the data
+provider, saved once. In <em>replay</em> mode the wrapper reads the answers from that folder
+instead of asking the provider, so the notebook needs no network and always gives the
+same numbers. The two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines switch replay on and say which folder to
+read. An <em>environment variable</em> is a named setting that programs can read. The
+<em>provenance</em> record lists the requests, the time and the file fingerprints behind the
+data. <code class="docutils literal notranslate"><span class="pre">log.mark()</span></code> notes the position in the session log before the fetch, and
+<code class="docutils literal notranslate"><span class="pre">log.since(mark)</span></code> returns only what happened after it.</p>
+<p>The cell only defines the function (and the setup cell above created the temporary
+folder <code class="docutils literal notranslate"><span class="pre">out</span></code>), so it prints nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_pt</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">fetch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build one series with provenance from a snapshot folder; return frame and record."""</span>
+    <span class="c1"># replay mode: read the saved answers instead of asking the provider</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"replay"</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="n">folder</span>
+    <span class="c1"># note where the session log stands now, so the record covers only this fetch</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>  <span class="c1"># the function we are given does the actual request</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="c1"># write the CSV and, next to it, the provenance record</span>
+    <span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">frame</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing: defining a function prints no output.</p>
+</section>
+<section id="step-2-fetch-the-four-tax-series">
+<h2><span class="section-number">13.3. </span>Step 2: Fetch the four tax series<a class="headerlink" href="#step-2-fetch-the-four-tax-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask BPstat (the Banco de Portugal’s statistics service) for the four
+series by their numeric codes, from 2000 to 2024, and then reshape the answer into one
+table with one column per tax.</p>
+<p><strong>Why.</strong> The wrapper (<code class="docutils literal notranslate"><span class="pre">bpstat-client</span></code>, chapter 1) returns a <em>tidy</em> table: one row per
+observation, with the date, the series code, the value and the unit. That is convenient
+to store but awkward to analyse. <em>Pivoting</em> turns it into a wide table with one row per
+month and one column per series, which is what the rest of the chapter needs.
+<code class="docutils literal notranslate"><span class="pre">TAXES</span></code> maps each code to a short name, so the columns are called <code class="docutils literal notranslate"><span class="pre">IVA</span></code>, <code class="docutils literal notranslate"><span class="pre">ISP</span></code>, <code class="docutils literal notranslate"><span class="pre">IRS</span></code>
+and <code class="docutils literal notranslate"><span class="pre">IRC</span></code> instead of numbers. The name <code class="docutils literal notranslate"><span class="pre">ytd</span></code> stands for <em>year to date</em>, which is what a
+cumulated series is. <code class="docutils literal notranslate"><span class="pre">ytd.index.freq</span> <span class="pre">=</span> <span class="pre">&quot;MS&quot;</span></code> tells pandas the dates are month starts,
+one per month (chapter 2).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># series code -&gt; short name</span>
+<span class="n">TAXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"88877"</span><span class="p">:</span> <span class="s2">"IVA"</span><span class="p">,</span> <span class="s2">"88878"</span><span class="p">:</span> <span class="s2">"ISP"</span><span class="p">,</span> <span class="s2">"88899"</span><span class="p">:</span> <span class="s2">"IRS"</span><span class="p">,</span> <span class="s2">"88900"</span><span class="p">:</span> <span class="s2">"IRC"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_taxes</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">bpstat</span>  <span class="c1"># the BPstat wrapper</span>
+
+    <span class="k">with</span> <span class="n">bpstat</span><span class="o">.</span><span class="n">BPStatClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span>
+            <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">TAXES</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2000"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+
+<span class="n">taxes</span><span class="p">,</span> <span class="n">tax_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"bpstat_taxes"</span><span class="p">,</span> <span class="s2">"snapshot-bpstat-tax"</span><span class="p">,</span> <span class="n">fetch_taxes</span><span class="p">)</span>
+
+<span class="c1"># the long (tidy) table: one row per date and series</span>
+<span class="n">taxes</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>series_id</th>
+      <th>value</th>
+      <th>unit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2000-01-01</td>
+      <td>88877</td>
+      <td>682.4</td>
+      <td>Millions of euros</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2000-02-01</td>
+      <td>88877</td>
+      <td>1661.5</td>
+      <td>Millions of euros</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2000-03-01</td>
+      <td>88877</td>
+      <td>2284.5</td>
+      <td>Millions of euros</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># long -&gt; wide: one row per month, one column per tax</span>
+<span class="n">ytd</span> <span class="o">=</span> <span class="n">taxes</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"series_id"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">TAXES</span><span class="p">)</span>
+<span class="c1"># tell pandas the dates are month starts</span>
+<span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="s2">"MS"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tax_record</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows, </span><span class="si">{</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ytd</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1200 rows, 2000-01 to 2024-12
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series_id</th>
+      <th>IVA</th>
+      <th>ISP</th>
+      <th>IRS</th>
+      <th>IRC</th>
+    </tr>
+    <tr>
+      <th>date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2024-10-01</th>
+      <td>19271.0</td>
+      <td>2836.0</td>
+      <td>14221.0</td>
+      <td>7926.0</td>
+    </tr>
+    <tr>
+      <th>2024-11-01</th>
+      <td>22128.0</td>
+      <td>3168.0</td>
+      <td>15031.0</td>
+      <td>8066.0</td>
+    </tr>
+    <tr>
+      <th>2024-12-01</th>
+      <td>24183.0</td>
+      <td>3449.0</td>
+      <td>17019.0</td>
+      <td>10228.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> In the first cell, the first three rows of the long table:
+the dates 2000-01-01, 2000-02-01 and 2000-03-01 for series <code class="docutils literal notranslate"><span class="pre">88877</span></code> (IVA), with the
+values 682.4, 1661.5 and 2284.5 and the unit “Millions of euros”. The values grow
+within the year because they are cumulated.</p>
+<p>In the second cell, a line saying <code class="docutils literal notranslate"><span class="pre">1200</span> <span class="pre">rows,</span> <span class="pre">2000-01</span> <span class="pre">to</span> <span class="pre">2024-12</span></code>: 4 series x 300
+months (25 years x 12 months). Below it, the last three rows of the wide table, the
+months October to December 2024 (rounded to millions of euros):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>date</p></th>
+<th class="head"><p>IVA</p></th>
+<th class="head"><p>ISP</p></th>
+<th class="head"><p>IRS</p></th>
+<th class="head"><p>IRC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2024-10-01</p></td>
+<td><p>19,271</p></td>
+<td><p>2,836</p></td>
+<td><p>14,221</p></td>
+<td><p>7,926</p></td>
+</tr>
+<tr class="row-odd"><td><p>2024-11-01</p></td>
+<td><p>22,128</p></td>
+<td><p>3,168</p></td>
+<td><p>15,031</p></td>
+<td><p>8,066</p></td>
+</tr>
+<tr class="row-even"><td><p>2024-12-01</p></td>
+<td><p>24,183</p></td>
+<td><p>3,449</p></td>
+<td><p>17,019</p></td>
+<td><p>10,228</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each number is larger than the one above it, as it should be for a series that is
+cumulated within the year. December is the total of the whole year.</p>
+</section>
+<section id="step-3-turn-the-cumulated-series-into-monthly-amounts">
+<h2><span class="section-number">13.4. </span>Step 3: Turn the cumulated series into monthly amounts<a class="headerlink" href="#step-3-turn-the-cumulated-series-into-monthly-amounts" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the amount collected in each month: the difference from the
+previous month, except in January, where the cumulated value already is the monthly
+amount.</p>
+<p><strong>Why.</strong> Seasonal adjustment and most analysis need the amount per period, not the
+running total. The <em>monthly flow</em> of March is the cumulated value at the end of March
+minus the one at the end of February. In January there is nothing to subtract, because
+the count has just restarted. Chapter 1 (Step 11) does the same with another series.
+<code class="docutils literal notranslate"><span class="pre">groupby(ytd.index.year).diff()</span></code> takes the difference within each calendar year, so it
+never subtracts December from the next January; it leaves a missing value in January,
+which the next two lines fill with the cumulated value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># difference within each calendar year (January becomes missing)</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="n">ytd</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="c1"># in January the cumulated value is already the monthly amount</span>
+<span class="n">january</span> <span class="o">=</span> <span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="n">flow</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">january</span><span class="p">]</span> <span class="o">=</span> <span class="n">ytd</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">january</span><span class="p">]</span>
+
+<span class="c1"># the cumulated values and the monthly amounts, first three months</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ytd</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flow</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>series_id      IVA    ISP     IRS    IRC
+date                                    
+2000-01-01   682.0  190.0   682.0  100.0
+2000-02-01  1662.0  348.0  1189.0  170.0
+2000-03-01  2284.0  509.0  1719.0  278.0
+series_id     IVA    ISP    IRS    IRC
+date                                  
+2000-01-01  682.0  190.0  682.0  100.0
+2000-02-01  979.0  157.0  506.0   70.0
+2000-03-01  623.0  162.0  530.0  108.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two small tables, for January to March 2000. The first is
+cumulated: IVA 682, 1,662 and 2,284. The second is the monthly amount: IVA 682, 979 and
+623. February is 1,662 - 682 = 979, March is 2,284 - 1,662 = 623, and January is
+unchanged. The same holds for the other three columns (for example, IRS: 682, 506 and
+530).</p>
+</section>
+<section id="step-4-check-the-monthly-amounts-against-the-annual-totals">
+<h2><span class="section-number">13.5. </span>Step 4: Check the monthly amounts against the annual totals<a class="headerlink" href="#step-4-check-the-monthly-amounts-against-the-annual-totals" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We add up the monthly amounts of each calendar year and compare the sum
+with the cumulated value in December. We also count the months with a negative amount.</p>
+<p><strong>Why.</strong> The monthly amounts were computed from the cumulated series, so their sum over a
+year must give back the December value. <code class="docutils literal notranslate"><span class="pre">assert</span></code> stops with an error if the condition
+is false, so it is a check on the whole transformation: if it passes, the cell shows no
+message at all. (<code class="docutils literal notranslate"><span class="pre">.abs().max().max()</span></code> is the largest absolute difference over all years
+and taxes; it must be smaller than 0.000001.)</p>
+<p>Another thing to look at is the sign. Personal and corporate income tax are
+<em>net of refunds</em>: the State pays back some tax each year (for instance, when a taxpayer’s
+yearly return shows that too much was withheld), and the amount in a month is what was
+collected minus what was repaid. A month in which the State repays more than it
+collects has a <strong>negative</strong> amount.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sum of the twelve monthly amounts, year by year</span>
+<span class="n">annual</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">flow</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="c1"># the cumulated value in December of each year</span>
+<span class="n">december</span> <span class="o">=</span> <span class="n">ytd</span><span class="p">[</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2025</span><span class="p">))</span>
+<span class="c1"># stop with an error if the two ever differ</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">annual</span> <span class="o">-</span> <span class="n">december</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-6</span>  <span class="c1"># December = sum of the year</span>
+
+<span class="c1"># number of months with a negative amount, by tax</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Months with a negative flow:"</span><span class="p">,</span> <span class="p">(</span><span class="n">flow</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="c1"># a few annual totals</span>
+<span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2019</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">2024</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Months with a negative flow: {'IVA': 0, 'ISP': 0, 'IRS': 7, 'IRC': 24}
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series_id</th>
+      <th>IVA</th>
+      <th>ISP</th>
+      <th>IRS</th>
+      <th>IRC</th>
+    </tr>
+    <tr>
+      <th>date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2000</th>
+      <td>8673.0</td>
+      <td>2114.0</td>
+      <td>6740.0</td>
+      <td>4470.0</td>
+    </tr>
+    <tr>
+      <th>2010</th>
+      <td>12146.0</td>
+      <td>2406.0</td>
+      <td>8937.0</td>
+      <td>4592.0</td>
+    </tr>
+    <tr>
+      <th>2019</th>
+      <td>17863.0</td>
+      <td>3517.0</td>
+      <td>13171.0</td>
+      <td>6317.0</td>
+    </tr>
+    <tr>
+      <th>2020</th>
+      <td>16367.0</td>
+      <td>3346.0</td>
+      <td>13562.0</td>
+      <td>5053.0</td>
+    </tr>
+    <tr>
+      <th>2024</th>
+      <td>24183.0</td>
+      <td>3449.0</td>
+      <td>17019.0</td>
+      <td>10228.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> The check passes, so there is no error message. Then one line
+with the count of negative months: <code class="docutils literal notranslate"><span class="pre">{'IVA':</span> <span class="pre">0,</span> <span class="pre">'ISP':</span> <span class="pre">0,</span> <span class="pre">'IRS':</span> <span class="pre">7,</span> <span class="pre">'IRC':</span> <span class="pre">24}</span></code>. IVA and
+ISP are never negative. IRS has seven negative months out of 300, and IRC has 24. (Of
+the 24 negative IRC months, 21 are Augusts.) Below it, a table of annual totals, in
+millions of euros:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>year</p></th>
+<th class="head"><p>IVA</p></th>
+<th class="head"><p>ISP</p></th>
+<th class="head"><p>IRS</p></th>
+<th class="head"><p>IRC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2000</p></td>
+<td><p>8,673</p></td>
+<td><p>2,114</p></td>
+<td><p>6,740</p></td>
+<td><p>4,470</p></td>
+</tr>
+<tr class="row-odd"><td><p>2010</p></td>
+<td><p>12,146</p></td>
+<td><p>2,406</p></td>
+<td><p>8,937</p></td>
+<td><p>4,592</p></td>
+</tr>
+<tr class="row-even"><td><p>2019</p></td>
+<td><p>17,863</p></td>
+<td><p>3,517</p></td>
+<td><p>13,171</p></td>
+<td><p>6,317</p></td>
+</tr>
+<tr class="row-odd"><td><p>2020</p></td>
+<td><p>16,367</p></td>
+<td><p>3,346</p></td>
+<td><p>13,562</p></td>
+<td><p>5,053</p></td>
+</tr>
+<tr class="row-even"><td><p>2024</p></td>
+<td><p>24,183</p></td>
+<td><p>3,449</p></td>
+<td><p>17,019</p></td>
+<td><p>10,228</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In 2020 IVA, ISP and IRC fell compared with 2019 (IVA by about 8 per cent), while IRS
+rose. The 2024 row is the December values of Step 2.</p>
+</section>
+<section id="step-5-compute-the-trailing-12-month-sum">
+<h2><span class="section-number">13.6. </span>Step 5: Compute the trailing 12-month sum<a class="headerlink" href="#step-5-compute-the-trailing-12-month-sum" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> For each month we add up that month and the eleven before it.</p>
+<p><strong>Why.</strong> Calendar-year totals update once a year, in December. The <strong>trailing 12-month
+sum</strong> (also called the <em>rolling</em> sum, chapter 8) updates every month and always covers a
+full year, so it is the usual way to follow <em>annualised</em> revenue (revenue per year)
+between December readings. It also removes most of the seasonal pattern, because it
+always contains every month of the year once. In December the two coincide. The
+first eleven months have no full year behind them, so <code class="docutils literal notranslate"><span class="pre">dropna()</span></code> removes them, and the
+<code class="docutils literal notranslate"><span class="pre">assert</span></code> repeats the check of Step 4 with the December values of the new series.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sum of the last twelve monthly amounts; the first 11 months are missing</span>
+<span class="n">rolling</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="c1"># in December the trailing sum must equal the calendar-year total</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">rolling</span><span class="p">[</span><span class="n">rolling</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">annual</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">-</span> <span class="n">annual</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-6</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rolling</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">rolling</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rolling</span><span class="p">)</span><span class="si">}</span><span class="s2"> months"</span><span class="p">)</span>
+<span class="n">rolling</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2000-12 to 2024-12, 289 months
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series_id</th>
+      <th>IVA</th>
+      <th>ISP</th>
+      <th>IRS</th>
+      <th>IRC</th>
+    </tr>
+    <tr>
+      <th>date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2024-10-01</th>
+      <td>24044.0</td>
+      <td>3404.0</td>
+      <td>17676.0</td>
+      <td>9809.0</td>
+    </tr>
+    <tr>
+      <th>2024-11-01</th>
+      <td>24037.0</td>
+      <td>3465.0</td>
+      <td>17074.0</td>
+      <td>9765.0</td>
+    </tr>
+    <tr>
+      <th>2024-12-01</th>
+      <td>24183.0</td>
+      <td>3449.0</td>
+      <td>17019.0</td>
+      <td>10228.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> A line saying the series runs from 2000-12 to 2024-12, 289
+months (300 minus the 11 lost at the start). Then the last three rows:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>date</p></th>
+<th class="head"><p>IVA</p></th>
+<th class="head"><p>ISP</p></th>
+<th class="head"><p>IRS</p></th>
+<th class="head"><p>IRC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2024-10-01</p></td>
+<td><p>24,044</p></td>
+<td><p>3,404</p></td>
+<td><p>17,676</p></td>
+<td><p>9,809</p></td>
+</tr>
+<tr class="row-odd"><td><p>2024-11-01</p></td>
+<td><p>24,037</p></td>
+<td><p>3,465</p></td>
+<td><p>17,074</p></td>
+<td><p>9,765</p></td>
+</tr>
+<tr class="row-even"><td><p>2024-12-01</p></td>
+<td><p>24,183</p></td>
+<td><p>3,449</p></td>
+<td><p>17,019</p></td>
+<td><p>10,228</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The December row equals the 2024 annual totals of Step 4. The other two rows show what
+the calendar-year total hides: a 12-month sum for October or November 2024.</p>
+</section>
+<section id="step-6-take-out-the-seasonal-pattern">
+<h2><span class="section-number">13.7. </span>Step 6: Take out the seasonal pattern<a class="headerlink" href="#step-6-take-out-the-seasonal-pattern" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We seasonally adjust each monthly series with <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> (chapter 6),
+print the month in which the seasonal effect is highest for each tax, and draw the
+monthly and adjusted series.</p>
+<p><strong>Why.</strong> Tax revenue is strongly seasonal: it is high or low in the same months every
+year, because of payment deadlines and refund seasons. A <em>seasonal effect</em> is the part
+of a month’s value that comes from the calendar, and <em>seasonal adjustment</em> removes it, so
+that a rise from one month to the next means a real change. <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> returns
+a table with, among others, the adjusted series (<code class="docutils literal notranslate"><span class="pre">&quot;sa&quot;</span></code>) and the seasonal effect
+(<code class="docutils literal notranslate"><span class="pre">&quot;seasonal&quot;</span></code>).</p>
+<p>By default <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> works in logarithms, which needs positive values. It would not
+work on IRS and IRC, which have negative months. So we call it with <code class="docutils literal notranslate"><span class="pre">log=False</span></code>, the <em>additive</em>
+form: the series is the sum of a trend, a seasonal effect and a remainder, and the seasonal
+effect is in euros. The cost is that the seasonal swings are forced to be the same size in
+euros all year and every year, while in a growing series they tend to grow with the level.
+For the two series that are always positive (IVA and ISP) a multiplicative adjustment,
+which makes the effect proportional to the level, would follow better (Exercise 2).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">econts.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">stl_adjust</span>
+
+<span class="c1"># additive adjustment (log=False) because IRS and IRC have negative months</span>
+<span class="n">adjusted</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">stl_adjust</span><span class="p">(</span><span class="n">flow</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"sa"</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">flow</span><span class="p">})</span>
+<span class="n">seasonal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">stl_adjust</span><span class="p">(</span><span class="n">flow</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"seasonal"</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">flow</span><span class="p">})</span>
+
+<span class="c1"># the month (1 = January) with the highest average seasonal effect</span>
+<span class="n">peak</span> <span class="o">=</span> <span class="n">seasonal</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">seasonal</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Month with the highest seasonal effect:"</span><span class="p">,</span> <span class="n">peak</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Month with the highest seasonal effect: {'IVA': 2, 'ISP': 9, 'IRS': 8, 'IRC': 7}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
+<span class="c1"># one panel per tax: grey = monthly amount, blue = seasonally adjusted</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">flow</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">flow</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.75"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"monthly"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">adjusted</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"seasonally adjusted"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">supylabel</span><span class="p">(</span><span class="s2">"EUR million"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/2ac6f6639d31b550dfc321d7d07a6942c263a6eeb997db03e41d0697387f844e.png" src="../../_images/2ac6f6639d31b550dfc321d7d07a6942c263a6eeb997db03e41d0697387f844e.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The first cell takes about half a minute and prints
+<code class="docutils literal notranslate"><span class="pre">Month</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">highest</span> <span class="pre">seasonal</span> <span class="pre">effect:</span> <span class="pre">{'IVA':</span> <span class="pre">2,</span> <span class="pre">'ISP':</span> <span class="pre">9,</span> <span class="pre">'IRS':</span> <span class="pre">8,</span> <span class="pre">'IRC':</span> <span class="pre">7}</span></code>: the
+seasonal effect peaks in February for IVA, September for ISP, August for IRS and July
+for IRC. (IRC is highest in July, yet most of its negative months are Augusts.)</p>
+<p>Then a figure with four panels, one per tax, in millions of euros per month. In each,
+the grey line is the monthly amount and the blue line the adjusted series.</p>
+<ul class="simple">
+<li><p><strong>IVA</strong> rises from about 700 in 2000 to about 2,100 at the end. The grey line swings
+far above and below the blue one, and the swings widen as the level grows (the largest
+month is September 2024, about 3,900).</p></li>
+<li><p><strong>ISP</strong> stays mostly between about 150 and 330, with a few spikes up to about 420
+and one dip to about 60 at the end of 2015. The grey and blue lines are close, so
+the seasonal effect is small relative to the level. The level steps down in 2008
+and up in 2016.</p></li>
+<li><p><strong>IRS</strong> rises from about 550 to about 1,400, with very large grey swings that dip below
+zero in the later years (the lowest month is May 2017, about -420).</p></li>
+<li><p><strong>IRC</strong> is mostly between about 300 and 700, with spikes. At the end of the sample
+there is an extreme pair: about 5,800 in July 2024 and about -1,300 in August 2024.
+Even the adjusted series jumps to about 4,000 in July 2024. Isolated extremes like
+these are worth checking against the source before they are used.</p></li>
+</ul>
+</section>
+<section id="step-7-check-what-the-adjustment-does-to-the-12-month-sums">
+<h2><span class="section-number">13.8. </span>Step 7: Check what the adjustment does to the 12-month sums<a class="headerlink" href="#step-7-check-what-the-adjustment-does-to-the-12-month-sums" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the 12-month sum of the adjusted series and of the monthly
+series, and print the largest gap between them as a percentage of the average 12-month
+sum of the monthly series.</p>
+<p><strong>Why.</strong> Over a full year the seasonal effects add up to about zero, so the 12-month
+sum is already close to free of seasonality, and adjusting it should change it very little.
+This is a check that the adjustment did not distort the series. It does not add up to
+exactly zero, because a seasonal pattern changes slowly from year to year and
+the change does not cancel within a year.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># largest absolute difference between the two 12-month sums</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="p">(</span><span class="n">adjusted</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">flow</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="c1"># as a percentage of the average 12-month sum of the monthly series</span>
+<span class="p">(</span><span class="n">gap</span> <span class="o">/</span> <span class="n">flow</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"max gap, </span><span class="si">% o</span><span class="s2">f mean level"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>IVA    1.37
+ISP    0.28
+IRS    1.25
+IRC    3.45
+Name: max gap, % of mean level, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A series with four numbers, the largest gap in per cent of
+the mean level: IVA 1.37, ISP 0.28, IRS 1.25 and IRC 3.45. So the adjustment changes the
+12-month sums by at most about 0.3 per cent for ISP and 3.5 per cent for IRC, the series
+with the most erratic months.</p>
+</section>
+<section id="step-8-split-the-12-month-sums-into-trend-and-cycle">
+<h2><span class="section-number">13.9. </span>Step 8: Split the 12-month sums into trend and cycle<a class="headerlink" href="#step-8-split-the-12-month-sums-into-trend-and-cycle" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We split each 12-month sum into a slow-moving <em>trend</em> and a <em>cycle</em>, the
+deviation from the trend, with the Hodrick-Prescott (HP) filter (chapter 7), and draw both.</p>
+<p><strong>Why.</strong> The trend shows where revenue is heading, the cycle how far it is above or
+below that path. The 12-month sum is smooth enough for this. The filter has one number to
+choose, the smoothing value: the larger it is, the smoother the trend. We use 129,600,
+the standard value for monthly data. <code class="docutils literal notranslate"><span class="pre">hp</span></code> returns two series, the cycle and the trend,
+and the <code class="docutils literal notranslate"><span class="pre">assert</span></code> checks that they add up to the original series. The cycle is shown in
+<strong>percent of the trend</strong>, so that the four taxes, which differ a lot in size, compare on
+one scale.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">econts.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">hp</span>
+
+<span class="c1"># hp returns (cycle, trend) for each series</span>
+<span class="n">pieces</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">hp</span><span class="p">(</span><span class="n">rolling</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">129600</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">rolling</span><span class="p">}</span>
+<span class="n">cycle</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pieces</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">trend</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pieces</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="c1"># the two parts must add up to the series</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">cycle</span> <span class="o">+</span> <span class="n">trend</span><span class="p">,</span> <span class="n">rolling</span><span class="p">)</span>  <span class="c1"># the two parts add up to the series</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="c1"># left: 12-month sum (thin) and trend (dashed); right: cycle in percent of trend</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rolling</span><span class="p">):</span>
+    <span class="n">left</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rolling</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="sa">f</span><span class="s2">"C</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">left</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">trend</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="sa">f</span><span class="s2">"C</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="n">right</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">cycle</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">/</span> <span class="n">trend</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="sa">f</span><span class="s2">"C</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+<span class="n">left</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"EUR billion, 12-month sum"</span><span class="p">)</span>
+<span class="n">left</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">right</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">right</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"cycle, </span><span class="si">% o</span><span class="s2">f trend"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/6c0cad35643db9dfd42095f74421bf19493f9a291b347e1dec36373c463754d4.png" src="../../_images/6c0cad35643db9dfd42095f74421bf19493f9a291b347e1dec36373c463754d4.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The first cell shows nothing (the <code class="docutils literal notranslate"><span class="pre">assert</span></code> passes). The second
+draws a figure with two panels.</p>
+<p>On the left, the 12-month sums in billions of euros (thin lines) and their trends
+(dashed lines), from December 2000 to December 2024. IVA rises from 8.7 to 24.2; IRS
+from 6.7 to 17.0 (its highest value, 18.3, was in May 2024); IRC from 4.5 to 10.2; and
+ISP stays between 2.1 and 3.6. The IVA sum rises to 13.7 in September 2008, falls to
+10.9 in December 2009, and is back at about 13 by the end of 2011. The IVA trend
+is almost flat, at about 12.4 to 12.5, from 2007 to 2010, and reaches 13.0 only in
+2012. The IVA sum dips again in 2020, from 17.9 at the start of the year to 16.1 a year
+later, and then rises steeply.</p>
+<p>On the right, the cycles in percent of the trend, which swing around the zero line.
+IRC is the most volatile: its cycle goes from about -25 to +24 per cent (standard
+deviation 10 per cent), against 4.5 to 7 per cent for the other three. It also grows
+fastest after 2021: its 12-month sum doubles between December 2021 and December 2024
+(+107 per cent, against +36 for IVA, +17 for IRS and +3 for ISP). The two extremes of the IRC cycle are at the very end of the sample: -24.7 per cent
+in June 2024 and +24.2 per cent in July 2024. The end of a filtered series is its
+least reliable part (see below).</p>
+</section>
+<section id="what-to-keep-in-mind">
+<h2><span class="section-number">13.10. </span>What to keep in mind<a class="headerlink" href="#what-to-keep-in-mind" title="Link to this heading">#</a></h2>
+<p>Three points about reading these figures.</p>
+<ul class="simple">
+<li><p><strong>Rate and rule changes.</strong> Level shifts from changes in tax rates and rules end up
+in the trend, not the cycle, unless the trend is allowed a break (chapter 7 does this
+with <code class="docutils literal notranslate"><span class="pre">poly_detrend</span></code>).</p></li>
+<li><p><strong>The end of the sample.</strong> Filters use the whole sample, so the last years of the
+trend are the least reliable and change when a new year is added.</p></li>
+<li><p><strong>What the series cover.</strong> The series are the State’s accounts, not the general
+government’s, so they are not the tax collected in the whole economy.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">13.11. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A cumulated (year-to-date) series needs differencing within each year before anything
+else; December is the annual total.</p></li>
+<li><p>Revenue net of refunds can be negative in a month, so adjust it additively
+(<code class="docutils literal notranslate"><span class="pre">log=False</span></code>), not in logs.</p></li>
+<li><p>The trailing 12-month sum is the annualised series that updates every month, and it is
+nearly free of seasonality.</p></li>
+<li><p>A filter such as HP splits that sum into trend and cycle; the end of the trend is the
+least reliable part and moves when a year is added.</p></li>
+<li><p>Keep the source, the snapshot and the provenance record with the results.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">13.12. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Repeat the case study for the total of direct taxes (series 88898) and indirect taxes
+(series 88901). Do the two add up to total revenue (series 88873)? <em>(Steps 1 to 3.
+This needs an internet connection, because the snapshot holds only the four series
+of the chapter: in <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, delete the two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines, and add the new
+codes to <code class="docutils literal notranslate"><span class="pre">TAXES</span></code>.)</em></p></li>
+<li><p>Adjust IVA and ISP in logs (<code class="docutils literal notranslate"><span class="pre">log=True</span></code>) and compare the adjusted series with the
+additive ones. Which month changes most? <em>(Step 6. Hint: call <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> with the
+default <code class="docutils literal notranslate"><span class="pre">log=True</span></code> on <code class="docutils literal notranslate"><span class="pre">flow[&quot;IVA&quot;]</span></code> and subtract the two <code class="docutils literal notranslate"><span class="pre">&quot;sa&quot;</span></code> series.)</em></p></li>
+<li><p>Replace the Hodrick-Prescott filter with the Hamilton filter (chapter 7) on the
+12-month sums. How different is the cycle of IRC? <em>(Step 8. Hint: <code class="docutils literal notranslate"><span class="pre">hamilton_filter</span></code>
+in <code class="docutils literal notranslate"><span class="pre">econts.filters</span></code>, with the monthly settings <code class="docutils literal notranslate"><span class="pre">h=24,</span> <span class="pre">p=12</span></code>; it returns the cycle
+first, as <code class="docutils literal notranslate"><span class="pre">hp</span></code> does.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/13"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../11/paper-figures.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Paper-quality figures: impulse responses and decompositions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../14/portugal-gdp-cycle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">14. </span>Case study: the Portuguese GDP cycle</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">13.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">13.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-four-tax-series">13.3. Step 2: Fetch the four tax series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-turn-the-cumulated-series-into-monthly-amounts">13.4. Step 3: Turn the cumulated series into monthly amounts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-check-the-monthly-amounts-against-the-annual-totals">13.5. Step 4: Check the monthly amounts against the annual totals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compute-the-trailing-12-month-sum">13.6. Step 5: Compute the trailing 12-month sum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-take-out-the-seasonal-pattern">13.7. Step 6: Take out the seasonal pattern</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-check-what-the-adjustment-does-to-the-12-month-sums">13.8. Step 7: Check what the adjustment does to the 12-month sums</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-split-the-12-month-sums-into-trend-and-cycle">13.9. Step 8: Split the 12-month sums into trend and cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">13.10. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">13.11. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.12. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

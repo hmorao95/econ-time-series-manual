@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>15. Case study: Portuguese industrial production &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/15/industrial-production';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The econts toolkit" href="../00/toolkit.html" />
+    <link rel="prev" title="14. Case study: the Portuguese GDP cycle" href="../14/portugal-gdp-cycle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/15/industrial-production.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/15/industrial-production.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/15/industrial-production.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Case study: Portuguese industrial production</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">15.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">15.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-three-indicators">15.3. Step 2: Fetch the three indicators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-put-the-data-in-tables-and-look-at-it">15.4. Step 3: Put the data in tables and look at it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-the-typical-month">15.5. Step 4: Measure the typical month</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compare-the-growth-rates-of-the-raw-and-the-adjusted-index">15.6. Step 5: Compare the growth rates of the raw and the adjusted index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-measure-the-calendar-effect">15.7. Step 6: Measure the calendar effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-adjust-the-series-yourself-and-compare-it-with-ine-s">15.8. Step 7: Adjust the series yourself and compare it with INE’s</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-find-the-outliers-of-2020">15.9. Step 8: Find the outliers of 2020</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-split-the-adjusted-index-into-trend-and-cycle">15.10. Step 9: Split the adjusted index into trend and cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-repeat-the-adjustment-for-each-branch-of-industry">15.11. Step 10: Repeat the adjustment for each branch of industry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">15.12. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-projects">15.13. In your projects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">15.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">15.15. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="case-study-portuguese-industrial-production">
+<h1><span class="section-number">15. </span>Case study: Portuguese industrial production<a class="headerlink" href="#case-study-portuguese-industrial-production" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit and the INE wrapper on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual" ine-pt-client
+    <span class="o">!</span>git<span class="w"> </span>clone<span class="w"> </span>-q<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/hmorao95/econ-time-series-manual<span class="w"> </span>/content/manual
+    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"/content/manual/notebooks/15"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts.diagnostics</span><span class="w"> </span><span class="kn">import</span> <span class="n">robust_zscore</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">hp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">stl_adjust</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">growth</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wrapkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">io</span><span class="p">,</span> <span class="n">provenance</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>This chapter applies the book to one monthly indicator, from the first step to the last.
+It fetches the <em>industrial production index</em> of the Instituto Nacional de Estatística (INE,
+Statistics Portugal) with the code of chapter 1. The index measures the volume produced
+by Portuguese industry each month, with the average of 2021 set to 100. It is one of the
+first numbers published about the economy each month, about six weeks after the month it
+describes, and one of the most volatile. The chapter takes the <em>raw</em> index, the one that
+comes out of the factories, and does with it what the book taught: it looks at the
+seasonal pattern (chapter 6), the growth rates (3), the calendar effects (6), the
+adjustment, the outliers (9) and the trend and cycle (7). INE also publishes its own
+adjusted version of the same index, so the chapter can check each of its results against
+the official one.</p>
+<p>The data are three INE indicators, monthly, from January 2005 to December 2025:</p>
+<ul class="simple">
+<li><p>the <strong>raw index</strong> (indicator <code class="docutils literal notranslate"><span class="pre">0011885</span></code>), for the total of industry, four sections
+(mining, manufacturing, electricity and gas, water and waste) and ten manufacturing
+branches;</p></li>
+<li><p>the <strong>calendar-adjusted index</strong> (<code class="docutils literal notranslate"><span class="pre">0011887</span></code>), for the total, which INE corrects for the
+number of working days and for Easter;</p></li>
+<li><p>the <strong>adjusted index</strong> (<code class="docutils literal notranslate"><span class="pre">0011889</span></code>), for the total, which INE corrects for the calendar
+and for the season.</p></li>
+</ul>
+<p>They come from three requests, each with a provenance record, and a committed snapshot
+(<code class="docutils literal notranslate"><span class="pre">snapshot-ine-industry</span></code>), so the notebook runs offline and gives the same numbers
+every time.</p>
+<p>You will work through ten steps:</p>
+<ol class="arabic simple">
+<li><p>write a function that builds a series from the saved snapshot, with a provenance record;</p></li>
+<li><p>fetch the three indicators;</p></li>
+<li><p>put them in tables and look at the series;</p></li>
+<li><p>measure the typical month;</p></li>
+<li><p>compare the growth rates of the raw and the adjusted index;</p></li>
+<li><p>measure the calendar effect;</p></li>
+<li><p>adjust the series yourself and compare it with INE’s;</p></li>
+<li><p>find the outliers of 2020;</p></li>
+<li><p>split the adjusted index into trend and cycle;</p></li>
+<li><p>repeat the adjustment for each branch of industry.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">15.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 1 shows how a series is fetched by its code and replayed from
+a snapshot, and the chapter reuses it in Steps 1 and 2. It also helps to know chapter 3
+(growth rates), chapter 6 (seasonal adjustment), chapter 7 (the Hodrick-Prescott filter)
+and chapter 10 (outliers). Each step says what it uses. On your own computer, install the
+packages once, in a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"</span><span class="w"> </span>ine-pt-client
+</pre></div>
+</div>
+<p>No account, key or internet connection is needed: the answers were recorded in the folder
+<code class="docutils literal notranslate"><span class="pre">snapshot-ine-industry</span></code>, next to the notebook, and the chapter replays them.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>. Run the cells in order, from the
+top: a cell uses the variables created by the cells above it. Step 7 and Step 10 take a few
+seconds each, because they run the adjustment several times.</p>
+<p><strong>If something goes wrong.</strong> Chapter 1 explains the general errors. The ones you are most
+likely to meet here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">The</span> <span class="pre">snapshot</span> <span class="pre">folder</span> <span class="pre">'snapshot-ine-industry'</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>: the
+notebook is not running in its own folder, so it cannot find the snapshot. Open the
+notebook from <code class="docutils literal notranslate"><span class="pre">notebooks/15</span></code>, or move to that folder first. (On Google Colab, the first
+cell does this for you.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'tot'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">raw</span></code>, <code class="docutils literal notranslate"><span class="pre">sa_ine</span></code>, <code class="docutils literal notranslate"><span class="pre">mine</span></code>): you skipped a cell.
+Run the cells above it again, in order.</p></li>
+<li><p>An empty column, or <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, for a branch of industry: INE does not publish every branch
+for every month, because a branch with very few firms is kept confidential. The ten
+branches of this chapter have no gaps; the refining of petroleum (division 19), for
+example, has none of its values published, so it is not in the chapter.</p></li>
+</ul>
+</section>
+<section id="step-1-write-a-function-that-builds-a-series-from-the-snapshot">
+<h2><span class="section-number">15.2. </span>Step 1: Write a function that builds a series from the snapshot<a class="headerlink" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We define <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, a function that fetches a series, writes it to a
+CSV file in a temporary folder, writes a record of where it came from next to it, and
+returns both the data and the record.</p>
+<p><strong>Why.</strong> Chapter 1 explained the idea: a series downloaded by hand cannot be rebuilt, a
+series fetched by code can. A <em>snapshot</em> is a folder with the raw answers of the data
+provider, saved once. In <em>replay</em> mode the wrapper reads the answers from that folder
+instead of asking the provider, so the notebook needs no network and always gives the
+same numbers. The two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines switch replay on and say which folder to read.
+The <em>provenance</em> record lists the requests, the time and the file fingerprints behind the
+data. <code class="docutils literal notranslate"><span class="pre">log.mark()</span></code> notes the position in the session log before the fetch, and
+<code class="docutils literal notranslate"><span class="pre">log.since(mark)</span></code> returns only what happened after it.</p>
+<p>The cell only defines the function (and the setup cell above created the temporary folder
+<code class="docutils literal notranslate"><span class="pre">out</span></code>), so it prints nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_pt</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">fetch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build one series with provenance from a snapshot folder; return frame and record."""</span>
+    <span class="c1"># replay mode: read the saved answers instead of asking the provider</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"replay"</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="n">folder</span>
+    <span class="c1"># note where the session log stands now, so the record covers only this fetch</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>  <span class="c1"># the function we are given does the actual request</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="c1"># write the CSV and, next to it, the provenance record</span>
+    <span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">frame</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing: defining a function prints no output.</p>
+</section>
+<section id="step-2-fetch-the-three-indicators">
+<h2><span class="section-number">15.3. </span>Step 2: Fetch the three indicators<a class="headerlink" href="#step-2-fetch-the-three-indicators" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask INE for the raw index of the total and of fourteen branches, and for
+the calendar-adjusted and the adjusted index of the total, from January 2005 to December
+2025.</p>
+<p><strong>Why.</strong> INE identifies each indicator by a code (<code class="docutils literal notranslate"><span class="pre">varcd</span></code>), and each indicator is a table
+with <em>dimensions</em>: here the month, the place (all Portugal) and the <em>economic activity</em>,
+classified in the European CAE (Rev. 3) system. The wrapper’s <code class="docutils literal notranslate"><span class="pre">obter</span></code> takes the code and,
+for each dimension, the categories wanted: <code class="docutils literal notranslate"><span class="pre">dims={3:</span> <span class="pre">codes}</span></code> means “dimension 3, the
+activity, for these codes”. <code class="docutils literal notranslate"><span class="pre">TOT</span></code> is the total of industry, the letters are <em>sections</em>
+(<code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">D</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>) and the numbers are two-digit <em>divisions</em>, the branches. The
+dictionary <code class="docutils literal notranslate"><span class="pre">BRANCHES</span></code> gives each code a name, so that the tables are readable. How do
+you find the codes? INE’s own site lists them, and chapter 1 shows how to read the
+labels of an indicator. The three indicators <code class="docutils literal notranslate"><span class="pre">0011885</span></code>, <code class="docutils literal notranslate"><span class="pre">0011887</span></code> and <code class="docutils literal notranslate"><span class="pre">0011889</span></code> are the
+raw, the calendar-adjusted and the adjusted version of the same index, published together.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># INE activity code -&gt; name (CAE Rev. 3): the total, four sections and ten divisions</span>
+<span class="n">BRANCHES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"TOT"</span><span class="p">:</span> <span class="s2">"Total industry"</span><span class="p">,</span>
+    <span class="s2">"B"</span><span class="p">:</span> <span class="s2">"Mining and quarrying"</span><span class="p">,</span>
+    <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"Manufacturing"</span><span class="p">,</span>
+    <span class="s2">"D"</span><span class="p">:</span> <span class="s2">"Electricity, gas and steam"</span><span class="p">,</span>
+    <span class="s2">"E"</span><span class="p">:</span> <span class="s2">"Water supply and waste"</span><span class="p">,</span>
+    <span class="s2">"10"</span><span class="p">:</span> <span class="s2">"Food"</span><span class="p">,</span>
+    <span class="s2">"13"</span><span class="p">:</span> <span class="s2">"Textiles"</span><span class="p">,</span>
+    <span class="s2">"14"</span><span class="p">:</span> <span class="s2">"Clothing"</span><span class="p">,</span>
+    <span class="s2">"16"</span><span class="p">:</span> <span class="s2">"Wood and cork"</span><span class="p">,</span>
+    <span class="s2">"17"</span><span class="p">:</span> <span class="s2">"Paper"</span><span class="p">,</span>
+    <span class="s2">"20"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
+    <span class="s2">"22"</span><span class="p">:</span> <span class="s2">"Rubber and plastics"</span><span class="p">,</span>
+    <span class="s2">"23"</span><span class="p">:</span> <span class="s2">"Non-metallic minerals"</span><span class="p">,</span>
+    <span class="s2">"25"</span><span class="p">:</span> <span class="s2">"Fabricated metal products"</span><span class="p">,</span>
+    <span class="s2">"29"</span><span class="p">:</span> <span class="s2">"Motor vehicles"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_fetch</span><span class="p">(</span><span class="n">varcd</span><span class="p">,</span> <span class="n">codes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a function that fetches indicator `varcd` for the given activity codes."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">():</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">ine</span>  <span class="c1"># the INE wrapper</span>
+
+        <span class="k">with</span> <span class="n">ine</span><span class="o">.</span><span class="n">INEClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">obter</span><span class="p">(</span>
+                <span class="n">varcd</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="mi">3</span><span class="p">:</span> <span class="n">codes</span><span class="p">},</span> <span class="n">inicio</span><span class="o">=</span><span class="s2">"2005-01"</span><span class="p">,</span> <span class="n">fim</span><span class="o">=</span><span class="s2">"2025-12"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">fetch</span>
+
+
+<span class="n">folder</span> <span class="o">=</span> <span class="s2">"snapshot-ine-industry"</span>
+<span class="n">raw_long</span><span class="p">,</span> <span class="n">raw_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"ine_ipi_raw"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">make_fetch</span><span class="p">(</span><span class="s2">"0011885"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">BRANCHES</span><span class="p">)))</span>
+<span class="n">cal_long</span><span class="p">,</span> <span class="n">cal_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"ine_ipi_cal"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">make_fetch</span><span class="p">(</span><span class="s2">"0011887"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"TOT"</span><span class="p">]))</span>
+<span class="n">sa_long</span><span class="p">,</span> <span class="n">sa_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"ine_ipi_sa"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">make_fetch</span><span class="p">(</span><span class="s2">"0011889"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"TOT"</span><span class="p">]))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">raw_record</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">],</span> <span class="s2">"rows of the raw index,"</span><span class="p">,</span> <span class="n">cal_record</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">],</span> <span class="s2">"of the calendar-adjusted,"</span><span class="p">,</span> <span class="n">sa_record</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">],</span> <span class="s2">"of the adjusted"</span><span class="p">)</span>
+<span class="n">raw_long</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3780 rows of the raw index, 252 of the calendar-adjusted, 252 of the adjusted
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>indicator</th>
+      <th>geo</th>
+      <th>dim_3</th>
+      <th>value</th>
+      <th>unit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2005-01-01</td>
+      <td>0011885</td>
+      <td>PT</td>
+      <td>10</td>
+      <td>76.22</td>
+      <td>Não aplicável (-)</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2005-02-01</td>
+      <td>0011885</td>
+      <td>PT</td>
+      <td>10</td>
+      <td>72.14</td>
+      <td>Não aplicável (-)</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2005-03-01</td>
+      <td>0011885</td>
+      <td>PT</td>
+      <td>10</td>
+      <td>82.71</td>
+      <td>Não aplicável (-)</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> One line: <code class="docutils literal notranslate"><span class="pre">3780</span> <span class="pre">rows</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">index,</span> <span class="pre">252</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">calendar-adjusted,</span> <span class="pre">252</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">adjusted</span></code>. The raw table has 15 activities x 252 months
+(21 years x 12 months) = 3,780 rows. Below, the first three rows of the raw table. It is
+in <em>long</em> form, one row per month and activity: the date (the first day of the month,
+here January, February and March 2005), the indicator code, the area <code class="docutils literal notranslate"><span class="pre">PT</span></code>, the activity
+code (<code class="docutils literal notranslate"><span class="pre">10</span></code>, food), the value (76.22, 72.14, 82.71) and the unit, which INE gives as “not
+applicable”, because an index has no unit.</p>
+</section>
+<section id="step-3-put-the-data-in-tables-and-look-at-it">
+<h2><span class="section-number">15.4. </span>Step 3: Put the data in tables and look at it<a class="headerlink" href="#step-3-put-the-data-in-tables-and-look-at-it" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We pivot the raw table to one column per activity, pick out the total, and
+read the other two indicators as series. Then we plot the raw index against INE’s
+adjusted index.</p>
+<p><strong>Why.</strong> <em>Pivoting</em> turns the long table into one with one row per month and one column
+per branch, which is what the rest of the chapter needs. The calendar-adjusted and adjusted
+indices have only the total, so they become single series. <code class="docutils literal notranslate"><span class="pre">freq</span> <span class="pre">=</span> <span class="pre">&quot;MS&quot;</span></code> tells pandas the
+dates are month starts (chapter 2). The first thing to do with any series is to look at
+its range and at a plot, to see whether anything is strange before the analysis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="n">raw_long</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"dim_3"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>  <span class="c1"># one column per activity</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="s2">"MS"</span>  <span class="c1"># month starts (chapter 2)</span>
+<span class="n">tot</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"TOT"</span><span class="p">]</span>  <span class="c1"># total industry, raw</span>
+<span class="n">cal_tot</span> <span class="o">=</span> <span class="n">cal_long</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># calendar-adjusted</span>
+<span class="n">sa_ine</span> <span class="o">=</span> <span class="n">sa_long</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># calendar and seasonally adjusted, by INE</span>
+<span class="n">cal_tot</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="n">sa_ine</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="s2">"MS"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tot</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, </span><span class="si">{</span><span class="n">tot</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">tot</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">; missing values: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Raw index: minimum"</span><span class="p">,</span> <span class="n">tot</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tot</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"; maximum"</span><span class="p">,</span> <span class="n">tot</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tot</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of 2021 (the base year):"</span><span class="p">,</span> <span class="n">tot</span><span class="p">[</span><span class="s2">"2021"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tot</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">)</span>
+<span class="n">sa_ine</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"adjusted by INE"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portugal industrial production index (2021 = 100)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>252 months, 2005-01 to 2025-12; missing values: 0
+Raw index: minimum 72.2 in 2020-04 ; maximum 143.7 in 2005-11
+Average of 2021 (the base year): 100.0
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Portugal industrial production index (2021 = 100)')
+</pre></div>
+</div>
+<img alt="../../_images/06adb5785114d54fc621b579d370e24edc33e028b43b89bd7ce0bcbd6f6e94fc.png" src="../../_images/06adb5785114d54fc621b579d370e24edc33e028b43b89bd7ce0bcbd6f6e94fc.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The first line says there are 252 months, from 2005-01 to 2025-12,
+and no missing values. The second: the lowest raw value is 72.2, in April 2020, and the
+highest is 143.7, in November 2005. The third: the average of 2021 is 100.0, as it must
+be for a base year. The plot has two lines. The raw one (blue) jumps up and down every
+year, so much that the trend is hard to see. The adjusted one (orange) is smoother: it
+falls from about 135 in 2005 to 2007 to about 100 in 2009, rises slowly to about 108 in
+2017 and 2018, drops to 72 in April 2020, and comes back to about 100 in 2021, where it
+stays, with small falls, until 2025.</p>
+</section>
+<section id="step-4-measure-the-typical-month">
+<h2><span class="section-number">15.5. </span>Step 4: Measure the typical month<a class="headerlink" href="#step-4-measure-the-typical-month" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We express each month as a percentage of the average of its own year, and
+then average each calendar month (all the Januaries, all the Februaries and so on) over the
+21 years.</p>
+<p><strong>Why.</strong> Seasonal movements are the part that repeats every year. A quick way to see them
+without a model is to compare each month with its own year: the trend is mostly gone
+(a year is short), and what is left, averaged over many years, is the <em>seasonal pattern</em>
+(chapter 6). <code class="docutils literal notranslate"><span class="pre">groupby(tot.index.year).transform(&quot;mean&quot;)</span></code> gives every month the average of
+its year, and <code class="docutils literal notranslate"><span class="pre">groupby(share.index.month).mean()</span></code> then averages by month of the year.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># each month as a share of the average of its own year</span>
+<span class="n">share</span> <span class="o">=</span> <span class="n">tot</span> <span class="o">/</span> <span class="n">tot</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">tot</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">)</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">share</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">share</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">pattern</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">,</span> <span class="s2">"Jul"</span><span class="p">,</span> <span class="s2">"Aug"</span><span class="p">,</span> <span class="s2">"Sep"</span><span class="p">,</span> <span class="s2">"Oct"</span><span class="p">,</span> <span class="s2">"Nov"</span><span class="p">,</span> <span class="s2">"Dec"</span><span class="p">],</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pattern</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% a</span><span class="s2">bove or below the year's average"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Typical month, raw industrial production, 2005 to 2025"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>month
+Jan     2.6
+Feb    -1.8
+Mar     6.7
+Apr    -2.3
+May     3.6
+Jun     0.8
+Jul     7.0
+Aug   -17.0
+Sep     3.5
+Oct     3.6
+Nov     3.6
+Dec   -10.3
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Typical month, raw industrial production, 2005 to 2025')
+</pre></div>
+</div>
+<img alt="../../_images/abf27667658975088518fb9b2171d1d83f6e4d1b75dd4a53f738fabc95b45492.png" src="../../_images/abf27667658975088518fb9b2171d1d83f6e4d1b75dd4a53f738fabc95b45492.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A list of twelve numbers and a bar chart. In per cent of the
+year’s average: January +2.6, February -1.8, March +6.7, April -2.3, May +3.6, June +0.8,
+July +7.0, August -17.0, September +3.5, October +3.6, November +3.6, December -10.3. Two
+months stand out: <strong>August</strong> is 17 per cent below the average of the year, the month of
+the summer holidays, when many factories close; <strong>December</strong> is 10 per cent below, with
+the Christmas and the year-end stop. February is low because it is short. July, March
+and the autumn months are above average. The difference between August and July, which
+are neighbours, is 24 points: this is the reason why the raw monthly growth rate is
+nearly useless, as the next step shows.</p>
+</section>
+<section id="step-5-compare-the-growth-rates-of-the-raw-and-the-adjusted-index">
+<h2><span class="section-number">15.6. </span>Step 5: Compare the growth rates of the raw and the adjusted index<a class="headerlink" href="#step-5-compare-the-growth-rates-of-the-raw-and-the-adjusted-index" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the growth rate of the raw and of the adjusted index, month
+on month and year on year (chapter 3), and compare their standard deviation.</p>
+<p><strong>Why.</strong> The growth rate is the number that the news reports, so it is where seasonality
+does most harm. The month-on-month rate compares a month with the one before, and the
+two have different seasonal factors. The year-on-year rate compares a month with the same
+month of the year before, which has the same season, so it is already free of most of
+it. But it does not remove the calendar effects (Step 6), and it is out of date by a whole
+year: it says what happened over twelve months, and nothing about the last one. The
+function <code class="docutils literal notranslate"><span class="pre">growth</span></code> of the toolkit has both (<code class="docutils literal notranslate"><span class="pre">&quot;pop&quot;</span></code>, the default, and <code class="docutils literal notranslate"><span class="pre">&quot;yoy&quot;</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"raw"</span><span class="p">:</span> <span class="p">[</span><span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()],</span>
+        <span class="s2">"adjusted by INE"</span><span class="p">:</span> <span class="p">[</span><span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()],</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"month on month"</span><span class="p">,</span> <span class="s2">"year on year"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation of the growth rate, per cent:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Correlation of the two year-on-year rates:"</span><span class="p">,</span> <span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Months with a fall of more than 10 per cent, raw:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">" adjusted:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">)</span>
+<span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"adjusted by INE"</span><span class="p">)</span>
+<span class="n">growth</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">)</span>
+<span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"adjusted by INE"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"month on month, %"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"year on year, %"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Standard deviation of the growth rate, per cent:
+                 raw  adjusted by INE
+month on month  13.1              3.3
+year on year     7.1              6.7
+Correlation of the two year-on-year rates: 0.94
+Months with a fall of more than 10 per cent, raw: 48  adjusted: 3
+</pre></div>
+</div>
+<img alt="../../_images/d08a2b88c63dbf968e39026fe4efe30c757012a6339e144e50d6919ecbef8d9c.png" src="../../_images/d08a2b88c63dbf968e39026fe4efe30c757012a6339e144e50d6919ecbef8d9c.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> A table of standard deviations, in per cent:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>raw</p></th>
+<th class="head"><p>adjusted by INE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>month on month</p></td>
+<td><p>13.1</p></td>
+<td><p>3.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>year on year</p></td>
+<td><p>7.1</p></td>
+<td><p>6.7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The month-on-month growth of the raw index is four times as volatile as that of the
+adjusted index: 13.1 against 3.3. The year-on-year rates are almost the same (7.1 and
+6.7, correlation 0.94). Then a count: 48 months have a fall of more than 10 per cent in
+the raw index, against 3 in the adjusted one. In other words, in a raw series 48 of 251
+months would look like a collapse of industry, and 40 of them are an August (21) or a
+December (19). The figure has two panels, month on month (top) and year on year
+(bottom): in the top panel the raw line (blue) swings between about -30 and +45 per
+cent, and the adjusted line (orange) stays mostly within about 10 per cent, with 2020 as
+the exception; in the bottom panel the two lines are close, and both show the falls of
+2009 (to about -23 per cent) and 2020 (about -32), and the jump of the spring of 2021
+(about +40), which compares the recovery with the collapse of a year before.</p>
+</section>
+<section id="step-6-measure-the-calendar-effect">
+<h2><span class="section-number">15.7. </span>Step 6: Measure the calendar effect<a class="headerlink" href="#step-6-measure-the-calendar-effect" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compare the raw index with INE’s calendar-adjusted index, which differ
+only by the calendar correction, and relate the difference to the number of working days.</p>
+<p><strong>Why.</strong> The <em>calendar effect</em> is the change in production caused by the calendar and not by
+the economy: a month with more working days produces more. Two things matter, the
+number of weekdays (Monday to Friday) in the month, and moving holidays, above all Easter,
+which falls in March in some years and in April in others. The ratio of the raw to the
+calendar-adjusted index is, by construction, the calendar effect that INE removed. We take
+the logarithm of the ratio times 100, so that it is in per cent (chapter 3).
+<code class="docutils literal notranslate"><span class="pre">np.busday_count</span></code> counts the weekdays between two dates.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gap</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">tot</span> <span class="o">/</span> <span class="n">cal_tot</span><span class="p">)</span>  <span class="c1"># what the calendar adjustment took out, in per cent</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation of the calendar effect:"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"per cent"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest positive:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gap</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">" largest negative:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gap</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># the number of working days (Monday to Friday) in each month</span>
+<span class="n">weekdays</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">busday_count</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthBegin</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">date</span><span class="p">())</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">tot</span><span class="o">.</span><span class="n">index</span><span class="p">],</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">tot</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Correlation of the effect with the number of weekdays in the month:"</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">weekdays</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Months of March and April, average effect, per cent:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap</span><span class="p">[</span><span class="n">gap</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">gap</span><span class="p">[</span><span class="n">gap</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="mi">3</span><span class="p">:</span> <span class="s2">"March"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"April"</span><span class="p">}))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">gap</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"per cent"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Calendar effect: raw index relative to the calendar-adjusted index"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Standard deviation of the calendar effect: 1.83 per cent
+Largest positive: 2008-10 3.3  largest negative: 2023-04 -4.9
+Correlation of the effect with the number of weekdays in the month: 0.67
+Months of March and April, average effect, per cent:
+date
+March   -0.19
+April   -0.49
+dtype: float64
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Calendar effect: raw index relative to the calendar-adjusted index')
+</pre></div>
+</div>
+<img alt="../../_images/618b2281166cc9ee22882b3208a25171691d1288eb06053e172981cad841ce5c.png" src="../../_images/618b2281166cc9ee22882b3208a25171691d1288eb06053e172981cad841ce5c.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The standard deviation of the calendar effect is 1.83 per cent,
+and it is largest in October 2008 (+3.3) and smallest in April 2023 (-4.9). The effect has
+a correlation of 0.67 with the number of weekdays: a month with more weekdays has a
+higher raw index. October 2008 had 23 weekdays, and its public holiday (5 October)
+fell on a Sunday. In April 2023 there were two holidays, Good Friday and 25 April, in a
+month with 20 weekdays. The average effect in March is -0.19 per cent and in April
+-0.49: small on average, because Easter moves between the two, but large in a given
+year. The plot shows the effect as a line around zero, that varies between about -5 and
++3 per cent.</p>
+</section>
+<section id="step-7-adjust-the-series-yourself-and-compare-it-with-ine-s">
+<h2><span class="section-number">15.8. </span>Step 7: Adjust the series yourself and compare it with INE’s<a class="headerlink" href="#step-7-adjust-the-series-yourself-and-compare-it-with-ine-s" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We adjust the raw index with the toolkit’s <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code>, with its
+calendar option, and compare the result with INE’s adjusted index.</p>
+<p><strong>Why.</strong> INE adjusts with a method of the X-13 family. The toolkit’s <code class="docutils literal notranslate"><span class="pre">stl_adjust</span></code> is a
+simpler and robust method (STL, chapter 6): it estimates the seasonal factor of each
+month, and, with <code class="docutils literal notranslate"><span class="pre">calendar=True</span></code>, the weekday and Easter effects of Step 6 from the
+data. If the two adjusted series are close, a researcher who has only the raw series can
+get nearly the same. The result has four columns: <code class="docutils literal notranslate"><span class="pre">sa</span></code> (the adjusted series), <code class="docutils literal notranslate"><span class="pre">seasonal</span></code>
+and <code class="docutils literal notranslate"><span class="pre">calendar</span></code> (the factors, in logs) and <code class="docutils literal notranslate"><span class="pre">trend</span></code>. <code class="docutils literal notranslate"><span class="pre">diff</span></code> is our level minus INE’s, in
+per cent. The last line of the cell repeats the adjustment without the calendar step.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mine</span> <span class="o">=</span> <span class="n">stl_adjust</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">calendar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># robust STL plus trading-day and Easter effects</span>
+<span class="n">diff</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">mine</span><span class="p">[</span><span class="s2">"sa"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sa_ine</span><span class="p">)</span>  <span class="c1"># our adjusted level against INE's, in per cent</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Level, ours minus INE's: mean"</span><span class="p">,</span> <span class="n">diff</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"std"</span><span class="p">,</span> <span class="n">diff</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"largest"</span><span class="p">,</span> <span class="n">diff</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"per cent, in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">diff</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Correlation of the monthly growth rates:"</span><span class="p">,</span> <span class="n">growth</span><span class="p">(</span><span class="n">mine</span><span class="p">[</span><span class="s2">"sa"</span><span class="p">])</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Std of monthly growth: ours"</span><span class="p">,</span> <span class="n">growth</span><span class="p">(</span><span class="n">mine</span><span class="p">[</span><span class="s2">"sa"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">" INE"</span><span class="p">,</span> <span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Std of monthly growth without the calendar step:"</span><span class="p">,</span> <span class="n">growth</span><span class="p">(</span><span class="n">stl_adjust</span><span class="p">(</span><span class="n">tot</span><span class="p">)[</span><span class="s2">"sa"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">sa_ine</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"adjusted by INE"</span><span class="p">)</span>
+<span class="n">mine</span><span class="p">[</span><span class="s2">"sa"</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"adjusted with STL"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Two seasonal adjustments of industrial production"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Level, ours minus INE's: mean -0.21 std 1.64 largest 7.0 per cent, in 2006-12
+Correlation of the monthly growth rates: 0.77
+Std of monthly growth: ours 3.39  INE 3.34
+Std of monthly growth without the calendar step: 4.72
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Two seasonal adjustments of industrial production')
+</pre></div>
+</div>
+<img alt="../../_images/510f3a6a0b20f64d40ea72c055dbf8510872b49236402954e4f8b197f2b055dd.png" src="../../_images/510f3a6a0b20f64d40ea72c055dbf8510872b49236402954e4f8b197f2b055dd.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The two adjusted levels are close: ours is 0.21 per cent lower
+on average, with a standard deviation of the difference of 1.64 per cent. The largest
+difference is 7.0 per cent, in December 2006. The monthly growth rates have a
+correlation of 0.77, and the standard deviation of the growth is 3.39 per cent for ours and
+3.34 for INE’s. Without the calendar step the standard deviation is 4.72: the calendar
+effects of Step 6 are what makes the month-on-month growth noisy once the season is gone.
+The plot, from 2015 to 2025, shows two lines that follow each other closely and both fall
+to about 73 in April 2020. They differ by a point or two in many months.</p>
+</section>
+<section id="step-8-find-the-outliers-of-2020">
+<h2><span class="section-number">15.9. </span>Step 8: Find the outliers of 2020<a class="headerlink" href="#step-8-find-the-outliers-of-2020" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the monthly growth of INE’s adjusted index in logs, and flag the
+months that are more than four <em>robust</em> standard deviations from the typical growth of
+the neighbouring months.</p>
+<p><strong>Why.</strong> An <em>outlier</em> is an observation far from the others. Here we expect them in 2020.
+The <em>robust z-score</em> (chapter 9) measures the distance from a rolling median, in units of
+the median absolute deviation, so a few extreme months do not hide themselves by
+inflating the measure of spread. <code class="docutils literal notranslate"><span class="pre">window=25</span></code> is two years of months around each one.
+The last lines compare the level before the pandemic with the later levels.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="n">growth</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">)</span>  <span class="c1"># monthly growth of the adjusted index, 100 x log difference</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">robust_zscore</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">window</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>  <span class="c1"># distance from the rolling median, in robust standard deviations</span>
+<span class="n">big</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="n">z</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"growth, %"</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="n">big</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"robust z"</span><span class="p">:</span> <span class="n">big</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)}))</span>
+
+<span class="n">after</span> <span class="o">=</span> <span class="n">sa_ine</span><span class="p">[</span><span class="s2">"2021-01-01"</span><span class="p">:]</span>  <span class="c1"># the months after the shock</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Level in February 2020:"</span><span class="p">,</span> <span class="n">sa_ine</span><span class="p">[</span><span class="s2">"2020-02-01"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"; lowest level:"</span><span class="p">,</span> <span class="n">sa_ine</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sa_ine</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest level since 2021:"</span><span class="p">,</span> <span class="n">after</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">after</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of 2019:"</span><span class="p">,</span> <span class="n">sa_ine</span><span class="p">[</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">" average of 2025:"</span><span class="p">,</span> <span class="n">sa_ine</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            growth, %  robust z
+date                           
+2020-03-01      -10.7      -5.5
+2020-04-01      -27.4     -14.0
+2020-06-01       13.7       6.5
+2020-07-01        8.5       5.7
+Level in February 2020: 106.0 ; lowest level: 72.4 in 2020-04
+Highest level since 2021: 103.9 in 2024-03
+Average of 2019: 104.7  average of 2025: 98.9
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with four months, all in 2020: March (-10.7 per cent,
+z-score -5.5), April (-27.4, -14.0), June (+13.7, +6.5) and July (+8.5, +5.7). May, with
++7.2 per cent, is not flagged (growth was already high in the neighbouring months, so the
+rolling median is large). Then three lines: the level in February 2020 was 106.0 and the
+lowest level was 72.4, in April 2020. The highest level since 2021 is 103.9, in March 2024:
+the adjusted index never went back to its level of February 2020. The average of 2025
+(98.9) is 5.5 per cent below that of 2019 (104.7). The fall of April 2020 is the largest
+in the sample by far.</p>
+</section>
+<section id="step-9-split-the-adjusted-index-into-trend-and-cycle">
+<h2><span class="section-number">15.10. </span>Step 9: Split the adjusted index into trend and cycle<a class="headerlink" href="#step-9-split-the-adjusted-index-into-trend-and-cycle" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take the logarithm of INE’s adjusted index, split it into trend and
+cycle with the Hodrick-Prescott filter, and draw the cycle with the recessions of the
+chronology of chapters 11 and 14 shaded.</p>
+<p><strong>Why.</strong> The adjusted series still contains the long-run movement, which here is
+downward, and the swings around it. The HP filter (chapter 7) separates them. For
+monthly data the smoothing parameter is 129,600 (1,600 for quarterly data times 81, the
+fourth power of 3 months per quarter). The recession chronology is quarterly, so the
+bands are drawn for whole quarters. It ends in 2020.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw_rec</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">"pt_recessions.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># the chronology of chapters 11 and 14</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">raw_rec</span><span class="p">[</span><span class="s2">"indicador"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">raw_rec</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%d</span><span class="s2">/%m/%Y"</span><span class="p">))</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span>  <span class="c1"># quarter starts, 1 in a recession quarter</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">rec</span><span class="o">=</span><span class="n">rec</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Shade the recession quarters of the chronology."""</span>
+    <span class="n">on</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">on</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">on</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">on</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="n">on</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">on</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">on</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">QuarterEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.85"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sa_ine</span><span class="p">)</span>  <span class="c1"># log of the adjusted index x 100</span>
+<span class="n">cycle</span><span class="p">,</span> <span class="n">trend</span> <span class="o">=</span> <span class="n">hp</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">129600</span><span class="p">)</span>  <span class="c1"># monthly smoothing parameter</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation of the cycle:"</span><span class="p">,</span> <span class="n">cycle</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"per cent"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"2008-2010"</span><span class="p">,</span> <span class="s2">"2008-01-01"</span><span class="p">,</span> <span class="s2">"2010-12-01"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"2011-2014"</span><span class="p">,</span> <span class="s2">"2011-01-01"</span><span class="p">,</span> <span class="s2">"2014-12-01"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"2020"</span><span class="p">,</span> <span class="s2">"2020-01-01"</span><span class="p">,</span> <span class="s2">"2020-12-01"</span><span class="p">)]:</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="n">cycle</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lowest cycle in </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">window</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> per cent in </span><span class="si">{</span><span class="n">window</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest cycle:"</span><span class="p">,</span> <span class="n">cycle</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"in"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cycle</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Trend growth, average per year, 2005 to 2025:"</span><span class="p">,</span> <span class="p">(</span><span class="mi">12</span> <span class="o">*</span> <span class="n">trend</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"per cent"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"log index x 100"</span><span class="p">)</span>
+<span class="n">trend</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"HP trend"</span><span class="p">)</span>
+<span class="n">cycle</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">shade_recessions</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% o</span><span class="s2">f trend"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Industrial production: trend (top) and cycle (bottom), recessions shaded"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Standard deviation of the cycle: 4.4 per cent
+Lowest cycle in 2008-2010: -10.4 per cent in 2009-02
+Lowest cycle in 2011-2014: -5.6 per cent in 2012-12
+Lowest cycle in 2020: -34.0 per cent in 2020-04
+Highest cycle: 10.8 in 2006-12
+Trend growth, average per year, 2005 to 2025: -1.63 per cent
+</pre></div>
+</div>
+<img alt="../../_images/552f095564b9a7a6c61572f4ddf16e9b231c17642d8cf4c70ba88552b02debc4.png" src="../../_images/552f095564b9a7a6c61572f4ddf16e9b231c17642d8cf4c70ba88552b02debc4.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The standard deviation of the cycle is 4.4 per cent. Three lines
+give the deepest point of each slump: -10.4 per cent in February 2009, -5.6 in
+December 2012 and -34.0 in April 2020. The highest point is +10.8 in December 2006. The
+average growth of the trend is -1.63 per cent per year over the 21 years: industrial
+production in Portugal is lower in 2025 than in 2005, by about a quarter. The figure has
+two panels. On top, the log index and its trend. The trend falls from 2005 to 2013, is almost flat
+until 2019 and edges down afterwards. Below, the cycle, with grey bands for 2008 to 2009,
+2010 to 2013 and 2020. The cycle is at its lowest inside the bands: about -10 per cent in
+early 2009, about -5 in 2011 to 2013 and -34 in April 2020.</p>
+</section>
+<section id="step-10-repeat-the-adjustment-for-each-branch-of-industry">
+<h2><span class="section-number">15.11. </span>Step 10: Repeat the adjustment for each branch of industry<a class="headerlink" href="#step-10-repeat-the-adjustment-for-each-branch-of-industry" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We adjust each branch with the same function and compare four numbers: the
+size of the seasonal factor, the volatility of monthly growth before and after the
+adjustment, and the production of 2025 against that of 2019.</p>
+<p><strong>Why.</strong> An aggregate hides the branches. They differ in how much they are seasonal
+(a canning factory and a cork mill are not alike) and in what happened to them over the
+years. The <em>seasonal size</em> is the standard deviation of the seasonal factor (in logs, times
+100): the larger it is, the more the raw month depends on the time of the year. The last
+column compares the average raw index of 2025 with that of 2019, the last full year before
+the pandemic, in per cent; because the index is a volume, it is a change in
+production.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">BRANCHES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">code</span><span class="p">]</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">stl_adjust</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">calendar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># same adjustment as Step 6, one branch at a time</span>
+    <span class="n">rows</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"seasonal size, %"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">fit</span><span class="p">[</span><span class="s2">"seasonal"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>  <span class="c1"># typical distance of the seasonal factor from 1</span>
+        <span class="s2">"raw, std of m/m"</span><span class="p">:</span> <span class="n">growth</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+        <span class="s2">"adjusted, std of m/m"</span><span class="p">:</span> <span class="n">growth</span><span class="p">(</span><span class="n">fit</span><span class="p">[</span><span class="s2">"sa"</span><span class="p">],</span> <span class="s2">"log"</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+        <span class="s2">"2025 vs 2019, %"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">s</span><span class="p">[</span><span class="s2">"2019"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="n">branches</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"2025 vs 2019, %"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">branches</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                            seasonal size, %  raw, std of m/m  adjusted, std of m/m  2025 vs 2019, %
+Chemicals                                7.8             12.3                   7.1            -56.5
+Clothing                                15.3             20.7                   9.7            -32.9
+Wood and cork                           25.0             39.9                   5.7            -24.4
+Motor vehicles                          21.9             36.4                  21.4            -21.9
+Textiles                                20.2             31.0                   5.5            -13.5
+Mining and quarrying                     5.9             15.0                  12.2            -13.4
+Manufacturing                            9.3             15.2                   3.8             -7.2
+Total industry                           7.7             13.2                   3.4             -6.4
+Paper                                    4.2              8.1                   4.6             -1.5
+Electricity, gas and steam              10.3             11.5                   8.4             -0.9
+Fabricated metal products                9.7             16.0                   3.1              0.5
+Rubber and plastics                     13.4             21.8                   6.7              2.7
+Non-metallic minerals                    9.0             14.9                   5.2              4.4
+Food                                    10.6             12.3                   6.0              6.2
+Water supply and waste                   5.7              9.8                   3.2              8.5
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table of fifteen rows, sorted by the last column, from the
+branch that fell most to the one that rose most.</p>
+<ul class="simple">
+<li><p><strong>Seasonal size.</strong> It goes from 4.2 per cent (paper) to 25.0 (wood and cork), with
+textiles (20.2), motor vehicles (21.9) and clothing (15.3) also high. Chemicals and
+mining are low (7.8 and 5.9).</p></li>
+<li><p><strong>Adjustment.</strong> The standard deviation of monthly growth falls a lot with the
+adjustment for wood and cork (39.9 to 5.7), textiles (31.0 to 5.5), clothing (20.7 to
+9.7) and the total (13.2 to 3.4). It falls little for motor vehicles (36.4 to 21.4) and
+mining (15.0 to 12.2): their large movements do not follow the season. They come
+from stoppages and shutdowns of a few big plants.</p></li>
+<li><p><strong>2025 against 2019.</strong> The total is 6.4 per cent lower. Chemicals are 56.5 per cent lower, clothing 32.9,
+wood and cork 24.4 and motor vehicles 21.9 lower, while food is 6.2 per cent higher and
+water supply and waste 8.5 higher. The aggregate hides a very uneven recovery.</p></li>
+</ul>
+</section>
+<section id="what-to-keep-in-mind">
+<h2><span class="section-number">15.12. </span>What to keep in mind<a class="headerlink" href="#what-to-keep-in-mind" title="Link to this heading">#</a></h2>
+<p>Four points about reading these results.</p>
+<ul class="simple">
+<li><p><strong>Adjust before you read the monthly growth.</strong> The monthly growth of the raw index has a
+standard deviation four times as large as that of the adjusted index, and 48 of 251 raw
+months show a fall of more than 10 per cent. The year-on-year rate is the alternative
+that needs no model, but it lags and keeps the calendar effects.</p></li>
+<li><p><strong>Calendar effects are part of the adjustment.</strong> Leaving them out raised the
+standard deviation of the monthly growth from 3.4 to 4.7 per cent.</p></li>
+<li><p><strong>The latest values are revised.</strong> INE re-estimates the seasonal factors when a new
+month arrives, so the adjusted level of the last months changes. The snapshot and the
+provenance record are what make a result repeatable.</p></li>
+<li><p><strong>One month can dominate.</strong> April 2020 decides the standard deviation of the cycle
+and the largest value of every statistic in this chapter. Report results with and
+without it.</p></li>
+</ul>
+</section>
+<section id="in-your-projects">
+<h2><span class="section-number">15.13. </span>In your projects<a class="headerlink" href="#in-your-projects" title="Link to this heading">#</a></h2>
+<p>The recipes of this chapter are in the toolkit: <code class="docutils literal notranslate"><span class="pre">econts.seasonal.stl_adjust</span></code> (with
+<code class="docutils literal notranslate"><span class="pre">calendar=True</span></code>), <code class="docutils literal notranslate"><span class="pre">econts.transform.growth</span></code>, <code class="docutils literal notranslate"><span class="pre">econts.diagnostics.robust_zscore</span></code> and
+<code class="docutils literal notranslate"><span class="pre">econts.filters.hp</span></code>. On the command line,
+<code class="docutils literal notranslate"><span class="pre">econts</span> <span class="pre">seasonal</span> <span class="pre">tot.csv</span> <span class="pre">--calendar</span> <span class="pre">--out</span> <span class="pre">tot_sa.csv</span></code> adjusts a file and
+<code class="docutils literal notranslate"><span class="pre">econts</span> <span class="pre">outliers</span> <span class="pre">tot.csv</span> <span class="pre">--log</span></code> lists the outliers. (See the toolkit page for the full list.)</p>
+</section>
+<section id="summary">
+<h2><span class="section-number">15.14. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>INE’s industrial production index is published raw, calendar-adjusted, and adjusted for
+calendar and season, in one family of indicators with codes <code class="docutils literal notranslate"><span class="pre">0011885</span></code>, <code class="docutils literal notranslate"><span class="pre">0011887</span></code> and
+<code class="docutils literal notranslate"><span class="pre">0011889</span></code>. Fetch all three and compare them.</p></li>
+<li><p>Seasonality is large: August is 17 per cent below the average of the year and December
+10 per cent below. It makes the monthly growth of the raw index four times as volatile
+as that of the adjusted one.</p></li>
+<li><p>The calendar effect, the difference in working days and Easter, is part of the gap
+between the raw and the adjusted series (standard deviation 1.8 per cent). Adjusting
+for it matters for monthly growth.</p></li>
+<li><p>A robust method (STL with calendar effects) gets close to the official adjustment
+(correlation 0.77 of the monthly growth rates), and it is a check on it.</p></li>
+<li><p>The Hodrick-Prescott cycle of the adjusted index shows the slumps of 2009, 2012 and, by far
+the largest, April 2020.</p></li>
+<li><p>Branches differ in seasonality and in what happened to them since 2019. Look at them one
+by one before talking about “industry”.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">15.15. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Print the five months with the largest difference between our adjusted index and INE’s.
+Are they all in 2020? <em>(Step 7. Hint: <code class="docutils literal notranslate"><span class="pre">diff.abs().nlargest(5)</span></code>.)</em></p></li>
+<li><p>Change the seasonal smoother in Step 7 from <code class="docutils literal notranslate"><span class="pre">seasonal=13</span></code> to <code class="docutils literal notranslate"><span class="pre">seasonal=25</span></code>. Does the
+correlation with INE’s growth rate go up or down? <em>(Hint: the longer smoother lets the
+seasonal factor change more slowly.)</em></p></li>
+<li><p>Compare the annual average of the raw index with that of INE’s adjusted index.
+Do they agree? <em>(Chapter 4. Hint: <code class="docutils literal notranslate"><span class="pre">tot.groupby(tot.index.year).mean()</span></code>.)</em></p></li>
+<li><p>Repeat Step 5 for manufacturing alone, <code class="docutils literal notranslate"><span class="pre">raw[&quot;C&quot;]</span></code>, and for electricity,
+<code class="docutils literal notranslate"><span class="pre">raw[&quot;D&quot;]</span></code>. Which is more volatile? <em>(Step 5.)</em></p></li>
+<li><p>In Step 9, use the Hamilton filter with the monthly settings <code class="docutils literal notranslate"><span class="pre">h=24,</span> <span class="pre">p=12</span></code> instead of HP.
+Is the cycle in April 2020 as deep? <em>(Chapter 7. Hint: <code class="docutils literal notranslate"><span class="pre">hamilton_filter</span></code> in
+<code class="docutils literal notranslate"><span class="pre">econts.filters</span></code>; it returns the cycle first, as <code class="docutils literal notranslate"><span class="pre">hp</span></code> does.)</em></p></li>
+<li><p>Fetch the adjusted index of manufacturing (<code class="docutils literal notranslate"><span class="pre">dims={3:</span> <span class="pre">[&quot;C&quot;]}</span></code>, indicator <code class="docutils literal notranslate"><span class="pre">0011889</span></code>) and
+compare it with ours. <em>(Steps 2 and 7. This needs an internet connection, because the
+snapshot holds the adjusted index only for the total: in <code class="docutils literal notranslate"><span class="pre">build_pt</span></code>, delete the two
+<code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/15"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../14/portugal-gdp-cycle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">14. </span>Case study: the Portuguese GDP cycle</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../00/toolkit.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">15.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-write-a-function-that-builds-a-series-from-the-snapshot">15.2. Step 1: Write a function that builds a series from the snapshot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fetch-the-three-indicators">15.3. Step 2: Fetch the three indicators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-put-the-data-in-tables-and-look-at-it">15.4. Step 3: Put the data in tables and look at it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-the-typical-month">15.5. Step 4: Measure the typical month</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compare-the-growth-rates-of-the-raw-and-the-adjusted-index">15.6. Step 5: Compare the growth rates of the raw and the adjusted index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-measure-the-calendar-effect">15.7. Step 6: Measure the calendar effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-adjust-the-series-yourself-and-compare-it-with-ine-s">15.8. Step 7: Adjust the series yourself and compare it with INE’s</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-find-the-outliers-of-2020">15.9. Step 8: Find the outliers of 2020</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-split-the-adjusted-index-into-trend-and-cycle">15.10. Step 9: Split the adjusted index into trend and cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-repeat-the-adjustment-for-each-branch-of-industry">15.11. Step 10: Repeat the adjustment for each branch of industry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-keep-in-mind">15.12. What to keep in mind</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-projects">15.13. In your projects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">15.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">15.15. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

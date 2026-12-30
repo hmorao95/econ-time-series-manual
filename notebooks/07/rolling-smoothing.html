@@ -1,0 +1,1395 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Rolling windows, smoothing, lags and leads &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/07/rolling-smoothing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="9. Business cycles: turning points and stylized facts" href="../08/business-cycles.html" />
+    <link rel="prev" title="7. Detrending and filtering: trend and cycle" href="../06/detrending.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/07/rolling-smoothing.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/07/rolling-smoothing.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/07/rolling-smoothing.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Rolling windows, smoothing, lags and leads</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">8.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">8.2. Step 1: Load the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-smooth-with-moving-averages">8.3. Step 2: Smooth with moving averages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-smooth-with-exponential-weights">8.4. Step 3: Smooth with exponential weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-inflation-with-the-3m-3m-rate">8.5. Step 4: Measure inflation with the 3m/3m rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compute-rolling-volatility-and-rolling-correlation">8.6. Step 5: Compute rolling volatility and rolling correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-use-a-time-based-window-on-irregular-data">8.7. Step 6: Use a time-based window on irregular data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-estimate-a-regression-on-a-rolling-window">8.8. Step 7: Estimate a regression on a rolling window</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-use-an-expanding-window-for-real-time-statistics">8.9. Step 8: Use an expanding window for real-time statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-build-lags-leads-and-differences">8.10. Step 9: Build lags, leads and differences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">8.11. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.13. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="rolling-windows-smoothing-lags-and-leads">
+<h1><span class="section-number">8. </span>Rolling windows, smoothing, lags and leads<a class="headerlink" href="#rolling-windows-smoothing-lags-and-leads" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Monthly economic data are noisy. Payroll employment can rise by 160 thousand
+one month and fall by 156 thousand the next, and the sign of the change says
+little about the trend. This chapter shows the standard tools for seeing
+through that noise and for building the variables a model needs: <em>rolling
+windows</em> (statistics computed on the last few observations, recomputed at every
+date), smoothing, lags and leads.</p>
+<p>You will work through nine steps:</p>
+<ol class="arabic simple">
+<li><p>load three series: jobs, prices and the oil price;</p></li>
+<li><p>smooth with moving averages: trailing and centered;</p></li>
+<li><p>smooth with exponential weights;</p></li>
+<li><p>measure inflation with the 3m/3m rate;</p></li>
+<li><p>compute rolling volatility and rolling correlation;</p></li>
+<li><p>use a time-based window on irregular daily data;</p></li>
+<li><p>estimate a regression on a rolling window;</p></li>
+<li><p>use an expanding window for real-time statistics;</p></li>
+<li><p>build lags, leads and differences.</p></li>
+</ol>
+<p>The chapter works on the same bundled US data as the rest of the book.</p>
+<section id="before-you-start">
+<h2><span class="section-number">8.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 2 (dates and frequencies) explains the monthly and
+quarterly date labels used here. Chapter 3 (transformations) explains growth
+rates and the missing October 2025 CPI. Chapter 7 (detrending) explains the
+end-point problem that comes back in Step 2. Chapter 1 explains how to install
+the packages and what to do with general errors. This chapter needs no internet
+connection: it runs on the data bundled with the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the cells
+in order, from the top: each cell uses variables created by the cells above it.
+The first code cell only sets how the figures look.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'jobs'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">gdp</span></code>, <code class="docutils literal notranslate"><span class="pre">growth</span></code>, <code class="docutils literal notranslate"><span class="pre">ret</span></code>): you
+skipped a cell. Run the cells above it again, in order. Steps 8 and 9 use
+<code class="docutils literal notranslate"><span class="pre">gdp</span></code>, which is created in Step 7.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">window</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">an</span> <span class="pre">integer</span> <span class="pre">0</span> <span class="pre">or</span> <span class="pre">greater</span></code>: you gave a time window
+such as <code class="docutils literal notranslate"><span class="pre">&quot;30D&quot;</span></code> to a series whose index is not made of dates. A time window
+needs a date index (Step 6). <code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">index</span> <span class="pre">values</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">monotonic</span></code>
+means the dates are not in increasing order: call <code class="docutils literal notranslate"><span class="pre">.sort_index()</span></code> first.</p></li>
+<li><p>A column of <code class="docutils literal notranslate"><span class="pre">NaN</span></code> where you expected numbers: a rolling window gives <code class="docutils literal notranslate"><span class="pre">NaN</span></code>
+until it is full, and also whenever it contains a missing value (Step 2, Step
+4, and the first pitfall at the end).</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-data">
+<h2><span class="section-number">8.2. </span>Step 1: Load the data<a class="headerlink" href="#step-1-load-the-data" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load three series from the data bundled with the toolkit, all
+from the US Federal Reserve database FRED. <code class="docutils literal notranslate"><span class="pre">PAYEMS</span></code> is total payroll
+employment, in thousands of people. <code class="docutils literal notranslate"><span class="pre">CPIAUCSL</span></code> is the consumer price index, a
+price level that rises with inflation. <code class="docutils literal notranslate"><span class="pre">DCOILBRENTEU</span></code> is the daily price of
+Brent crude oil in US dollars per barrel.</p>
+<p><strong>Why.</strong> The three series have three different shapes: monthly, monthly, and
+daily. The same tools handle all of them, but the window you choose depends on
+the frequency. <code class="docutils literal notranslate"><span class="pre">asfreq(&quot;MS&quot;)</span></code> declares that the monthly series are dated at the
+start of each month (chapter 2), so a missing month shows up as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> instead of
+disappearing. <code class="docutils literal notranslate"><span class="pre">dropna()</span></code> removes the days on which there is no oil price.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="n">payems</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>  <span class="c1"># payroll employment, monthly</span>
+<span class="n">cpi</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"CPIAUCSL"</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>  <span class="c1"># consumer price index, monthly</span>
+<span class="n">brent</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># Brent oil price, daily</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"payroll employment"</span><span class="p">,</span> <span class="n">payems</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CPI"</span><span class="p">,</span> <span class="n">cpi</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Brent oil"</span><span class="p">,</span> <span class="n">brent</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">}</span><span class="s2"> observations, </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing CPI months:"</span><span class="p">,</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">cpi</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">cpi</span><span class="o">.</span><span class="n">isna</span><span class="p">()]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>payroll employment: 1053 observations, 1939-01-01 to 2026-09-01
+CPI: 957 observations, 1947-01-01 to 2026-09-01
+Brent oil: 9122 observations, 1987-05-20 to 2026-11-03
+Missing CPI months: ['2025-10']
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One line per series. Payroll employment has 1,053 monthly
+observations, from January 1939 to September 2026. The CPI has 957, from
+January 1947 to September 2026. Brent oil has 9,122 daily observations, from
+20 May 1987 to 3 November 2026. The last line lists the missing CPI months:
+only <code class="docutils literal notranslate"><span class="pre">2025-10</span></code>. The October 2025 value is not in the data (chapter 3), and
+<code class="docutils literal notranslate"><span class="pre">asfreq(&quot;MS&quot;)</span></code> keeps a row for it, empty.</p>
+</section>
+<section id="step-2-smooth-with-moving-averages">
+<h2><span class="section-number">8.3. </span>Step 2: Smooth with moving averages<a class="headerlink" href="#step-2-smooth-with-moving-averages" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take the monthly change in payroll employment and average it
+in three ways.</p>
+<p><strong>Why.</strong> A <em>moving average</em> replaces each value with the mean of a window of
+nearby values, which cancels out part of the noise. There are two kinds of
+window:</p>
+<ul class="simple">
+<li><p>A <strong>trailing</strong> window uses the current month and the months before it.
+<code class="docutils literal notranslate"><span class="pre">rolling(3)</span></code> averages the last three months; <code class="docutils literal notranslate"><span class="pre">rolling(12)</span></code> the last twelve.
+It uses only the past, so it can be computed in real time.</p></li>
+<li><p>A <strong>centered</strong> window uses months on both sides. <code class="docutils literal notranslate"><span class="pre">rolling(13,</span> <span class="pre">center=True)</span></code>
+averages the month itself, six months before and six after. It needs future
+data.</p></li>
+</ul>
+<p>A trailing average is the usual choice for a briefing. A centered one is better
+for describing history, because it does not lag behind turning points.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">jobs</span> <span class="o">=</span> <span class="n">payems</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>  <span class="c1"># monthly change, thousands</span>
+<span class="n">ma</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"monthly change"</span><span class="p">:</span> <span class="n">jobs</span><span class="p">,</span>
+        <span class="s2">"3m trailing"</span><span class="p">:</span> <span class="n">jobs</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>  <span class="c1"># last 3 months</span>
+        <span class="s2">"12m trailing"</span><span class="p">:</span> <span class="n">jobs</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>  <span class="c1"># last 12 months</span>
+        <span class="s2">"13m centered"</span><span class="p">:</span> <span class="n">jobs</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>  <span class="c1"># 6 before, the month, 6 after</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ma</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025-06"</span><span class="p">:]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># from June 2025 on</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            monthly change  3m trailing  12m trailing  13m centered
+date                                                               
+2025-06-01           -20.0         34.0          65.0          27.0
+2025-07-01            64.0         19.0          66.0          21.0
+2025-08-01           -70.0         -9.0          60.0          13.0
+2025-09-01            76.0         23.0          53.0          26.0
+2025-10-01          -140.0        -45.0          39.0          32.0
+2025-11-01            41.0         -8.0          31.0          29.0
+2025-12-01           -17.0        -39.0          10.0          30.0
+2026-01-01           160.0         61.0          27.0          31.0
+2026-02-01          -156.0         -4.0          10.0          36.0
+2026-03-01           214.0         73.0          23.0          44.0
+2026-04-01           148.0         69.0          26.0           NaN
+2026-05-01            63.0        142.0          30.0           NaN
+2026-06-01            31.0         81.0          34.0           NaN
+2026-07-01           -10.0         28.0          28.0           NaN
+2026-08-01           133.0         51.0          45.0           NaN
+2026-09-01            29.0         51.0          41.0           NaN
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One row per month from June 2025. The monthly change
+(first column) jumps around: -140 thousand in October 2025, +160 in January
+2026, -156 in February 2026 and +214 in March 2026. The 3-month trailing
+average is calmer, from -45 to 142. The 12-month trailing average is calmer
+still: it moves slowly between 10 and 66 in this window. The 13-month centered
+average is smooth too, but it has no value after March 2026: the last six
+rows are <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, because it needs six future months that do not exist yet.
+That is the end-point problem of chapter 7 again.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">ma</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># the start of the sample: windows are not yet full</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">ma</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">:]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"thousands of jobs"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Monthly change in payroll employment, and three averages"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            monthly change  3m trailing  12m trailing  13m centered
+date                                                               
+1939-01-01             NaN          NaN           NaN           NaN
+1939-02-01           177.0          NaN           NaN           NaN
+1939-03-01           180.0          NaN           NaN           NaN
+1939-04-01          -186.0         57.0           NaN           NaN
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Monthly change in payroll employment, and three averages')
+</pre></div>
+</div>
+<img alt="../../_images/7a42b923e8de8ac3425313569274388d8866d31153fbdbe25d94a3a53fe165b3.png" src="../../_images/7a42b923e8de8ac3425313569274388d8866d31153fbdbe25d94a3a53fe165b3.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The table shows the first rows of the sample, January
+1939 to April 1939. January has no monthly change, since there is no previous
+month. The 3-month trailing average starts in April (57, the mean of 177, 180
+and -186), when its window is first full. The 12-month and 13-month averages
+are still <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. A moving average always loses values where its window does not
+fit.</p>
+<p>In the figure, the blue line (monthly change) zigzags: it starts at 434
+thousand in January 2023, and from June 2025 on it swings between -156 and
++214. The green line (12-month trailing) falls smoothly from 398 in January 2023
+to 41 in September 2026. The orange line (3-month trailing) follows the blue one
+with less noise. The red line (13-month centered) is the smoothest, and it stops
+in March 2026.</p>
+<p>The centered average has no value for the last six months: it needs data
+that do not exist yet. That is the end-point problem of chapter 7 again.</p>
+</section>
+<section id="step-3-smooth-with-exponential-weights">
+<h2><span class="section-number">8.4. </span>Step 3: Smooth with exponential weights<a class="headerlink" href="#step-3-smooth-with-exponential-weights" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute an exponentially weighted moving average (EWMA) of the
+monthly job changes.</p>
+<p><strong>Why.</strong> A plain moving average gives equal weight to every month in the window
+and zero to older ones. An EWMA gives weight to <em>all</em> past months, with weights
+that shrink steadily, so there is no sharp cut-off. The weight on the
+observation <span class="math notranslate nohighlight">\(k\)</span> periods ago is proportional to <span class="math notranslate nohighlight">\(\alpha (1-\alpha)^k\)</span>. You can
+set the speed of the decay in three equivalent ways: <code class="docutils literal notranslate"><span class="pre">halflife</span></code> (the number of
+periods after which the weight has halved), <code class="docutils literal notranslate"><span class="pre">span</span></code> or <code class="docutils literal notranslate"><span class="pre">alpha</span></code>. A shorter
+half-life follows the data more closely.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ewma</span> <span class="o">=</span> <span class="n">jobs</span><span class="o">.</span><span class="n">ewm</span><span class="p">(</span><span class="n">halflife</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># the weight halves every 3 months</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ewma</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># the last three months</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026-07-01    43.0
+2026-08-01    62.0
+2026-09-01    55.0
+Freq: MS, Name: PAYEMS, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alpha</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># the alpha that matches a half-life of 3 months</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"alpha:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"weights on 0, 3 and 6 months ago:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">alpha</span><span class="p">)</span> <span class="o">**</span> <span class="n">k</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"3m trailing"</span><span class="p">:</span> <span class="n">ma</span><span class="p">[</span><span class="s2">"3m trailing"</span><span class="p">],</span> <span class="s2">"EWMA"</span><span class="p">:</span> <span class="n">ewma</span><span class="p">})</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>alpha: 0.206
+weights on 0, 3 and 6 months ago: [0.206, 0.103, 0.052]
+            3m trailing  EWMA
+date                         
+2026-07-01         28.0  43.0
+2026-08-01         51.0  62.0
+2026-09-01         51.0  55.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first print shows the last three EWMA values:
+43, 62 and 55 thousand jobs for July, August and September 2026. The second cell
+shows where they come from. A half-life of 3 months means <span class="math notranslate nohighlight">\(\alpha = 0.206\)</span>. The weights on
+the current month, three months ago and six months ago are 0.206, 0.103 and
+0.052, so they halve every three months. The small table compares the EWMA with
+the 3-month trailing average. They are close but not equal, 43 against 28 in July
+and 55 against 51 in September: the EWMA also counts months more than three
+months back, and counts recent ones more.</p>
+</section>
+<section id="step-4-measure-inflation-with-the-3m-3m-rate">
+<h2><span class="section-number">8.5. </span>Step 4: Measure inflation with the 3m/3m rate<a class="headerlink" href="#step-4-measure-inflation-with-the-3m-3m-rate" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn the consumer price index into three inflation rates, each
+expressed as a yearly percentage.</p>
+<p><strong>Why.</strong> Inflation is the percentage change in the price level. The month-on-month
+change (m/m) is the freshest but very noisy. The change over the last twelve
+months, the year-on-year rate (y/y), is smooth but slow: it still contains
+what happened a year ago. A common compromise is the <strong>3m/3m annualized</strong> rate:
+the average of the last three months compared with the average of the three
+months before, scaled up to a yearly rate. It is a standard way to read
+noisy monthly inflation.</p>
+<p><em>Annualized</em> means that a change over a short period is converted to the yearly
+rate it would imply if it continued: a monthly ratio is raised to the power 12,
+and a three-month ratio to the power 4 (four such periods in a year).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">avg3</span> <span class="o">=</span> <span class="n">cpi</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># average of the last three months</span>
+<span class="n">infl</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"m/m annualized"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">((</span><span class="n">cpi</span> <span class="o">/</span> <span class="n">cpi</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">**</span> <span class="mi">12</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>  <span class="c1"># this month vs last month</span>
+        <span class="s2">"3m/3m annualized"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">((</span><span class="n">avg3</span> <span class="o">/</span> <span class="n">avg3</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span> <span class="o">**</span> <span class="mi">4</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>  <span class="c1"># last 3 months vs the 3 before</span>
+        <span class="s2">"y/y"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">cpi</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>  <span class="c1"># vs the same month a year ago</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">infl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025-08"</span><span class="p">:</span><span class="s2">"2026-05"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            m/m annualized  3m/3m annualized  y/y
+date                                             
+2025-08-01             4.3               2.6  2.9
+2025-09-01             3.6               3.1  3.0
+2025-10-01             NaN               NaN  NaN
+2025-11-01             NaN               NaN  2.7
+2025-12-01             3.6               NaN  2.7
+2026-01-01             2.1               NaN  2.4
+2026-02-01             3.3               NaN  2.4
+2026-03-01            10.9               NaN  3.3
+2026-04-01             8.0               5.2  3.8
+2026-05-01             5.8               6.9  4.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The table runs from August 2025 to May 2026. All three
+measures are <code class="docutils literal notranslate"><span class="pre">NaN</span></code> in October 2025, the missing month. The month-on-month rate
+is missing again in November, because it compares November with October.
+The year-on-year rate returns in November (2.7), because it compares November
+with November a year earlier. The 3m/3m rate is missing from October 2025 to
+March 2026, six months in a row: every window of three months that touches
+October, or that is compared with one that does, has no value. It comes back in
+April 2026 (5.2). The three measures also disagree on the size of the
+inflation: in April 2026 the month-on-month rate is 8.0, the 3m/3m rate 5.2 and
+the year-on-year rate 3.8.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">infl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2022-01"</span><span class="p">:</span><span class="s2">"2022-12"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># 2022, when inflation peaked</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">infl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2019"</span><span class="p">:]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"US CPI inflation, three ways (%)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            m/m annualized  3m/3m annualized  y/y
+date                                             
+2022-01-01             7.5               9.6  7.6
+2022-02-01             8.6               9.2  7.9
+2022-03-01            14.2               9.1  8.6
+2022-04-01             3.8               9.0  8.2
+2022-05-01            12.0               9.6  8.5
+2022-06-01            16.2               9.7  9.0
+2022-07-01            -0.2               9.8  8.5
+2022-08-01             0.8               8.3  8.2
+2022-09-01             5.2               5.4  8.2
+2022-10-01             6.9               3.8  7.8
+2022-11-01             3.2               3.7  7.1
+2022-12-01             0.2               4.2  6.4
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'US CPI inflation, three ways (%)')
+</pre></div>
+</div>
+<img alt="../../_images/ca81361bb2b8e7ab815794916c2d5b8a2830f9c7f5bdaf7ab570b5b1e1bf95b1.png" src="../../_images/ca81361bb2b8e7ab815794916c2d5b8a2830f9c7f5bdaf7ab570b5b1e1bf95b1.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The table covers 2022, the year in which inflation
+peaked. The month-on-month rate jumps from 14.2 in March to 3.8 in April, then to
+16.2 in June and -0.2 in July. The 3m/3m rate stays between 9.0 and 9.8 from
+January to July. The year-on-year rate rises from 7.6 to 9.0 and is smoother
+still. The 3m/3m rate turns first: it falls to 3.8 in October, when the
+year-on-year rate is still 7.8.</p>
+<p>In the figure the blue line (month-on-month) is the most jagged, between -9.1
+(April 2020) and 16.2 (June 2022). The orange line (3m/3m) is smoother and the
+green line (year-on-year) is the smoothest, between 0.2 and 9.0. The orange line
+turns before the green line. All lines have gaps at the end of 2025 and in 2026, where the missing October 2025 CPI
+makes every measure whose window touches that month <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+</section>
+<section id="step-5-compute-rolling-volatility-and-rolling-correlation">
+<h2><span class="section-number">8.6. </span>Step 5: Compute rolling volatility and rolling correlation<a class="headerlink" href="#step-5-compute-rolling-volatility-and-rolling-correlation" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We measure how much the oil price moves in each month, and how
+strongly oil price changes move together with industrial production over time.</p>
+<p><strong>Why.</strong> <em>Volatility</em> is the standard deviation of returns: how widely they
+scatter. A <em>return</em> is a percentage change; here, 100 times the change in the
+natural logarithm, which is almost the same as the percentage change for small
+moves. Computing it on a rolling window lets it change over time. We use 21
+trading days (about one month) and <em>annualize</em> by multiplying by <span class="math notranslate nohighlight">\(\sqrt{252}\)</span>:
+there are about 252 trading days in a year, and volatility grows with the square
+root of time.</p>
+<p>A <em>rolling correlation</em> does the same for the correlation of two series.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">brent</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># daily log returns, %</span>
+<span class="n">vol</span> <span class="o">=</span> <span class="n">ret</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">252</span><span class="p">)</span>  <span class="c1"># annualized, 1-month window</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># the last three days</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Median over the whole sample:"</span><span class="p">,</span> <span class="n">vol</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026-10-30    79.7
+2026-11-02    64.5
+2026-11-03    60.0
+Name: DCOILBRENTEU, dtype: float64
+Median over the whole sample: 31.8
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Three annualized volatilities for the last three days
+in the data: 79.7, 64.5 and 60.0 percent per year (30 October, 2 November and 3
+November 2026). Over the whole sample, since 1987, the median is 31.8. So
+volatility in these days is about two times the usual level.</p>
+<p>Now the rolling correlation between the monthly change in the Brent price and
+monthly industrial production growth, over five-year (60-month) windows. The
+cell prints a summary of all the correlations it produced: how many, their
+average, spread and range.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ret_m</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="n">ip_m</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">))</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="n">roll_corr</span> <span class="o">=</span> <span class="n">ret_m</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">ip_m</span><span class="p">)</span>  <span class="c1"># 5-year rolling correlation</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">roll_corr</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>count    413.00
+mean       0.18
+std        0.24
+min       -0.37
+25%       -0.01
+50%        0.16
+75%        0.24
+max        0.69
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A summary of 413 rolling correlations. They are between
+-0.37 and 0.69, with a mean of 0.18 and a median of 0.16, and half of them lie
+between -0.01 and 0.24. So the correlation between oil price changes and
+industrial production growth is on average weakly positive, but it is not
+constant. It changes sign over time.</p>
+</section>
+<section id="step-6-use-a-time-based-window-on-irregular-data">
+<h2><span class="section-number">8.7. </span>Step 6: Use a time-based window on irregular data<a class="headerlink" href="#step-6-use-a-time-based-window-on-irregular-data" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the same volatility with a window of 30 calendar days
+instead of 21 observations.</p>
+<p><strong>Why.</strong> Daily prices are not recorded on weekends or holidays, so 21
+observations cover a little more or less than a month. A window given as a
+number of observations (<code class="docutils literal notranslate"><span class="pre">rolling(21)</span></code>) counts rows. A window given as a time
+(<code class="docutils literal notranslate"><span class="pre">rolling(&quot;30D&quot;)</span></code>) always covers 30 calendar days, however many observations
+fall inside. <code class="docutils literal notranslate"><span class="pre">min_periods=15</span></code> says: give a value only if the window holds at
+least 15 observations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vol_30d</span> <span class="o">=</span> <span class="n">ret</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="s2">"30D"</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">252</span><span class="p">)</span>  <span class="c1"># 30 calendar days</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_obs</span> <span class="o">=</span> <span class="n">ret</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="s2">"30D"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>  <span class="c1"># how many returns fall in each 30-day window</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Observations in a 30-day window since 2020:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">:]</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">:]</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"21 observations"</span><span class="p">:</span> <span class="n">vol</span><span class="p">,</span> <span class="s2">"30 days"</span><span class="p">:</span> <span class="n">vol_30d</span><span class="p">})</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Observations in a 30-day window since 2020: 18 to 22
+            21 observations  30 days
+date                                
+2026-10-30             79.7     77.8
+2026-11-02             64.5     64.5
+2026-11-03             60.0     63.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Since 2020 a 30-day window held between 18 and 22
+daily returns, not always 21, since weekends and holidays are not recorded. The
+table compares the two volatilities for the last three days. They are close but
+not identical: 79.7 against 77.8 on 30 October, and 60.0 against 63.0 on 3
+November. On 2 November both are 64.5, because on that day the two windows hold
+the same observations.</p>
+</section>
+<section id="step-7-estimate-a-regression-on-a-rolling-window">
+<h2><span class="section-number">8.8. </span>Step 7: Estimate a regression on a rolling window<a class="headerlink" href="#step-7-estimate-a-regression-on-a-rolling-window" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We estimate Okun’s law, the link between GDP growth and changes in
+unemployment, again and again on a 40-quarter (ten-year) window, and print the
+slope coefficient every five years.</p>
+<p><strong>Why.</strong> A relationship between two variables is not constant. A rolling
+regression shows how it changes. Here the regression is: the quarterly change
+in the unemployment rate (<code class="docutils literal notranslate"><span class="pre">du</span></code>) on a constant and quarterly GDP growth (<code class="docutils literal notranslate"><span class="pre">g</span></code>).
+The slope on <code class="docutils literal notranslate"><span class="pre">g</span></code> should be negative: faster growth goes with a fall in
+unemployment. <code class="docutils literal notranslate"><span class="pre">RollingOLS</span></code> from <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> estimates it on every window
+efficiently. We keep 2020 out of the windows because one extreme quarter would
+dominate every window that contains it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.regression.rolling</span><span class="w"> </span><span class="kn">import</span> <span class="n">RollingOLS</span>
+
+<span class="n">gdp</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span>  <span class="c1"># quarterly periods: 2026Q3, not dates</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># unemployment rate, quarterly average</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"du"</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span> <span class="s2">"g"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gdp</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()})</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># du: change in the rate; g: growth in %</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="s2">"2019"</span><span class="p">]</span>  <span class="c1"># keep 2020 out of the windows</span>
+<span class="n">okun</span> <span class="o">=</span> <span class="n">RollingOLS</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"du"</span><span class="p">],</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]),</span> <span class="n">window</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>  <span class="c1"># one regression per window of 40 quarters</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="mi">20</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># every 5 years</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+1958Q1   -0.32
+1963Q1   -0.36
+1968Q1   -0.27
+1973Q1   -0.17
+1978Q1   -0.27
+1983Q1   -0.28
+1988Q1   -0.28
+1993Q1   -0.33
+1998Q1   -0.23
+2003Q1   -0.22
+2008Q1   -0.19
+2013Q1   -0.35
+2018Q1   -0.39
+Freq: Q-DEC, Name: g, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Sample:"</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="s2">"quarters"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">okun</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>  <span class="c1"># the slope on g, one value per window</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Okun's law: slope on GDP growth, 40-quarter rolling window"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sample: 1948Q2 to 2019Q4 - 287 quarters
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, "Okun's law: slope on GDP growth, 40-quarter rolling window")
+</pre></div>
+</div>
+<img alt="../../_images/1c55cb979505991b4d4b5d5dd6645c163f5f542f79dd74f7c1162d34e6a3a2e5.png" src="../../_images/1c55cb979505991b4d4b5d5dd6645c163f5f542f79dd74f7c1162d34e6a3a2e5.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The first printed table shows the slope every five
+years, for a window ending in that quarter: -0.32 in 1958Q1, -0.17 in 1973Q1 and
+-0.39 in 2018Q1. The slope is negative in almost every window: when growth is higher, the
+unemployment rate rises less or falls. A slope of -0.32 means that one more
+percentage point of quarterly growth goes with a 0.32 percentage-point lower
+change in the unemployment rate. The second cell shows that the sample has 287
+quarters, 1948Q2 to 2019Q4, so the first window ends in 1958Q1.</p>
+<p>The figure shows all the windows, not only every fifth. The slope is weakest
+(close to -0.1) around 2001 and ends the sample close to zero: -0.02 for the
+window that ends in 2019Q4. The relation is not stable, which is the point of a
+rolling regression.</p>
+</section>
+<section id="step-8-use-an-expanding-window-for-real-time-statistics">
+<h2><span class="section-number">8.9. </span>Step 8: Use an expanding window for real-time statistics<a class="headerlink" href="#step-8-use-an-expanding-window-for-real-time-statistics" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute a z-score of GDP growth that uses only the data up to
+each date.</p>
+<p><strong>Why.</strong> An <em>expanding</em> window uses all data from the start up to each date,
+and so grows by one observation each period. It is the real-time version of a
+full-sample statistic. A <em>z-score</em> says how many standard deviations a value
+lies from the average: <span class="math notranslate nohighlight">\((x - \text{mean}) / \text{std}\)</span>. With the whole sample,
+the mean and standard deviation include the future. With <code class="docutils literal notranslate"><span class="pre">expanding(40)</span></code>, each
+date uses only the past, and nothing is computed before 40 observations are
+available.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">growth</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gdp</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>  <span class="c1"># quarterly growth, %</span>
+<span class="n">z_realtime</span> <span class="o">=</span> <span class="p">(</span><span class="n">growth</span> <span class="o">-</span> <span class="n">growth</span><span class="o">.</span><span class="n">expanding</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">growth</span><span class="o">.</span><span class="n">expanding</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>  <span class="c1"># past data only</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">z_full</span> <span class="o">=</span> <span class="p">(</span><span class="n">growth</span> <span class="o">-</span> <span class="n">growth</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">growth</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>  <span class="c1"># uses the whole sample, future included</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First real-time z-score:"</span><span class="p">,</span> <span class="n">z_realtime</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"real time"</span><span class="p">:</span> <span class="n">z_realtime</span><span class="p">,</span> <span class="s2">"full sample"</span><span class="p">:</span> <span class="n">z_full</span><span class="p">})</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2019Q4"</span><span class="p">:</span><span class="s2">"2020Q3"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>First real-time z-score: 1957Q1
+        real time  full sample
+date                          
+2019Q4      -0.11        -0.07
+2020Q1      -2.24        -1.89
+2020Q2      -8.36        -8.13
+2020Q3       5.90         6.09
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first real-time z-score is for 1957Q1: the first
+growth figure is for 1947Q2, and <code class="docutils literal notranslate"><span class="pre">expanding(40)</span></code> waits for 40 of them. The table
+compares the two z-scores around the 2020 collapse. In 2020Q2 growth is 8.36
+standard deviations below its average using only past data, and 8.13 using the
+whole sample. In 2020Q3 it is +5.90 against +6.09. The numbers are close, but
+the full-sample score uses the mean and spread of quarters that had not yet
+happened, so it is not available at the time.</p>
+</section>
+<section id="step-9-build-lags-leads-and-differences">
+<h2><span class="section-number">8.10. </span>Step 9: Build lags, leads and differences<a class="headerlink" href="#step-9-build-lags-leads-and-differences" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We create columns that hold yesterday’s value (a <em>lag</em>),
+tomorrow’s value (a <em>lead</em>) and differences between periods, for quarterly GDP.</p>
+<p><strong>Why.</strong> Regressions and forecasting models often need a variable’s own past
+values as inputs. <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code> moves a series down one row, so each row holds
+the previous period’s value: the lag. <code class="docutils literal notranslate"><span class="pre">shift(-1)</span></code> moves it up, so each row
+holds the next period’s value: the lead. <code class="docutils literal notranslate"><span class="pre">diff(4)</span></code> subtracts the value four
+periods ago, here the change over the last four quarters, one year.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">gdp</span><span class="p">})</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"y_lag1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># y(t-1): last quarter's GDP</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"y_lead1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># y(t+1): next quarter's GDP</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"d4"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>  <span class="c1"># y(t) - y(t-4)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"d_d4"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>  <span class="c1"># change in the 4-quarter difference</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># the last three quarters</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              y   y_lag1  y_lead1     d4   d_d4
+date                                           
+2026Q1  24274.0  24125.0  24408.0  624.0  140.0
+2026Q2  24408.0  24274.0  24611.0  523.0 -101.0
+2026Q3  24611.0  24408.0      NaN  498.0  -25.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The last three quarters. <code class="docutils literal notranslate"><span class="pre">y_lag1</span></code> is last quarter’s
+GDP: in 2026Q3 it is 24,408, which is the value of <code class="docutils literal notranslate"><span class="pre">y</span></code> in 2026Q2. <code class="docutils literal notranslate"><span class="pre">y_lead1</span></code> is
+next quarter’s GDP: 24,408 in 2026Q1 is the value of 2026Q2, and in 2026Q3
+it is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, because there is no 2026Q4 yet. <code class="docutils literal notranslate"><span class="pre">d4</span></code> is the change over four
+quarters: 498 in 2026Q3. <code class="docutils literal notranslate"><span class="pre">d_d4</span></code> is the change in that change: 498 - 523 = -25.
+GDP is in billions of dollars at constant prices.</p>
+<p>To create many lags at once, for a distributed-lag or VAR design matrix (a table
+whose columns are the explanatory variables; EMT <code class="docutils literal notranslate"><span class="pre">lagX</span></code>), we write a small
+function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">lags</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="c1"># one column per lag k = 1, ..., n</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">({</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_L</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)},</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">lags</span><span class="p">(</span><span class="n">growth</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"g"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># four lags of GDP growth</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># the first rows with all lags available</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        g_L1  g_L2  g_L3  g_L4
+date                          
+1948Q2  1.49  1.55 -0.21 -0.27
+1948Q3  1.64  1.49  1.55 -0.21
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four columns, <code class="docutils literal notranslate"><span class="pre">g_L1</span></code> to <code class="docutils literal notranslate"><span class="pre">g_L4</span></code>, with the growth of the
+previous one to four quarters. The first complete row is 1948Q2: its <code class="docutils literal notranslate"><span class="pre">g_L1</span></code> is
+1.49, the growth of 1948Q1. In the next row, 1948Q3, the values move one column
+to the right: <code class="docutils literal notranslate"><span class="pre">g_L2</span></code> is now 1.49, as <code class="docutils literal notranslate"><span class="pre">g_L1</span></code> was in the row above. <code class="docutils literal notranslate"><span class="pre">dropna()</span></code>
+removed the first rows, in which some lag does not exist.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># pandas: pd.concat({f'x_L{k}': x.shift(k) for k in range(1, n + 1)}, axis=1)
+</pre></div>
+</div>
+</div>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">8.11. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">shift</span></code> moves by rows, not by time.</strong> On an irregular index, call
+<code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code> first, or shift by time with <code class="docutils literal notranslate"><span class="pre">s.shift(freq=&quot;MS&quot;)</span></code>. The example below has
+no row for March. The plain <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code> hands April the value of February, a
+month that is two months away, while <code class="docutils literal notranslate"><span class="pre">asfreq</span></code> first makes the gap visible.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-01-01"</span><span class="p">,</span> <span class="s2">"2025-02-01"</span><span class="p">,</span> <span class="s2">"2025-04-01"</span><span class="p">,</span> <span class="s2">"2025-05-01"</span><span class="p">]),</span>  <span class="c1"># March is missing</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"s"</span><span class="p">:</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"shift(1)"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"asfreq first"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)}))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>               s  shift(1)  asfreq first
+2025-01-01  10.0       NaN           NaN
+2025-02-01  11.0      10.0          10.0
+2025-03-01   NaN       NaN          11.0
+2025-04-01  13.0      11.0           NaN
+2025-05-01  14.0      13.0          13.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The table shows the problem. In the row for April, <code class="docutils literal notranslate"><span class="pre">shift(1)</span></code> gives 11, the
+February value, as if it were last month’s. After <code class="docutils literal notranslate"><span class="pre">asfreq(&quot;MS&quot;)</span></code> the March row
+exists, so April’s lag is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>: March is missing, and the table says so.</p>
+<ul class="simple">
+<li><p><strong>A rolling statistic on data with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> silently uses fewer observations when
+<code class="docutils literal notranslate"><span class="pre">min_periods</span></code> is lower than the window.</strong> By default the window must be full.
+Lowering <code class="docutils literal notranslate"><span class="pre">min_periods</span></code> gives values, but each now rests on fewer observations
+than the window suggests.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"default"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"min_periods=2"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()}))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     t  default  min_periods=2
+0  1.0      NaN            NaN
+1  2.0      NaN            1.5
+2  NaN      NaN            1.5
+3  4.0      NaN            3.0
+4  5.0      NaN            4.5
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> With the default, every window that holds the missing value gives <code class="docutils literal notranslate"><span class="pre">NaN</span></code>: the
+whole column. With <code class="docutils literal notranslate"><span class="pre">min_periods=2</span></code> the same windows give numbers. In row 3, 3.0 is
+the mean of only two values (2 and 4), not three. The result looks complete but
+rests on fewer observations.</p>
+<ul class="simple">
+<li><p><strong>Centered moving averages and two-sided filters leak future information
+into regressions.</strong> The 13-month centered average of Step 2 for June 2025
+already contains the data of December 2025. Used as a regressor, it lets the
+model “see” the future: forecasts look great in-sample and fail out of
+sample.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">8.12. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Trailing</strong> windows (the default) use only the past: safe for real-time
+indicators and forecasting. <strong>Centered</strong> windows (<code class="docutils literal notranslate"><span class="pre">center=True</span></code>) use the
+future: fine for description, never as a regressor.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">min_periods</span></code> deliberately; the default returns <code class="docutils literal notranslate"><span class="pre">NaN</span></code> until the
+window is full.</p></li>
+<li><p>Report noisy monthly data as <strong>3-month averages</strong> or <strong>3m/3m
+annualized</strong> growth.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">8.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Compute monthly changes in payroll employment (<code class="docutils literal notranslate"><span class="pre">PAYEMS</span></code>) and their 3-month trailing average for 2023 to the end of the sample. How many months show a fall in each, and which would you report in a briefing note? <em>(Step 2. Hint: <code class="docutils literal notranslate"><span class="pre">(series</span> <span class="pre">&lt;</span> <span class="pre">0).sum()</span></code> counts the months below zero.)</em></p></li>
+<li><p>Compute m/m annualized, 3m/3m annualized and y/y CPI inflation (<code class="docutils literal notranslate"><span class="pre">CPIAUCSL</span></code>) for 2021–2023. In which month does each peak, and how many months earlier does 3m/3m signal the turn than y/y? <em>(Step 4. Hint: <code class="docutils literal notranslate"><span class="pre">idxmax()</span></code> gives the date of a maximum.)</em></p></li>
+<li><p>Compute the annualized 21-day rolling volatility of daily Brent log returns (<code class="docutils literal notranslate"><span class="pre">DCOILBRENTEU</span></code>). Find its peak in 2008, 2020 and 2022, and compare the 2020 peak with the one from a <code class="docutils literal notranslate"><span class="pre">&quot;30D&quot;</span></code> time-based window. <em>(Steps 5 and 6. Hint: <code class="docutils literal notranslate"><span class="pre">vol.loc[&quot;2008&quot;].idxmax()</span></code>.)</em></p></li>
+<li><p>Estimate a rolling 40-quarter Okun regression (change in unemployment on GDP growth) for Portugal (<code class="docutils literal notranslate"><span class="pre">LRHUTTTTPTQ156S</span></code>, <code class="docutils literal notranslate"><span class="pre">CLVMNACSCAB1GQPT</span></code>, 1995–2019) and compare its path with the US one in the chapter. Is the Portuguese coefficient more or less stable, and why might labour-market institutions matter? <em>(Step 7. Hint: load both series and put them on one quarterly index as in Step 7, check that <code class="docutils literal notranslate"><span class="pre">len(d)</span></code> is well above 40, then call <code class="docutils literal notranslate"><span class="pre">RollingOLS</span></code> with <code class="docutils literal notranslate"><span class="pre">window=40</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../06/detrending.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Detrending and filtering: trend and cycle</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../08/business-cycles.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Business cycles: turning points and stylized facts</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">8.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">8.2. Step 1: Load the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-smooth-with-moving-averages">8.3. Step 2: Smooth with moving averages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-smooth-with-exponential-weights">8.4. Step 3: Smooth with exponential weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-measure-inflation-with-the-3m-3m-rate">8.5. Step 4: Measure inflation with the 3m/3m rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-compute-rolling-volatility-and-rolling-correlation">8.6. Step 5: Compute rolling volatility and rolling correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-use-a-time-based-window-on-irregular-data">8.7. Step 6: Use a time-based window on irregular data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-estimate-a-regression-on-a-rolling-window">8.8. Step 7: Estimate a regression on a rolling window</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-use-an-expanding-window-for-real-time-statistics">8.9. Step 8: Use an expanding window for real-time statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-build-lags-leads-and-differences">8.10. Step 9: Build lags, leads and differences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">8.11. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.13. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

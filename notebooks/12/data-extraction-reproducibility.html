@@ -1,0 +1,2142 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Data extraction and reproducibility &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/12/data-extraction-reproducibility';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2. Dates, periods and frequencies" href="../01/dates-frequencies.html" />
+    <link rel="prev" title="Economic Time Series in Python" href="../00/intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/12/data-extraction-reproducibility.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/12/data-extraction-reproducibility.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Data extraction and reproducibility</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">1.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-fetch-a-series-by-its-code">1.2. Step 1: Fetch a series by its code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-look-at-the-data-and-use-it">1.3. Step 2: Look at the data and use it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-save-the-data-with-its-provenance">1.4. Step 3: Save the data with its provenance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-read-the-provenance-record">1.5. Step 4: Read the provenance record</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-check-that-a-rebuild-gives-the-same-file">1.6. Step 5: Check that a rebuild gives the same file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-see-how-one-changed-number-is-caught">1.7. Step 6: See how one changed number is caught</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-record-the-raw-answers-and-replay-them-offline">1.8. Step 7: Record the raw answers and replay them offline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-keep-a-series-current">1.9. Step 8: Keep a series current</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-keep-the-revisions">1.10. Step 9: Keep the revisions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-build-a-series-from-each-of-three-portuguese-providers">1.11. Step 10: Build a series from each of three Portuguese providers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-look-at-them-and-turn-a-cumulated-series-into-monthly-values">1.12. Step 11: Look at them, and turn a cumulated series into monthly values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-12-fetch-the-weights-of-the-consumption-basket-from-eurostat">1.13. Step 12: Fetch the weights of the consumption basket from Eurostat</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-ren-not-yet-installable">1.13.1. Optional: REN, not yet installable</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-other-wrappers">1.14. The other wrappers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-checklist-for-a-replication-package">1.15. A checklist for a replication package</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.16. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.17. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="data-extraction-and-reproducibility">
+<h1><span class="section-number">1. </span>Data extraction and reproducibility<a class="headerlink" href="#data-extraction-and-reproducibility" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit and the ECB wrapper on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual" pyecb-client ine-pt-client bpstat-client eredes-api eurostat-client
+    <span class="o">!</span>git<span class="w"> </span>clone<span class="w"> </span>-q<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/hmorao95/econ-time-series-manual<span class="w"> </span>/content/manual
+    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"/content/manual/notebooks/12"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>A series that was downloaded by hand cannot be rebuilt. Nobody remembers which
+filter was ticked, the file name says “final2”, and by the time a referee asks,
+the statistics office has revised the numbers. This chapter replaces the
+download with a few lines of code that fetch the series by its code, record
+where every number came from, and can be replayed later without the network.</p>
+<p>You will work through twelve steps:</p>
+<ol class="arabic simple">
+<li><p>fetch a series from the European Central Bank by its code;</p></li>
+<li><p>look at it and draw it;</p></li>
+<li><p>save it together with a record of where it came from;</p></li>
+<li><p>read that record;</p></li>
+<li><p>check that rebuilding the data gives exactly the same file;</p></li>
+<li><p>see how one changed number is caught;</p></li>
+<li><p>save the raw answers, so that the build can be replayed offline;</p></li>
+<li><p>keep the file up to date;</p></li>
+<li><p>keep the history of revisions;</p></li>
+<li><p>build a series from each of three Portuguese providers;</p></li>
+<li><p>look at them, and turn a cumulated series into monthly values;</p></li>
+<li><p>fetch the weights of the consumption basket from Eurostat.</p></li>
+</ol>
+<p>The chapter uses the API wrappers that accompany this manual: small Python
+packages, one per data provider, that share one core
+(<a class="reference external" href="https://github.com/hmorao95/wrapkit">wrapkit</a>). Steps 1 to 9 use the
+European Central Bank’s wrapper, <code class="docutils literal notranslate"><span class="pre">pyecb-client</span></code>, because the ECB needs no
+account or key. The other wrappers work the same way, so what you learn here
+carries over (see the end of the chapter).</p>
+<section id="before-you-start">
+<h2><span class="section-number">1.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Python 3.12 or newer and the packages of this chapter. On
+Google Colab the first cell installs everything for you. On your own computer,
+type this once in a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"</span><span class="w"> </span>pyecb-client<span class="w"> </span>ine-pt-client<span class="w"> </span>bpstat-client<span class="w"> </span>eredes-api<span class="w"> </span>eurostat-client
+</pre></div>
+</div>
+<p>You do not need an account or an API key for anything in this chapter, and you
+do not need an internet connection either: the chapter replays answers saved in
+folders next to the notebook (Step 7 explains how they were recorded).</p>
+<p><strong>How to run it.</strong> A notebook is a list of <em>cells</em>. Click a cell and press
+<code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the cells in order, from the top: a cell uses the
+variables created by the cells above it. The first code cell only prepares the
+notebook (it installs the packages on Colab and sets how the figures look), so
+run it and move on.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'pyecb'</span></code>: a package is missing. Run the
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> line above and restart the notebook.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'fx'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code>: you skipped a cell. Run the cells
+above it again, in order.</p></li>
+<li><p>An error saying that a request is not in the snapshot: the request in your
+code differs from the one that was recorded. Undo your change, or delete the
+two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines of Step 1 to fetch live from the provider.</p></li>
+</ul>
+</section>
+<section id="step-1-fetch-a-series-by-its-code">
+<h2><span class="section-number">1.2. </span>Step 1: Fetch a series by its code<a class="headerlink" href="#step-1-fetch-a-series-by-its-code" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask the European Central Bank (ECB) for the monthly
+exchange rates of the US dollar and the Japanese yen against the euro, from
+January 2015 to December 2024.</p>
+<p><strong>Why.</strong> An <em>API</em> is a web service that a program, rather than a person, can
+ask for data. A <em>wrapper</em> is a small Python package that sends those requests
+for you and hands the answer back as a pandas table. Asking for a series by its
+code means anybody can repeat the request exactly, which a file downloaded by
+hand never allows.</p>
+<p>An ECB series is named by a <em>key</em>: one code per dimension of its dataflow,
+joined by dots. In the exchange-rate dataflow <code class="docutils literal notranslate"><span class="pre">EXR</span></code>, <code class="docutils literal notranslate"><span class="pre">M.USD.EUR.SP00.A</span></code> is the
+monthly average of the US dollar against the euro. The wrapper builds keys from
+a mapping, so you name the dimensions instead of remembering their order, and a
+list means “these alternatives”.</p>
+<p>The cell below sets two environment variables first. An <em>environment
+variable</em> is a named setting that programs can read; these two tell the wrapper
+to <em>replay</em> the answers stored in the <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> folder next to this notebook,
+so the chapter runs the same way for every reader and without a connection. To
+fetch live from the ECB instead, delete the two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines; the rest is
+unchanged. Step 7 explains where that folder came from.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"replay"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"snapshot"</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyecb</span><span class="w"> </span><span class="kn">import</span> <span class="n">EcbClient</span>
+
+<span class="c1"># The key: one entry per dimension of the EXR dataflow. A list means "either".</span>
+
+<span class="n">KEY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"freq"</span><span class="p">:</span> <span class="s2">"M"</span><span class="p">,</span>
+    <span class="s2">"currency"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"USD"</span><span class="p">,</span> <span class="s2">"JPY"</span><span class="p">],</span>
+    <span class="s2">"currency_denom"</span><span class="p">:</span> <span class="s2">"EUR"</span><span class="p">,</span>
+    <span class="s2">"exr_type"</span><span class="p">:</span> <span class="s2">"SP00"</span><span class="p">,</span>
+    <span class="s2">"exr_suffix"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># "with" opens the connection and closes it again at the end of the block.</span>
+<span class="k">with</span> <span class="n">EcbClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">ecb</span><span class="p">:</span>
+    <span class="n">fx</span> <span class="o">=</span> <span class="n">ecb</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"EXR"</span><span class="p">,</span> <span class="n">KEY</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2015-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">fx</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>freq</th>
+      <th>currency</th>
+      <th>currency_denom</th>
+      <th>exr_type</th>
+      <th>exr_suffix</th>
+      <th>value</th>
+      <th>unit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2015-01-01</td>
+      <td>M</td>
+      <td>JPY</td>
+      <td>EUR</td>
+      <td>SP00</td>
+      <td>A</td>
+      <td>137.470000</td>
+      <td>JPY</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2015-02-01</td>
+      <td>M</td>
+      <td>JPY</td>
+      <td>EUR</td>
+      <td>SP00</td>
+      <td>A</td>
+      <td>134.686000</td>
+      <td>JPY</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2015-03-01</td>
+      <td>M</td>
+      <td>JPY</td>
+      <td>EUR</td>
+      <td>SP00</td>
+      <td>A</td>
+      <td>130.409545</td>
+      <td>JPY</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2015-04-01</td>
+      <td>M</td>
+      <td>JPY</td>
+      <td>EUR</td>
+      <td>SP00</td>
+      <td>A</td>
+      <td>128.935000</td>
+      <td>JPY</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2015-05-01</td>
+      <td>M</td>
+      <td>JPY</td>
+      <td>EUR</td>
+      <td>SP00</td>
+      <td>A</td>
+      <td>134.748000</td>
+      <td>JPY</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per month and currency. The first
+rows are for the yen (<code class="docutils literal notranslate"><span class="pre">JPY</span></code>) because the table is sorted by currency; the
+dollar rows come after them. The <code class="docutils literal notranslate"><span class="pre">value</span></code> column is the number of yen per euro
+(137.47 in January 2015) and <code class="docutils literal notranslate"><span class="pre">unit</span></code> says so. The other columns repeat the
+dimensions of the key.</p>
+<p>A quick count shows what came back:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># One row per month for each of the two currencies: 10 years x 12 months = 120.</span>
+<span class="n">fx</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"currency"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>min</th>
+      <th>max</th>
+    </tr>
+    <tr>
+      <th>currency</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>JPY</th>
+      <td>120</td>
+      <td>113.49</td>
+      <td>171.17</td>
+    </tr>
+    <tr>
+      <th>USD</th>
+      <td>120</td>
+      <td>0.98</td>
+      <td>1.23</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Each currency has 120 monthly values, as expected for ten years. The
+dollar price of the euro (<code class="docutils literal notranslate"><span class="pre">USD</span></code>) ranges from 0.98 to 1.23, and the yen price
+from 113 to 171.</p>
+</section>
+<section id="step-2-look-at-the-data-and-use-it">
+<h2><span class="section-number">1.3. </span>Step 2: Look at the data and use it<a class="headerlink" href="#step-2-look-at-the-data-and-use-it" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We reshape the table, compute the year-on-year change of the
+dollar price of the euro, and plot both.</p>
+<p><strong>Why.</strong> Always look at a series right after you fetch it: a wrong key or a
+unit mistake shows up at once in a plot and rarely in a table.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tidy=True</span></code> gives the long shape the wrappers share: a <code class="docutils literal notranslate"><span class="pre">date</span></code> column at the
+start of each period, one column per dimension of the key, the <code class="docutils literal notranslate"><span class="pre">value</span></code> and its
+<code class="docutils literal notranslate"><span class="pre">unit</span></code>. Dates are already real dates, so the index conventions of chapter 2
+apply directly. <em>Pivoting</em> turns the long table into a wide one with one column
+per currency, and from there the toolkit takes over: here, the year-on-year
+change of the euro price of the dollar (chapter 3), which is the percentage
+change from the same month of the year before.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">econts.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">growth</span>
+
+<span class="c1"># One column per currency, indexed by date.</span>
+<span class="n">wide</span> <span class="o">=</span> <span class="n">fx</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
+<span class="n">wide</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="s2">"MS"</span>
+<span class="n">usd</span> <span class="o">=</span> <span class="n">wide</span><span class="p">[</span><span class="s2">"USD"</span><span class="p">]</span>
+<span class="c1"># Percentage change from the same month a year earlier.</span>
+<span class="n">yoy</span> <span class="o">=</span> <span class="n">growth</span><span class="p">(</span><span class="n">usd</span><span class="p">,</span> <span class="s2">"yoy"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">top</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">usd</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"USD per euro"</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">yoy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y/y, %"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Euro against the dollar, monthly average (ECB reference rates)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7b1b0e40898e8a51b3bd1f0c91fb771f55f9b715a0a783b5e6389a991c51f75c.png" src="../../_images/7b1b0e40898e8a51b3bd1f0c91fb771f55f9b715a0a783b5e6389a991c51f75c.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Two panels. The top one is the dollar price of one euro,
+moving between 0.98 and 1.23, with a dip just below parity (one dollar per
+euro) in 2022. The
+bottom one is its year-on-year change in percent, which is positive when the
+euro gained against the dollar over the previous twelve months and negative
+when it lost. The first twelve months are missing from the bottom panel: there
+is no earlier year to compare with.</p>
+</section>
+<section id="step-3-save-the-data-with-its-provenance">
+<h2><span class="section-number">1.4. </span>Step 3: Save the data with its provenance<a class="headerlink" href="#step-3-save-the-data-with-its-provenance" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write the data to a CSV file and, next to it, a second file
+that records where the data came from.</p>
+<p><strong>Why.</strong> Writing a CSV with pandas keeps the numbers and loses the story. The
+wrapper package offers <code class="docutils literal notranslate"><span class="pre">write_frame</span></code>, which writes the file <em>and</em> a companion
+<code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.provenance.json</span></code> describing it. <em>Provenance</em> is the history of a piece
+of data: which request produced it, when, and with which software. To make the
+record cover the requests behind the data, take a mark on the session log
+before you fetch and hand everything since that mark to <code class="docutils literal notranslate"><span class="pre">write_frame</span></code>.</p>
+<p>The cell defines a function, <code class="docutils literal notranslate"><span class="pre">build</span></code>, because the next steps run the same build
+again. It writes into a temporary folder, so nothing is left on your disk.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">wrapkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">io</span><span class="p">,</span> <span class="n">provenance</span>
+
+<span class="c1"># A temporary folder for the files of this chapter.</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fetch the series and write it with its provenance record."""</span>
+    <span class="c1"># Note the log position, fetch, then keep only what happened since.</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">EcbClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">ecb</span><span class="p">:</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">ecb</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"EXR"</span><span class="p">,</span> <span class="n">KEY</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2015-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">frame</span>
+
+
+<span class="n">first</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"fx.csv"</span><span class="p">)</span>
+<span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"fx.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"file"</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">,</span> <span class="s2">"file_sha256"</span><span class="p">,</span> <span class="s2">"data_sha256"</span><span class="p">)}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'file': 'fx.csv',
+ 'rows': 240,
+ 'file_sha256': '5fe361aa6e8c717f0e02376012054d8b153d922fd7cade50cac3eb6f71a3afe8',
+ 'data_sha256': '30efece7db0622e3bba8bbd25b72eaf625734ae559ef57c36ea952fd607b0b7d'}
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A short summary of the record: the file name, the number
+of rows (240: 120 months for each of two currencies) and two <em>hashes</em>. A hash is
+a long string of letters and digits computed from the contents of a file. The
+same contents always give the same string, and any change, even to one digit,
+gives a completely different one, so a hash works as a fingerprint.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file_sha256</span></code> is the fingerprint of the file as written.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_sha256</span></code> is the fingerprint of the <em>data</em>: it ignores the file format and
+the order of the rows, so it stays the same if you save the same numbers as
+another kind of file.</p></li>
+</ul>
+</section>
+<section id="step-4-read-the-provenance-record">
+<h2><span class="section-number">1.5. </span>Step 4: Read the provenance record<a class="headerlink" href="#step-4-read-the-provenance-record" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We open the record and read the details of the request.</p>
+<p><strong>Why.</strong> This is the information a replication package needs to cite its
+sources.</p>
+<p>The record holds the file’s hash, the hash of its content, the column types,
+and the Python and package versions that produced it. It also lists every
+request behind the file, with the URL, the parameters (an API key is never
+written down), the status, when the answer was retrieved and a hash of the
+answer itself.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">request</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">"retrievals"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">request</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"retrieved_at"</span><span class="p">,</span> <span class="s2">"content_sha256"</span><span class="p">,</span> <span class="s2">"client"</span><span class="p">)}</span> <span class="o">|</span> <span class="p">{</span>
+    <span class="s2">"python"</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="s2">"environment"</span><span class="p">][</span><span class="s2">"python"</span><span class="p">],</span>
+    <span class="s2">"wrapkit"</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="s2">"environment"</span><span class="p">][</span><span class="s2">"packages"</span><span class="p">][</span><span class="s2">"wrapkit"</span><span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'url': 'https://data-api.ecb.europa.eu/service/data/EXR/M.USD+JPY.EUR.SP00.A',
+ 'status': 200,
+ 'retrieved_at': '2026-12-28T20:48:49Z',
+ 'content_sha256': '8080999f5a52fabbfb8b6c929f0560a7d3a90a4ada5702565a6eb9296fe66adf',
+ 'client': 'pyecb-client 0.5.0',
+ 'python': '3.12.12',
+ 'wrapkit': '0.11.10'}
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The web address the wrapper called, a <code class="docutils literal notranslate"><span class="pre">status</span></code> of 200
+(the web’s code for “all went well”), the time of retrieval, and the versions of
+the packages. The retrieval time is the day the snapshot was recorded, not
+today, because this chapter replays saved answers.</p>
+</section>
+<section id="step-5-check-that-a-rebuild-gives-the-same-file">
+<h2><span class="section-number">1.6. </span>Step 5: Check that a rebuild gives the same file<a class="headerlink" href="#step-5-check-that-a-rebuild-gives-the-same-file" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We run the build a second time into a new folder and compare the
+two records.</p>
+<p><strong>Why.</strong> <code class="docutils literal notranslate"><span class="pre">write_frame</span></code> writes the same bytes for the same data on every run and
+operating system: the same line endings, no write time hidden in a compressed
+file, a fixed column format. A rebuild can therefore be compared with a hash
+instead of by eye.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">second_dir</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"second"</span>
+<span class="n">second_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+<span class="n">build</span><span class="p">(</span><span class="n">second_dir</span> <span class="o">/</span> <span class="s2">"fx.csv"</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">second_dir</span> <span class="o">/</span> <span class="s2">"fx.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same file bytes:   "</span><span class="p">,</span> <span class="n">second</span><span class="p">[</span><span class="s2">"file_sha256"</span><span class="p">]</span> <span class="o">==</span> <span class="n">record</span><span class="p">[</span><span class="s2">"file_sha256"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same data content: "</span><span class="p">,</span> <span class="n">second</span><span class="p">[</span><span class="s2">"data_sha256"</span><span class="p">]</span> <span class="o">==</span> <span class="n">record</span><span class="p">[</span><span class="s2">"data_sha256"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>same file bytes:   
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>same data content: 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two lines saying <code class="docutils literal notranslate"><span class="pre">True</span></code>. If a provider had revised a
+number between the two builds, the second line would say <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</section>
+<section id="step-6-see-how-one-changed-number-is-caught">
+<h2><span class="section-number">1.7. </span>Step 6: See how one changed number is caught<a class="headerlink" href="#step-6-see-how-one-changed-number-is-caught" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We change a single value by 0.0001 and compare its hash with the
+one in the record.</p>
+<p><strong>Why.</strong> If a provider revises one observation, or you edit a value by hand,
+the content hash changes. <code class="docutils literal notranslate"><span class="pre">frame_digest</span></code> computes it for any table, so you can
+test a data file against the hash published with a paper.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edited</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">edited</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">edited</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"value"</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">0.0001</span>  <span class="c1"># one number, changed at the fourth decimal</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"original :"</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">frame_digest</span><span class="p">(</span><span class="n">first</span><span class="p">)[:</span><span class="mi">16</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"edited   :"</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">frame_digest</span><span class="p">(</span><span class="n">edited</span><span class="p">)[:</span><span class="mi">16</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"matches the record:"</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">frame_digest</span><span class="p">(</span><span class="n">edited</span><span class="p">)</span> <span class="o">==</span> <span class="n">record</span><span class="p">[</span><span class="s2">"data_sha256"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original :
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>30efece7db0622e3
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>edited   :
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bf5c784e713092fd
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>matches the record:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two different hashes and <code class="docutils literal notranslate"><span class="pre">matches</span> <span class="pre">the</span> <span class="pre">record:</span> <span class="pre">False</span></code>. A
+change at the fourth decimal of one number out of 240 gives an entirely
+different fingerprint, which is why a hash is a reliable check.</p>
+</section>
+<section id="step-7-record-the-raw-answers-and-replay-them-offline">
+<h2><span class="section-number">1.8. </span>Step 7: Record the raw answers and replay them offline<a class="headerlink" href="#step-7-record-the-raw-answers-and-replay-them-offline" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We record a <em>snapshot</em>: a folder that keeps the raw answers of
+the provider. Then we check the folder.</p>
+<p><strong>Why.</strong> A hash tells you that data <em>changed</em>, not what it was. A snapshot keeps
+the answers themselves, so the build can be repeated years later, with no
+network and no key, even if the provider has changed or disappeared.</p>
+<p>Record one once, at the moment you build the data. These two commands are typed
+in a terminal, not in the notebook, and <code class="docutils literal notranslate"><span class="pre">build_data.py</span></code> stands for your own
+script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">WRAPKIT_SNAPSHOT</span><span class="o">=</span>record<span class="w"> </span><span class="nv">WRAPKIT_SNAPSHOT_DIR</span><span class="o">=</span>snapshot<span class="w"> </span>python<span class="w"> </span>build_data.py
+</pre></div>
+</div>
+<p>Every answer is fetched afresh and stored in <code class="docutils literal notranslate"><span class="pre">snapshot/</span></code>. Then</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">WRAPKIT_SNAPSHOT</span><span class="o">=</span>replay<span class="w"> </span><span class="nv">WRAPKIT_SNAPSHOT_DIR</span><span class="o">=</span>snapshot<span class="w"> </span>python<span class="w"> </span>build_data.py
+</pre></div>
+</div>
+<p>runs the same script with no network and no API key, gets byte-identical
+answers, and stops with an error at any request the snapshot does not hold, so
+a script that has silently changed what it asks for cannot pass unnoticed. This
+chapter ran in replay mode from the start: the <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> folder next to the
+notebook was recorded from the live ECB service with the two lines shown above.</p>
+<p>A snapshot can be checked, and its digest published with the paper. The cell
+below runs the checking command from Python.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="n">checked</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"wrapkit.snapshot"</span><span class="p">,</span> <span class="s2">"verify"</span><span class="p">,</span> <span class="s2">"snapshot"</span><span class="p">],</span>
+    <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">checked</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>OK: 2 entries
+Digest: c87add7cdb30a5f5b94c13a73282df5c1605e127b21570f8b1751cc562d6df4a
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">OK:</span> <span class="pre">2</span> <span class="pre">entries</span></code> (the two requests stored: one for the
+data, one for the description of the dataflow, that is, the names of its
+dimensions) and a <em>digest</em>, one hash for the whole
+folder. Publish that digest in your paper.</p>
+<p>A replicator who gets the paper’s digest can run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">wrapkit.snapshot</span> <span class="pre">verify</span> <span class="pre">snapshot</span> <span class="pre">--digest</span> <span class="pre">&lt;digest&gt;</span></code>, and a replay run
+with <code class="docutils literal notranslate"><span class="pre">WRAPKIT_SNAPSHOT_DIGEST=&lt;digest&gt;</span></code> stops before it uses any answer if the
+folder no longer matches.</p>
+<p>Check the provider’s terms before you publish a snapshot, because some forbid
+redistributing their data (the ECB allows reuse with attribution). Where
+redistribution is not allowed, ship only the <code class="docutils literal notranslate"><span class="pre">.provenance.json</span></code> files: a
+replicator who downloads the data again can still check it against the hashes.</p>
+</section>
+<section id="step-8-keep-a-series-current">
+<h2><span class="section-number">1.9. </span>Step 8: Keep a series current<a class="headerlink" href="#step-8-keep-a-series-current" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We update a stored file instead of downloading everything again.</p>
+<p><strong>Why.</strong> Rebuilding a long history on every run is slow and rude to the
+provider. <code class="docutils literal notranslate"><span class="pre">update_csv</span></code> keeps a stored extract current: it reads the last date in
+the file, re-fetches a look-back window (to catch revisions of recent months)
+and appends. The first run creates the file.</p>
+<p>This cell is shown but not run, because it would write a file into your folder:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">EcbClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">ecb</span><span class="p">:</span>
+    <span class="n">ecb</span><span class="o">.</span><span class="n">update_csv</span><span class="p">(</span><span class="s2">"data/fx.csv"</span><span class="p">,</span> <span class="s2">"EXR"</span><span class="p">,</span> <span class="n">KEY</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lookback_days</span><span class="o">=</span><span class="mi">365</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">lookback_days=365</span></code> means “fetch again the last year, in case it was revised”.
+The wrapper keeps to the provider’s published request limit, so this is safe to
+run from a scheduled job.</p>
+</section>
+<section id="step-9-keep-the-revisions">
+<h2><span class="section-number">1.10. </span>Step 9: Keep the revisions<a class="headerlink" href="#step-9-keep-the-revisions" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We update a file in a way that keeps every value ever fetched.</p>
+<p><strong>Why.</strong> By default an update <em>overwrites</em> a revised value, so the file always
+holds the latest numbers. That is the wrong default for anything that depends
+on what was known at the time: forecasting with real-time data, or reproducing
+a paper written on last year’s release. With <code class="docutils literal notranslate"><span class="pre">revisions=&quot;keep&quot;</span></code> an update keeps
+every value ever fetched, stamped with a <code class="docutils literal notranslate"><span class="pre">vintage</span></code> column (the date of the
+pull), and only adds a row when its key is new or a value changed.</p>
+<p>Revisions are rare in exchange rates, so the example below uses small invented
+numbers to show the mechanics: two quarters of a made-up GDP series, then a
+later pull in which the second quarter is revised and a third arrives.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wrapkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">incremental</span>
+
+<span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"series"</span><span class="p">]</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="s2">"gdp.csv"</span>
+
+<span class="c1"># First pull, on 15 August 2024: two quarters.</span>
+<span class="n">pull_1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="s2">"2024-04-01"</span><span class="p">]),</span>
+    <span class="s2">"series"</span><span class="p">:</span> <span class="s2">"gdp"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">101.0</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="c1"># Second pull, on 15 November 2024: the second quarter is revised (101.0 to 101.6)</span>
+<span class="c1"># and a third quarter arrives.</span>
+<span class="n">pull_2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2024-04-01"</span><span class="p">,</span> <span class="s2">"2024-07-01"</span><span class="p">]),</span>
+    <span class="s2">"series"</span><span class="p">:</span> <span class="s2">"gdp"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="p">[</span><span class="mf">101.6</span><span class="p">,</span> <span class="mf">102.0</span><span class="p">],</span>
+<span class="p">})</span>
+
+<span class="n">kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">value_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"value"</span><span class="p">],</span> <span class="n">number_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"value"</span><span class="p">],</span> <span class="n">revisions</span><span class="o">=</span><span class="s2">"keep"</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">incremental</span><span class="o">.</span><span class="n">update_frame</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">pull_1</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2024-08-15"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">incremental</span><span class="o">.</span><span class="n">update_frame</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">pull_2</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">vintage</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2024-11-15"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">out</span><span class="p">),</span> <span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">92</span><span class="p">),</span> <span class="s2">"/"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Added 1 new and 1 revised rows -&gt; data/gdp.csv (4 rows)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">Added</span> <span class="pre">1</span> <span class="pre">new</span> <span class="pre">and</span> <span class="pre">1</span> <span class="pre">revised</span> <span class="pre">rows</span> <span class="pre">-&gt;</span> <span class="pre">data/gdp.csv</span> <span class="pre">(4</span> <span class="pre">rows)</span></code>.
+The file holds four rows: the two of the first pull, the new quarter, and the
+revised second quarter next to its old value. Nothing was overwritten.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stored</span> <span class="o">=</span> <span class="n">incremental</span><span class="o">.</span><span class="n">read_existing</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">pull_1</span><span class="p">,</span> <span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"As known on 1 October 2024:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">incremental</span><span class="o">.</span><span class="n">as_of</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="s2">"2024-10-01"</span><span class="p">)[[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Revisions:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">incremental</span><span class="o">.</span><span class="n">revision_report</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">keys</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>As known on 1 October 2024:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      date  value
+2024-01-01  100.0
+2024-04-01  101.0
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Revisions:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      date series              vintage  previous  revised  change
+2024-04-01    gdp 2024-11-15T00:00:00Z     101.0    101.6     0.6
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> On 1 October 2024 the second quarter was still 101.0 and
+the third did not exist. The revision report lists the one change, from 101.0 to
+101.6, with the date of the pull that brought it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">as_of</span></code> returns each observation as it stood on a date, which is the real-time
+dataset; <code class="docutils literal notranslate"><span class="pre">revision_report</span></code> lists every change with the old and new value.</p>
+</section>
+<section id="step-10-build-a-series-from-each-of-three-portuguese-providers">
+<h2><span class="section-number">1.11. </span>Step 10: Build a series from each of three Portuguese providers<a class="headerlink" href="#step-10-build-a-series-from-each-of-three-portuguese-providers" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We build one series from each of INE, the Banco de Portugal
+and E-REDES, with the same function.</p>
+<p><strong>Why.</strong> Each wrapper has its own vocabulary, because each provider does: INE
+indexes series by an indicator code and numbered dimensions, the Banco de
+Portugal by a numeric series id, and E-REDES, the electricity distribution
+operator, publishes datasets that you filter by field. The reproducibility steps
+do not change. The function <code class="docutils literal notranslate"><span class="pre">build_pt</span></code> does what Steps 3 and 4 did: fetch
+inside a provenance record, write the file, read the record back. As before, it
+replays a committed snapshot (<code class="docutils literal notranslate"><span class="pre">snapshot-ine</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot-bpstat</span></code>,
+<code class="docutils literal notranslate"><span class="pre">snapshot-eredes</span></code>) so that it runs offline; the live calls are the same once the
+replay setting at the top of the chapter is removed.</p>
+<ul class="simple">
+<li><p><strong>INE</strong> (<code class="docutils literal notranslate"><span class="pre">ine-pt-client</span></code>): the monthly industrial production index,
+seasonally adjusted, total industry (indicator <code class="docutils literal notranslate"><span class="pre">0011889</span></code>, dimension 3 =
+<code class="docutils literal notranslate"><span class="pre">TOT</span></code>).</p></li>
+<li><p><strong>Banco de Portugal</strong> (<code class="docutils literal notranslate"><span class="pre">bpstat-client</span></code>): monthly VAT revenue of the State budget (public
+accounts criteria), in millions of euros, <em>cumulated since January</em> (series 88877).</p></li>
+<li><p><strong>E-REDES</strong> (<code class="docutils literal notranslate"><span class="pre">eredes-api</span></code>): electricity delivered to the distribution grid
+in the whole country, in 15-minute steps, for the first week of January 2024
+(dataset <code class="docutils literal notranslate"><span class="pre">consumo-total-nacional</span></code>).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_pt</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">fetch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build one series with provenance from a snapshot folder; return frame and record."""</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="n">folder</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">frame</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv.provenance.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_ine</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">ine</span>
+
+    <span class="k">with</span> <span class="n">ine</span><span class="o">.</span><span class="n">INEClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">obter</span><span class="p">(</span>
+            <span class="s2">"0011889"</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="mi">3</span><span class="p">:</span> <span class="p">[</span><span class="s2">"TOT"</span><span class="p">]},</span> <span class="n">inicio</span><span class="o">=</span><span class="s2">"2015-01"</span><span class="p">,</span> <span class="n">fim</span><span class="o">=</span><span class="s2">"2024-12"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_bpstat</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">bpstat</span>
+
+    <span class="k">with</span> <span class="n">bpstat</span><span class="o">.</span><span class="n">BPStatClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span><span class="mi">88877</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2015"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_eredes</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">eredes</span>
+
+    <span class="k">with</span> <span class="n">eredes</span><span class="o">.</span><span class="n">EREDESClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">records</span><span class="p">(</span>
+            <span class="s2">"consumo-total-nacional"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-01-07"</span>
+        <span class="p">)</span>
+
+
+<span class="n">ipi</span><span class="p">,</span> <span class="n">ipi_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"ine_ipi"</span><span class="p">,</span> <span class="s2">"snapshot-ine"</span><span class="p">,</span> <span class="n">fetch_ine</span><span class="p">)</span>
+<span class="n">vat_ytd</span><span class="p">,</span> <span class="n">vat_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"bpstat_vat"</span><span class="p">,</span> <span class="s2">"snapshot-bpstat"</span><span class="p">,</span> <span class="n">fetch_bpstat</span><span class="p">)</span>
+<span class="n">load</span><span class="p">,</span> <span class="n">load_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"eredes_load"</span><span class="p">,</span> <span class="s2">"snapshot-eredes"</span><span class="p">,</span> <span class="n">fetch_eredes</span><span class="p">)</span>
+<span class="n">records</span> <span class="o">=</span> <span class="p">(</span><span class="n">ipi_record</span><span class="p">,</span> <span class="n">vat_record</span><span class="p">,</span> <span class="n">load_record</span><span class="p">)</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"rows"</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">],</span>
+        <span class="s2">"client"</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"retrievals"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"client"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">],</span>
+        <span class="s2">"data_sha256"</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"data_sha256"</span><span class="p">][:</span><span class="mi">16</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"INE industrial production"</span><span class="p">,</span>
+        <span class="s2">"BdP VAT revenue (year to date)"</span><span class="p">,</span>
+        <span class="s2">"E-REDES load (15 minutes)"</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rows</th>
+      <th>client</th>
+      <th>data_sha256</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>INE industrial production</th>
+      <td>120</td>
+      <td>ine-pt-client 0.9.0</td>
+      <td>c8d1f88c906eb2e2</td>
+    </tr>
+    <tr>
+      <th>BdP VAT revenue (year to date)</th>
+      <td>120</td>
+      <td>bpstat-client 0.10.1</td>
+      <td>eda4c0e3c4d12025</td>
+    </tr>
+    <tr>
+      <th>E-REDES load (15 minutes)</th>
+      <td>672</td>
+      <td>eredes-api 0.2.0</td>
+      <td>0d93b59c77b50c70</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> A table with one line per provider: 120 rows for INE and
+the Banco de Portugal (ten years of months), and 672 for E-REDES (seven days of
+96 quarter-hours). Each line has the wrapper and version that fetched it and the
+start of the data hash.</p>
+<p>The three providers ask for the source to be cited when their data are reused:
+INE publishes under CC BY 4.0 (source: Statistics Portugal, www.ine.pt), the
+Banco de Portugal allows reuse of unaltered information when the source is
+cited (source: Banco de Portugal, BPstat), and the E-REDES dataset is
+licensed under CC BY 4.0 (source: E-REDES, e-redes.opendatasoft.com). The snapshots hold the raw,
+unaltered answers, which is what makes them safe to ship with a paper.</p>
+</section>
+<section id="step-11-look-at-them-and-turn-a-cumulated-series-into-monthly-values">
+<h2><span class="section-number">1.12. </span>Step 11: Look at them, and turn a cumulated series into monthly values<a class="headerlink" href="#step-11-look-at-them-and-turn-a-cumulated-series-into-monthly-values" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We plot the three series. Before that, we convert the Banco de
+Portugal series from year-to-date to monthly values, and sum the E-REDES
+15-minute values into days.</p>
+<p><strong>Why.</strong> The Banco de Portugal series is <em>cumulated</em> within each calendar year,
+a common shape for budget data: the value for March is January plus February
+plus March. The monthly value is the difference from the previous month, except
+in January, where the cumulated value already is the month (chapter 3). Keeping
+the cumulated series on disk, with its record, and deriving the monthly values
+in code means that the transformation is part of the replication package too.</p>
+<p>The E-REDES series is a flow measured every 15 minutes, in kWh. Summing it by
+day gives the daily consumption, in line with the flow rules of chapter 4.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ytd</span> <span class="o">=</span> <span class="n">vat_ytd</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>
+<span class="c1"># Monthly VAT = this month's cumulated value minus last month's;</span>
+<span class="c1"># in January the cumulated value is already the month.</span>
+<span class="n">vat</span> <span class="o">=</span> <span class="n">ytd</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ytd</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ytd</span><span class="p">)</span>
+<span class="n">ipi_s</span> <span class="o">=</span> <span class="n">ipi</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>
+
+<span class="c1"># Add up the 15-minute values of each day and convert kWh to GWh.</span>
+<span class="n">daily</span> <span class="o">=</span> <span class="n">load</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"total"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>  <span class="c1"># kWh to GWh</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">top</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ipi_s</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Index (base 2021)"</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"INE: industrial production, seasonally adjusted"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">vat</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"EUR million"</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Banco de Portugal: monthly VAT revenue, State budget"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">fig2</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">daily</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"</span><span class="si">%a</span><span class="s2"> </span><span class="si">%d</span><span class="s2"> %b"</span><span class="p">),</span> <span class="n">daily</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"GWh"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"E-REDES: electricity delivered to the grid, 1 to 7 January 2024"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">fig2</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/9d896effe12609d207cb592607f2097e7457a7327c272b55ff151f477fc1ba27.png" src="../../_images/9d896effe12609d207cb592607f2097e7457a7327c272b55ff151f477fc1ba27.png" />
+<img alt="../../_images/c16888f7e4cd7c469222199e75c0a6ab28245eaecf100b904fb4f8e72c6cd8f6.png" src="../../_images/c16888f7e4cd7c469222199e75c0a6ab28245eaecf100b904fb4f8e72c6cd8f6.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Two figures. The first has two panels: on top the
+industrial production index, seasonally adjusted, with its sharp fall in the
+spring of 2020; below it the monthly VAT revenue of the State, in millions of
+euros, which zigzags from month to month around a rising level (the seasonal
+pattern of chapter 6). The second is a bar chart with one bar per day: the electricity
+delivered to the grid on 1 to 7 January 2024, in gigawatt hours (GWh).</p>
+</section>
+<section id="step-12-fetch-the-weights-of-the-consumption-basket-from-eurostat">
+<h2><span class="section-number">1.13. </span>Step 12: Fetch the weights of the consumption basket from Eurostat<a class="headerlink" href="#step-12-fetch-the-weights-of-the-consumption-basket-from-eurostat" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We ask Eurostat for the <em>item weights</em> of the harmonised index of
+consumer prices (HICP): the share of each category of consumption in the
+basket that the index prices. We fetch them for Portugal and the euro area,
+for 2015 to 2024.</p>
+<p><strong>Why.</strong> An inflation rate is an average of the price changes of many goods,
+and the weights say how much each one counts. Households spend more on food
+than on education, so a rise in food prices moves the index more. Eurostat
+classifies consumption with COICOP (the Classification of Individual
+Consumption by Purpose), a tree of codes: twelve <em>divisions</em> (<code class="docutils literal notranslate"><span class="pre">CP01</span></code> food,
+<code class="docutils literal notranslate"><span class="pre">CP02</span></code> alcohol and tobacco, and so on), each split into groups and classes
+(<code class="docutils literal notranslate"><span class="pre">CP011</span></code>, <code class="docutils literal notranslate"><span class="pre">CP0111</span></code>). The weights are in the dataset <code class="docutils literal notranslate"><span class="pre">prc_hicp_inw</span></code>, one value per
+category, area and year, in parts per thousand: the weights of the twelve
+divisions add up to 1000.</p>
+<p><code class="docutils literal notranslate"><span class="pre">eurostat-client</span></code> serves any Eurostat dataset the same way: a dataset code and,
+for each dimension, a code or a list of codes. The harder part is knowing the
+codes. The first cell lists the categories of the dataset with their labels and
+keeps the twelve divisions, which are the codes made of <code class="docutils literal notranslate"><span class="pre">CP</span></code> and two digits.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">eurostat_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Eurostat</span>
+
+<span class="c1"># Replay the Eurostat snapshot (build_pt below sets the same folder).</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WRAPKIT_SNAPSHOT_DIR"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"snapshot-eurostat"</span>
+
+<span class="k">with</span> <span class="n">Eurostat</span><span class="p">()</span> <span class="k">as</span> <span class="n">es</span><span class="p">:</span>
+    <span class="n">dims</span> <span class="o">=</span> <span class="n">es</span><span class="o">.</span><span class="n">dimensions</span><span class="p">(</span>
+        <span class="s2">"prc_hicp_inw"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"geo"</span><span class="p">:</span> <span class="s2">"PT"</span><span class="p">},</span> <span class="n">sinceTimePeriod</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">untilTimePeriod</span><span class="o">=</span><span class="s2">"2024"</span>
+    <span class="p">)</span>
+
+<span class="n">categories</span> <span class="o">=</span> <span class="n">dims</span><span class="p">[</span><span class="s2">"coicop"</span><span class="p">][</span><span class="s2">"categories"</span><span class="p">]</span>  <span class="c1"># code -&gt; label, all levels of the tree</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">),</span> <span class="s2">"categories in total; the twelve divisions are:"</span><span class="p">)</span>
+<span class="n">divisions</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">code_</span><span class="p">:</span> <span class="n">label</span>
+    <span class="k">for</span> <span class="n">code_</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"CP\d\d"</span><span class="p">,</span> <span class="n">code_</span><span class="p">)</span> <span class="ow">and</span> <span class="n">code_</span> <span class="o">!=</span> <span class="s2">"CP00"</span>  <span class="c1"># CP00 is the all-items total</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">code_</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">divisions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">code_</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>468
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>categories in total; the twelve divisions are:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP01
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Food and non-alcoholic beverages
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Alcoholic beverages, tobacco and narcotics
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Clothing and footwear
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Housing, water, electricity, gas and other fuels
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP05
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Furnishings, household equipment and routine household maintenance
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP06
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Health
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP07
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Transport
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP08
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Communications
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP09
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Recreation and culture
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP10
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Education
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP11
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Restaurants and hotels
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CP12
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Miscellaneous goods and services
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> About 470 categories in all, and the twelve divisions
+from food and non-alcoholic beverages (<code class="docutils literal notranslate"><span class="pre">CP01</span></code>) to miscellaneous goods and
+services (<code class="docutils literal notranslate"><span class="pre">CP12</span></code>). <code class="docutils literal notranslate"><span class="pre">CP00</span></code> is the total, which we leave out: its weight is 1000
+by construction.</p>
+<p>Now the request. The filters are the two areas, the twelve divisions and the
+annual frequency, and the years are limited with the wrapper’s time-range
+arguments. As in Step 10, <code class="docutils literal notranslate"><span class="pre">build_pt</span></code> replays a committed snapshot
+(<code class="docutils literal notranslate"><span class="pre">snapshot-eurostat</span></code>) and writes the file with its provenance record. Eurostat
+permits reuse of its data when the source is acknowledged (source: Eurostat).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fetch_eurostat</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">Eurostat</span><span class="p">()</span> <span class="k">as</span> <span class="n">es</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">es</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">(</span>
+            <span class="s2">"prc_hicp_inw"</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"geo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PT"</span><span class="p">,</span> <span class="s2">"EA"</span><span class="p">],</span> <span class="s2">"coicop"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">divisions</span><span class="p">),</span> <span class="s2">"freq"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">},</span>
+            <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">sinceTimePeriod</span><span class="o">=</span><span class="s2">"2015"</span><span class="p">,</span>
+            <span class="n">untilTimePeriod</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="n">weights</span><span class="p">,</span> <span class="n">weights_record</span> <span class="o">=</span> <span class="n">build_pt</span><span class="p">(</span><span class="s2">"eurostat_hicp_weights"</span><span class="p">,</span> <span class="s2">"snapshot-eurostat"</span><span class="p">,</span> <span class="n">fetch_eurostat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">weights_record</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows, data hash </span><span class="si">{</span><span class="n">weights_record</span><span class="p">[</span><span class="s1">'data_sha256'</span><span class="p">][:</span><span class="mi">16</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># One row per area and year, one column per division.</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"geo"</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"coicop"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>240 rows, data hash c05e2b76b8748bce
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>geo</th>
+      <th>EA</th>
+      <th>PT</th>
+    </tr>
+    <tr>
+      <th>date</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2022-01-01</th>
+      <td>1000.0</td>
+      <td>1000.0</td>
+    </tr>
+    <tr>
+      <th>2023-01-01</th>
+      <td>1000.0</td>
+      <td>1000.0</td>
+    </tr>
+    <tr>
+      <th>2024-01-01</th>
+      <td>1000.0</td>
+      <td>1000.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> 240 rows (2 areas x 12 divisions x 10 years) and, for the last three years,
+the sum of the twelve weights of each area: exactly 1000.0. A check that the
+pieces add up to the whole is the quickest way to catch a wrong filter.</p>
+<p>Next, the weights of 2015 and 2024 side by side, in parts per thousand, with the
+change in between:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">short</span> <span class="o">=</span> <span class="p">{</span><span class="n">code_</span><span class="p">:</span> <span class="n">label</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">code_</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">divisions</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_level_values</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"PT 2015"</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"PT"</span><span class="p">,</span> <span class="n">first</span><span class="p">)],</span>
+    <span class="s2">"PT 2024"</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"PT"</span><span class="p">,</span> <span class="n">last</span><span class="p">)],</span>
+    <span class="s2">"EA 2015"</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"EA"</span><span class="p">,</span> <span class="n">first</span><span class="p">)],</span>
+    <span class="s2">"EA 2024"</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"EA"</span><span class="p">,</span> <span class="n">last</span><span class="p">)],</span>
+<span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">summary</span><span class="p">[</span><span class="s2">"PT change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"PT 2024"</span><span class="p">]</span> <span class="o">-</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"PT 2015"</span><span class="p">]</span>
+<span class="n">summary</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">short</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">summary</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+<span class="n">summary</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PT 2015</th>
+      <th>PT 2024</th>
+      <th>EA 2015</th>
+      <th>EA 2024</th>
+      <th>PT change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>CP01 Food and non-alcoholic beverages</th>
+      <td>208.0</td>
+      <td>206.0</td>
+      <td>156.0</td>
+      <td>157.0</td>
+      <td>-2.0</td>
+    </tr>
+    <tr>
+      <th>CP02 Alcoholic beverages</th>
+      <td>41.0</td>
+      <td>33.0</td>
+      <td>41.0</td>
+      <td>37.0</td>
+      <td>-8.0</td>
+    </tr>
+    <tr>
+      <th>CP03 Clothing and footwear</th>
+      <td>72.0</td>
+      <td>63.0</td>
+      <td>62.0</td>
+      <td>50.0</td>
+      <td>-9.0</td>
+    </tr>
+    <tr>
+      <th>CP04 Housing</th>
+      <td>92.0</td>
+      <td>78.0</td>
+      <td>164.0</td>
+      <td>147.0</td>
+      <td>-14.0</td>
+    </tr>
+    <tr>
+      <th>CP05 Furnishings</th>
+      <td>64.0</td>
+      <td>62.0</td>
+      <td>65.0</td>
+      <td>64.0</td>
+      <td>-2.0</td>
+    </tr>
+    <tr>
+      <th>CP06 Health</th>
+      <td>59.0</td>
+      <td>62.0</td>
+      <td>46.0</td>
+      <td>50.0</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>CP07 Transport</th>
+      <td>133.0</td>
+      <td>146.0</td>
+      <td>150.0</td>
+      <td>153.0</td>
+      <td>13.0</td>
+    </tr>
+    <tr>
+      <th>CP08 Communications</th>
+      <td>35.0</td>
+      <td>26.0</td>
+      <td>31.0</td>
+      <td>27.0</td>
+      <td>-9.0</td>
+    </tr>
+    <tr>
+      <th>CP09 Recreation and culture</th>
+      <td>65.0</td>
+      <td>44.0</td>
+      <td>94.0</td>
+      <td>91.0</td>
+      <td>-21.0</td>
+    </tr>
+    <tr>
+      <th>CP10 Education</th>
+      <td>17.0</td>
+      <td>17.0</td>
+      <td>11.0</td>
+      <td>10.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>CP11 Restaurants and hotels</th>
+      <td>119.0</td>
+      <td>173.0</td>
+      <td>93.0</td>
+      <td>112.0</td>
+      <td>54.0</td>
+    </tr>
+    <tr>
+      <th>CP12 Miscellaneous goods and services</th>
+      <td>96.0</td>
+      <td>89.0</td>
+      <td>88.0</td>
+      <td>100.0</td>
+      <td>-7.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per division and, for each of Portugal
+and the euro area, the weight in 2015 and in 2024, in parts per thousand. Food
+and non-alcoholic beverages has the largest weight in Portugal in both years
+(206 in 2024, a fifth of the basket), against 157 in the euro area. The biggest
+change is in restaurants and hotels, up from 119 to 173 in Portugal; most of the
+rise came in the last year, from 142 in 2023. Housing fell from 92 to 78 and
+recreation and culture from 65 to 44. Housing counts for about half as much in
+Portugal as in the euro area (78 against 147).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="n">height</span> <span class="o">=</span> <span class="mf">0.38</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">divisions</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"PT"</span><span class="p">,</span> <span class="n">last</span><span class="p">)],</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Portugal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"EA"</span><span class="p">,</span> <span class="n">last</span><span class="p">)],</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Euro area"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="p">[</span><span class="n">short</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">divisions</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"weight in the 2024 basket, parts per thousand"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/feb5ec4bc2f752af135cc42c4566650bdaf75a79461dcfd3872c135276ed3f1c.png" src="../../_images/feb5ec4bc2f752af135cc42c4566650bdaf75a79461dcfd3872c135276ed3f1c.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Horizontal bars, one pair for each division, in the order of
+the codes: Portugal in blue and the euro area in grey. Food, transport and
+restaurants and hotels are the longest bars for Portugal. The largest gaps with
+the euro area are housing and recreation and culture, where Portugal’s weights
+are about half, and restaurants and hotels and food, where they are larger.</p>
+<section id="optional-ren-not-yet-installable">
+<h3><span class="section-number">1.13.1. </span>Optional: REN, not yet installable<a class="headerlink" href="#optional-ren-not-yet-installable" title="Link to this heading">#</a></h3>
+<p>REN, the transmission system operator, publishes electricity and gas data
+through its Data Hub, and <code class="docutils literal notranslate"><span class="pre">ren-datahub-client</span></code> wraps it. The wrapper is not
+public yet, so the cell below is shown but not run, and a reader cannot
+install it with <code class="docutils literal notranslate"><span class="pre">pip</span></code>. It is the same workflow as above. The output is from a
+run on 29 December 2026 with version 0.5.0, for the monthly electricity
+consumption and supply balance, which REN lists under CC BY 4.0 (source: REN
+Data Hub, datahub.ren.pt). Take care with the Data Hub’s price datasets: the
+electricity prices are OMIE’s, and their terms differ.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ren_datahub</span>
+
+<span class="n">log</span> <span class="o">=</span> <span class="n">provenance</span><span class="o">.</span><span class="n">session_recorder</span><span class="p">()</span>
+<span class="n">mark</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">mark</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">ren_datahub</span><span class="o">.</span><span class="n">REN</span><span class="p">()</span> <span class="k">as</span> <span class="n">ren</span><span class="p">:</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">ren</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span>
+        <span class="s2">"electricity/consumption-supply-monthly"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2015-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2024-12"</span>
+    <span class="p">)</span>
+<span class="n">io</span><span class="o">.</span><span class="n">write_frame</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">out</span> <span class="o">/</span> <span class="s2">"ren_balance.csv"</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">since</span><span class="p">(</span><span class="n">mark</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The call returned 2,888 rows: one per month and series (consumption, hydro,
+imports, exports and so on, in GWh). REN’s service answers one request per
+month, so the provenance record lists 120 retrievals, and <code class="docutils literal notranslate"><span class="pre">data_sha256</span></code> starts
+with <code class="docutils literal notranslate"><span class="pre">fecfb43470716da1</span></code>. Consumption in December 2024 was 4,659 GWh.</p>
+</section>
+</section>
+<section id="the-other-wrappers">
+<h2><span class="section-number">1.14. </span>The other wrappers<a class="headerlink" href="#the-other-wrappers" title="Link to this heading">#</a></h2>
+<p>The same calls work across the wrappers, because they share one core: a series
+comes back as a typed frame, requests are throttled to the provider’s limit,
+keys are masked in every log, and <code class="docutils literal notranslate"><span class="pre">write_frame</span></code>, snapshots and <code class="docutils literal notranslate"><span class="pre">update_csv</span></code>
+behave identically. The list of public wrappers, with the provider each one
+covers, is in the
+<a class="reference external" href="https://github.com/hmorao95/wrapkit#wrappers">wrapkit README</a>. A few that
+suit time-series work:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Provider</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pyecb-client</span></code></p></td>
+<td><p>European Central Bank</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eurostat-client</span></code></p></td>
+<td><p>Eurostat</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pyoecd-client</span></code></p></td>
+<td><p>OECD</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyeia-client</span></code></p></td>
+<td><p>U.S. Energy Information Administration</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pybea-client</span></code></p></td>
+<td><p>U.S. Bureau of Economic Analysis</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ine-pt-client</span></code></p></td>
+<td><p>Statistics Portugal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Install any of them from PyPI with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&lt;package&gt;</span></code>. Some providers need
+a free API key, which the wrapper reads from an environment variable named in
+its documentation; none of them ever writes a key to a log, a cache or a
+provenance record.</p>
+</section>
+<section id="a-checklist-for-a-replication-package">
+<h2><span class="section-number">1.15. </span>A checklist for a replication package<a class="headerlink" href="#a-checklist-for-a-replication-package" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Fetch every series by code in a script, never by hand.</p></li>
+<li><p>Write each file with <code class="docutils literal notranslate"><span class="pre">write_frame(...,</span> <span class="pre">record=...)</span></code> and ship the
+<code class="docutils literal notranslate"><span class="pre">.provenance.json</span></code> files.</p></li>
+<li><p>Record a snapshot when you build the data and ship it, or ship the hashes
+where the provider forbids it.</p></li>
+<li><p>Publish the snapshot digest in the paper.</p></li>
+<li><p>If a result depends on what was known at the time, keep revisions with
+<code class="docutils literal notranslate"><span class="pre">revisions=&quot;keep&quot;</span></code>.</p></li>
+<li><p>Pin the wrapper and wrapkit versions (the record notes them).</p></li>
+</ol>
+<p><strong>In your projects.</strong> The wrappers are separate packages, installed with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyecb-client</span></code> (or the provider you need); <code class="docutils literal notranslate"><span class="pre">econts</span></code> does not import
+them. They need Python 3.12 or newer, one reason the toolkit itself keeps
+working on older versions without them.</p>
+<p><strong>Next.</strong> The last chapter of the book (chapter 13) puts these steps to work on a real dataset: it fetches four Portuguese tax series from BPstat and then annualises, seasonally adjusts and detrends them, using the methods of chapters 4, 6 and 7.</p>
+</section>
+<section id="summary">
+<h2><span class="section-number">1.16. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Fetch series by code, not by download: the code is the documentation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write_frame</span></code> with a <code class="docutils literal notranslate"><span class="pre">record</span></code> writes the data file and a provenance record
+holding the requests, hashes and package versions.</p></li>
+<li><p>Rebuilds are byte-identical, so a hash comparison replaces eyeballing.</p></li>
+<li><p>A snapshot stores the raw answers; replay mode rebuilds the data with no
+network or key and fails loudly on a request it does not hold.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_csv</span></code> keeps an extract current; <code class="docutils literal notranslate"><span class="pre">revisions=&quot;keep&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">as_of</span></code> and
+<code class="docutils literal notranslate"><span class="pre">revision_report</span></code> keeps the real-time history.</p></li>
+<li><p>A cumulated (year-to-date) series is differenced within each year to get
+monthly values; keep the cumulated file and do the differencing in code.</p></li>
+<li><p>Eurostat’s wrapper takes a dataset code and a code or a list of codes for each
+dimension, so one request returns several areas and categories. List the
+dimension codes and labels with <code class="docutils literal notranslate"><span class="pre">dimensions</span></code>, and check that the pieces add
+up (the twelve weights sum to 1000).</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">1.17. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Fetch the euro area’s monthly annual inflation (dataflow <code class="docutils literal notranslate"><span class="pre">HICP</span></code>, key
+<code class="docutils literal notranslate"><span class="pre">M.U2.N.000000.4D0.ANR</span></code>) with <code class="docutils literal notranslate"><span class="pre">EcbClient().series</span></code>, write it with
+provenance, and read back the retrieval time from the record. <em>(Steps 1, 3
+and 4. This one needs an internet connection, because the snapshot holds
+only the exchange rates: delete the two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines first.)</em></p></li>
+<li><p>Rebuild the exchange-rate file in a fresh folder and show that
+<code class="docutils literal notranslate"><span class="pre">file_sha256</span></code> matches. Then edit one number and show which hash changes.
+<em>(Steps 5 and 6.)</em></p></li>
+<li><p>Record a snapshot of your own build, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">wrapkit.snapshot</span> <span class="pre">verify</span></code>
+on it, and change one byte of a stored answer. What does <code class="docutils literal notranslate"><span class="pre">verify</span></code> report?
+<em>(Step 7. Use a terminal and a copy of the folder.)</em></p></li>
+<li><p>Take the invented GDP example and add a third pull in which the first
+quarter is also revised. What does <code class="docutils literal notranslate"><span class="pre">revision_report</span></code> show for 2024-04-01
+now? <em>(Step 9: add a <code class="docutils literal notranslate"><span class="pre">pull_3</span></code> and call <code class="docutils literal notranslate"><span class="pre">update_frame</span></code> once more.)</em></p></li>
+<li><p>In Step 11, change the E-REDES plot to show the 15-minute values of the
+first day instead of the daily totals. <em>(Use <code class="docutils literal notranslate"><span class="pre">load</span></code> and filter on the first
+date.)</em></p></li>
+<li><p>In Step 12, fetch the weight of electricity, gas and other fuels (code
+<code class="docutils literal notranslate"><span class="pre">CP045</span></code>) for Portugal and the euro area, 2015 to 2024, and plot it.
+<em>(Change the <code class="docutils literal notranslate"><span class="pre">coicop</span></code> filter. This needs an internet connection, because the
+snapshot holds only the twelve divisions: delete the two <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> lines
+of Step 1 so that everything is fetched live.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/12"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../00/intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Economic Time Series in Python</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../01/dates-frequencies.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">2. </span>Dates, periods and frequencies</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">1.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-fetch-a-series-by-its-code">1.2. Step 1: Fetch a series by its code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-look-at-the-data-and-use-it">1.3. Step 2: Look at the data and use it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-save-the-data-with-its-provenance">1.4. Step 3: Save the data with its provenance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-read-the-provenance-record">1.5. Step 4: Read the provenance record</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-check-that-a-rebuild-gives-the-same-file">1.6. Step 5: Check that a rebuild gives the same file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-see-how-one-changed-number-is-caught">1.7. Step 6: See how one changed number is caught</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-record-the-raw-answers-and-replay-them-offline">1.8. Step 7: Record the raw answers and replay them offline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-keep-a-series-current">1.9. Step 8: Keep a series current</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-keep-the-revisions">1.10. Step 9: Keep the revisions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-build-a-series-from-each-of-three-portuguese-providers">1.11. Step 10: Build a series from each of three Portuguese providers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-look-at-them-and-turn-a-cumulated-series-into-monthly-values">1.12. Step 11: Look at them, and turn a cumulated series into monthly values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-12-fetch-the-weights-of-the-consumption-basket-from-eurostat">1.13. Step 12: Fetch the weights of the consumption basket from Eurostat</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-ren-not-yet-installable">1.13.1. Optional: REN, not yet installable</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-other-wrappers">1.14. The other wrappers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-checklist-for-a-replication-package">1.15. A checklist for a replication package</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.16. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.17. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

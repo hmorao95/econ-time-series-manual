@@ -1,0 +1,1357 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Seasonal adjustment &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/05/seasonal-adjustment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="7. Detrending and filtering: trend and cycle" href="../06/detrending.html" />
+    <link rel="prev" title="5. Interpolation and temporal disaggregation" href="../04/interpolation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/05/seasonal-adjustment.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/05/seasonal-adjustment.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/05/seasonal-adjustment.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Seasonal adjustment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">6.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-unadjusted-and-the-official-series">6.2. Step 1: Load the unadjusted and the official series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-look-for-seasonality-in-the-monthly-growth-rates">6.3. Step 2: Look for seasonality in the monthly growth rates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-test-seasonality-formally">6.4. Step 3: Test seasonality formally</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-adjust-with-the-classical-decomposition">6.5. Step 4: Adjust with the classical decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-adjust-with-stl">6.6. Step 5: Adjust with STL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-compare-stl-with-the-official-series">6.7. Step 6: Compare STL with the official series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-add-trading-day-and-easter-effects">6.8. Step 7: Add trading-day and Easter effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-see-how-x-13arima-seats-works">6.9. Step 8: See how X-13ARIMA-SEATS works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-adjust-with-a-regression-on-month-dummies">6.10. Step 9: Adjust with a regression on month dummies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-separate-several-seasonal-cycles-with-mstl">6.11. Step 10: Separate several seasonal cycles with MSTL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-use-year-on-year-growth-instead-of-adjusting">6.12. Step 11: Use year-on-year growth instead of adjusting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">6.13. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.15. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="seasonal-adjustment">
+<h1><span class="section-number">6. </span>Seasonal adjustment<a class="headerlink" href="#seasonal-adjustment" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>A <em>seasonal</em> movement is one that repeats every year at about the same time:
+Christmas sales, summer construction, school-year hiring. A <em>seasonally
+adjusted</em> (SA) series has those movements removed, so that what remains is the
+<em>trend</em> (the slow, long-run direction), the <em>cycle</em> (the slower booms and
+slumps) and the <em>irregular</em> part (one-off news and noise). Without the
+adjustment, a fall in January sales tells you nothing: sales always fall in
+January.</p>
+<p>This chapter takes one real series, US retail sales, and adjusts it in several
+ways so that you can compare them with the adjustment published by the
+statistical office. You will work through eleven steps:</p>
+<ol class="arabic simple">
+<li><p>load the unadjusted series and the official adjusted one;</p></li>
+<li><p>look for seasonality in the monthly growth rates;</p></li>
+<li><p>test it formally;</p></li>
+<li><p>adjust with the classical decomposition, the textbook method;</p></li>
+<li><p>adjust with STL, a method that lets the seasonal pattern change over time;</p></li>
+<li><p>compare STL with the official series;</p></li>
+<li><p>add trading-day and Easter effects to STL;</p></li>
+<li><p>see what X-13ARIMA-SEATS, the method of statistical offices, looks like;</p></li>
+<li><p>adjust with a regression on month dummies;</p></li>
+<li><p>separate several seasonal cycles at once with MSTL;</p></li>
+<li><p>use year-on-year growth as a way to avoid adjusting at all.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">6.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 1 explains how to install the packages and how to
+run a notebook. Chapter 3 (transformations) explains logarithms and growth
+rates, which this chapter uses all the time, and chapter 2 explains the monthly
+date index. The chapter runs offline: the retail sales series is bundled with
+the toolkit.</p>
+<p><strong>How to run it.</strong> Run the cells in order, from the top, with <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>.
+Each cell uses variables made by the cells above it.</p>
+<p><strong>If something goes wrong.</strong> For installation problems and general errors, see
+chapter 1. In this chapter, three errors are likely:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'nsa'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">stl</span></code>): you skipped a
+cell. Run the cells above it again, in order. The name <code class="docutils literal notranslate"><span class="pre">X</span></code> is used in both
+Step 7 and Step 9 for different tables, so if you run them out of order the
+results will not match this text; restart and run everything from the top.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">seasonal</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">an</span> <span class="pre">odd</span> <span class="pre">positive</span> <span class="pre">integer</span> <span class="pre">&gt;=</span> <span class="pre">3</span></code>: you passed an
+even number, such as <code class="docutils literal notranslate"><span class="pre">seasonal=12</span></code>, to STL. Use an odd number (13, 15, …).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X13NotFoundError:</span> <span class="pre">x12a</span> <span class="pre">and</span> <span class="pre">x13as</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">on</span> <span class="pre">path</span></code>: Step 8 needs a program
+that is not a Python package. The book skips that cell. You can too, or
+follow the download instructions in Step 8.</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-unadjusted-and-the-official-series">
+<h2><span class="section-number">6.2. </span>Step 1: Load the unadjusted and the official series<a class="headerlink" href="#step-1-load-the-unadjusted-and-the-official-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load monthly US retail sales (excluding food services) twice:
+<code class="docutils literal notranslate"><span class="pre">RSXFSN</span></code>, which is <em>not</em> seasonally adjusted, and <code class="docutils literal notranslate"><span class="pre">RSXFS</span></code>, the same series
+seasonally adjusted by the US Census Bureau. We also take logs of the
+unadjusted one.</p>
+<p><strong>Why.</strong> The official series gives us a benchmark: we can judge our own
+adjustments by how close they come to it. We take logs because retail
+sales grow over time, and so does the size of the seasonal swing. A December
+that sells 10 percent more than normal is a <em>proportional</em> effect, and a log turns
+proportional effects into additive ones, which the methods below handle best.</p>
+<p><code class="docutils literal notranslate"><span class="pre">load</span></code> returns a pandas series with dates as its index. <code class="docutils literal notranslate"><span class="pre">.asfreq(&quot;MS&quot;)</span></code> tells
+pandas that the data are monthly, one value at the start of each month (<code class="docutils literal notranslate"><span class="pre">MS</span></code>
+stands for month start), which the seasonal methods need.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">STL</span><span class="p">,</span> <span class="n">MSTL</span><span class="p">,</span> <span class="n">seasonal_decompose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="c1"># Retail sales, not seasonally adjusted; asfreq("MS") declares the monthly frequency</span>
+<span class="n">nsa</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"RSXFSN"</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>
+<span class="c1"># The same series, seasonally adjusted by the statistical office (our benchmark)</span>
+<span class="n">sa_official</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"RSXFS"</span><span class="p">)</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>
+<span class="c1"># Natural logarithm: a proportional seasonal swing becomes an additive one</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">nsa</span><span class="p">)</span>
+
+<span class="c1"># December 2023 and January 2024, side by side</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nsa</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, </span><span class="si">{</span><span class="n">nsa</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">nsa</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"not adjusted"</span><span class="p">:</span> <span class="n">nsa</span><span class="p">,</span> <span class="s2">"official SA"</span><span class="p">:</span> <span class="n">sa_official</span><span class="p">})[</span><span class="s2">"2023-12"</span><span class="p">:</span><span class="s2">"2024-01"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>417 months, 1992-01 to 2026-09
+            not adjusted  official SA
+date                                 
+2023-12-01      645247.0     585850.0
+2024-01-01      529976.0     579633.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> There are 417 monthly values, from January 1992 to September 2026 (the data
+bundled with the book end there). The small table shows why adjustment matters.
+Unadjusted sales (in millions of dollars) were 645,247 in December 2023 and
+529,976 in January 2024, a fall of 18 percent. The official adjusted series reads
+585,850 and 579,633, a fall of about 1 percent. Most of the drop in the raw data
+is the usual January slump, not news.</p>
+</section>
+<section id="step-2-look-for-seasonality-in-the-monthly-growth-rates">
+<h2><span class="section-number">6.3. </span>Step 2: Look for seasonality in the monthly growth rates<a class="headerlink" href="#step-2-look-for-seasonality-in-the-monthly-growth-rates" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the monthly growth rate of the unadjusted series
+and average it separately for each calendar month: all the Januaries together,
+all the Februaries, and so on. We also compute the <em>autocorrelation function (ACF)</em> at lag 12.</p>
+<p><strong>Why.</strong> If January is always weak, the January average will be far below the
+others. The growth rate here is 100 times the change in the logarithm,
+<code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">*</span> <span class="pre">y.diff()</span></code>, which is close to the percentage change when changes are
+small. The <em>autocorrelation</em> at lag 12 is the correlation between a month’s
+growth and the growth twelve months earlier. If it is high, the same pattern
+repeats every year.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Monthly growth in log points: 100 times the change in the log (close to a percent)</span>
+<span class="n">growth</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">y</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="c1"># Average growth for each calendar month (1 = January ... 12 = December)</span>
+<span class="n">by_month</span> <span class="o">=</span> <span class="n">growth</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">growth</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_month</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>  <span class="c1"># December about +15, January about -25</span>
+<span class="c1"># Correlation of growth with growth twelve months earlier</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ACF at lag 12:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">acf</span><span class="p">(</span><span class="n">growth</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">12</span><span class="p">)[</span><span class="mi">12</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+1    -25.4
+2     -0.9
+3     13.1
+4     -1.7
+5      5.9
+6     -2.3
+7      0.2
+8      2.1
+9     -6.4
+10     3.4
+11     1.9
+12    14.6
+ACF at lag 12: 0.92
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Twelve numbers, one per calendar month, and the autocorrelation. Growth is
+strongly positive in December (+14.6), March (+13.1) and May (+5.9), and
+strongly negative in January (-25.4) and September (-6.4). February is close to
+zero (-0.9). The numbers are in log points, so January sales are on average about 25
+log points below December’s. The autocorrelation at lag 12 is 0.92, very close
+to 1: the growth of a month looks like the growth of the same month a year
+earlier. Both results say that the same yearly pattern repeats.</p>
+</section>
+<section id="step-3-test-seasonality-formally">
+<h2><span class="section-number">6.4. </span>Step 3: Test seasonality formally<a class="headerlink" href="#step-3-test-seasonality-formally" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We regress the monthly growth rate on a set of month dummies
+and run an <em>F-test</em> of whether all months have the same average growth.</p>
+<p><strong>Why.</strong> The averages above look clearly different, but a test tells us whether
+such differences could be luck. A <em>dummy variable</em> is a column that is 1 in
+one calendar month and 0 otherwise. The regression <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">~</span> <span class="pre">C(month)</span></code> fits one
+average per month. The F-test asks whether those twelve averages are all
+equal. The <em>p-value</em> is the probability of seeing differences this large if
+they were. A tiny p-value means: not luck.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Growth and the calendar month of each observation (the first month has no growth)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"g"</span><span class="p">:</span> <span class="n">growth</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">:</span> <span class="n">growth</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">})</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="c1"># C(month) turns the month number into one dummy per month</span>
+<span class="n">ols</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">formula</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"g ~ C(month)"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"F = </span><span class="si">{</span><span class="n">ols</span><span class="o">.</span><span class="n">fvalue</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">, p = </span><span class="si">{</span><span class="n">ols</span><span class="o">.</span><span class="n">f_pvalue</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F = 408, p = 4.4e-211
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One line: <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">408,</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">4.4e-211</span></code>. The notation <code class="docutils literal notranslate"><span class="pre">e-211</span></code> means a decimal
+point followed by 210 zeros and then 44. That p-value is far below the usual
+threshold of 0.05, so the differences between the months are not luck.</p>
+</section>
+<section id="step-4-adjust-with-the-classical-decomposition">
+<h2><span class="section-number">6.5. </span>Step 4: Adjust with the classical decomposition<a class="headerlink" href="#step-4-adjust-with-the-classical-decomposition" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We split the unadjusted series into a trend, a seasonal factor
+and what is left, with <code class="docutils literal notranslate"><span class="pre">seasonal_decompose</span></code>, the textbook method. We then
+adjust by dividing the series by the seasonal factor.</p>
+<p><strong>Why.</strong> The method estimates the trend with a centred moving average (an average
+of the months around each date) and then, for each calendar month, averages
+what is left of the series after the trend is taken out. That average is the
+<em>seasonal factor</em>. With <code class="docutils literal notranslate"><span class="pre">model=&quot;multiplicative&quot;</span></code> the factor is a ratio: 1.10
+means a month that is usually 10 percent above the trend. It is simple, but
+the seasonal pattern is the same in every year, and the trend is missing at
+both ends of the sample.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Multiplicative model, 12 months per seasonal cycle</span>
+<span class="n">classic</span> <span class="o">=</span> <span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">nsa</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"multiplicative"</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="c1"># Adjust: divide the series by its seasonal factor</span>
+<span class="n">sa_classic</span> <span class="o">=</span> <span class="n">nsa</span> <span class="o">/</span> <span class="n">classic</span><span class="o">.</span><span class="n">seasonal</span>
+<span class="c1"># The seasonal factor of each month of 2024</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classic</span><span class="o">.</span><span class="n">seasonal</span><span class="p">[</span><span class="s2">"2024"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="c1"># Two checks of the claims above: the factors repeat every year, and the trend has gaps</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Same factors in 2023 and 2024:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">classic</span><span class="o">.</span><span class="n">seasonal</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">classic</span><span class="o">.</span><span class="n">seasonal</span><span class="p">[</span><span class="s2">"2024"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Months without a trend value:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">classic</span><span class="o">.</span><span class="n">trend</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2024-01-01    0.898
+2024-02-01    0.886
+2024-03-01    1.008
+2024-04-01    0.986
+2024-05-01    1.042
+2024-06-01    1.014
+2024-07-01    1.012
+2024-08-01    1.031
+2024-09-01    0.963
+2024-10-01    0.993
+2024-11-01    1.008
+2024-12-01    1.162
+Freq: MS
+Same factors in 2023 and 2024: True
+Months without a trend value: 12
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The twelve seasonal factors of 2024. December is the highest, 1.162 (about 16
+percent above the trend), and January and February are the lowest, 0.898 and
+0.886 (about 10 and 11 percent below it). The two extra lines confirm the two
+limits of the method: the factors of 2023 and 2024 are identical
+(<code class="docutils literal notranslate"><span class="pre">Same</span> <span class="pre">factors</span> <span class="pre">in</span> <span class="pre">2023</span> <span class="pre">and</span> <span class="pre">2024:</span> <span class="pre">True</span></code>, and it would be the same for every
+year), and 12 months have no trend value, six at each end of the sample.</p>
+</section>
+<section id="step-5-adjust-with-stl">
+<h2><span class="section-number">6.6. </span>Step 5: Adjust with STL<a class="headerlink" href="#step-5-adjust-with-stl" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We fit STL to the log of the series, build the adjusted series
+from it, and plot its four parts.</p>
+<p><strong>Why.</strong> STL (<em>Seasonal and Trend decomposition using Loess</em>, Cleveland et al.,
+1990) lets the seasonal pattern change slowly over time, so it can follow, for
+example, a Christmas peak that grows weaker over the years. It also does not
+lose the ends of the sample. With <code class="docutils literal notranslate"><span class="pre">robust=True</span></code> it gives less weight to
+extreme months, such as the 2020 lockdowns, so that they do not distort the
+seasonal factors of other years.</p>
+<p>Two settings matter. <code class="docutils literal notranslate"><span class="pre">period=12</span></code> says that the pattern repeats every 12
+observations. <code class="docutils literal notranslate"><span class="pre">seasonal=13</span></code> is the length of the smoother for the seasonal
+part: it must be odd and at least 7, and a larger number gives seasonal
+factors that change more slowly. The <code class="docutils literal notranslate"><span class="pre">trend</span></code> smoother has a sensible default
+given <code class="docutils literal notranslate"><span class="pre">seasonal</span></code>.</p>
+<p>We adjust by subtracting the seasonal part from the log series (the same as
+dividing by a ratio) and then undoing the log with <code class="docutils literal notranslate"><span class="pre">np.exp</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># period=12: yearly cycle in monthly data; robust=True: downweight extreme months</span>
+<span class="n">stl</span> <span class="o">=</span> <span class="n">STL</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">seasonal</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">robust</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="c1"># Remove the seasonal part from the log series, then go back from logs to levels</span>
+<span class="n">sa_stl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">stl</span><span class="o">.</span><span class="n">seasonal</span><span class="p">)</span>
+
+<span class="c1"># Four panels: the series, its trend, its seasonal part and the remainder</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">stl</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ab85ac844969eeb29a0cf2bfed095706a9f64ae44faac193f65026de0fb9e903.png" src="../../_images/ab85ac844969eeb29a0cf2bfed095706a9f64ae44faac193f65026de0fb9e903.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># STL's seasonal factor for two Decembers: it changes over time</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">stl</span><span class="o">.</span><span class="n">seasonal</span><span class="p">[[</span><span class="s2">"1993-12-01"</span><span class="p">,</span> <span class="s2">"2023-12-01"</span><span class="p">]])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+1993-12-01    1.237
+2023-12-01    1.111
+Name: season, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A figure with four panels, one under the other, and two lines of numbers below
+it. The top panel is the series itself in logs, rising from about 11.9 in 1992
+to about 13.4 in 2026, with a yearly zigzag. The second panel, <em>Trend</em>, is a
+smooth line: it flattens before 2008, dips in 2009 and rises in 2020 and 2021. The
+third panel, <em>Season</em>, is the seasonal part: a regular wave once per year. It is
+not the same wave every year: the December peak is about 0.2 in the early
+1990s and about 0.1 in the 2020s. The numbers confirm that: the December factor
+is 1.237 in 1993 and 1.111 in 2023, so December sales used to be about 24 percent above normal and
+are now about 11 percent. The bottom panel, <em>Resid</em> (the remainder), is close to zero
+almost everywhere, with two clear dips: about -0.1 in 2008 and 2009 (the financial crisis) and
+about -0.2 in April 2020 (the lockdown). Because STL is robust, those months did
+not distort the seasonal part.</p>
+</section>
+<section id="step-6-compare-stl-with-the-official-series">
+<h2><span class="section-number">6.7. </span>Step 6: Compare STL with the official series<a class="headerlink" href="#step-6-compare-stl-with-the-official-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We put the official series, the STL series and the classical
+series in one table, compute their month-on-month growth rates, and compare
+them in two ways: the correlation, and the <em>root mean square (RMS) gap</em> to the
+official growth rate. We then plot 2018 to 2022.</p>
+<p><strong>Why.</strong> The RMS gap squares each month’s difference from the official growth
+rate, averages the squares and takes the square root. It is the typical size
+of the difference, in percentage points, and it does not let positive and
+negative gaps cancel. A good adjustment has a high correlation and a small gap.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># How far apart are STL and the official series in levels, in percent?</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gap in levels (%):"</span><span class="p">,</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">sa_stl</span> <span class="o">/</span> <span class="n">sa_official</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">())</span><span class="o">.</span><span class="n">describe</span><span class="p">()[[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+<span class="c1"># One column per version of the adjusted series</span>
+<span class="n">cmp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"official"</span><span class="p">:</span> <span class="n">sa_official</span><span class="p">,</span> <span class="s2">"STL"</span><span class="p">:</span> <span class="n">sa_stl</span><span class="p">,</span> <span class="s2">"classical"</span><span class="p">:</span> <span class="n">sa_classic</span><span class="p">})</span>
+<span class="c1"># Month-on-month (m/m) growth in log points</span>
+<span class="n">mm</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cmp</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="c1"># Correlation of the monthly growth rates across the three versions</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># Typical gap to the official growth rate, in percentage points</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"RMS gap to official m/m (pp):"</span><span class="p">,</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">mm</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"official"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+<span class="p">)</span>
+
+<span class="c1"># Levels, 2018 to 2022: official and STL, with the unadjusted series in grey</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">cmp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2018"</span><span class="p">:</span><span class="s2">"2022"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"official"</span><span class="p">,</span> <span class="s2">"STL"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">nsa</span><span class="p">[</span><span class="s2">"2018"</span><span class="p">:</span><span class="s2">"2022"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.75"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"not adjusted"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"US retail sales, $ millions"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Gap in levels (%): {'mean': 0.8, 'max': 4.0}
+           official    STL  classical
+official      1.000  0.708      0.626
+STL           0.708  1.000      0.803
+classical     0.626  0.803      1.000
+RMS gap to official m/m (pp): {'official': 0.0, 'STL': 1.69, 'classical': 2.26}
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x27bf6bd69f0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/a0754f956de0305df1c4523ddd873410cf66e32d8ae48d0295a3cd5c070a07c2.png" src="../../_images/a0754f956de0305df1c4523ddd873410cf66e32d8ae48d0295a3cd5c070a07c2.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> (<code class="docutils literal notranslate"><span class="pre">pp</span></code> in the printout means percentage points.) First, the gap in levels is small: on average STL is 0.8 percent away from
+the official series, and at most 4.0 percent. Second, the correlations
+of the monthly growth rates with the official series are 0.708 for STL and 0.626 for the classical
+method, and the RMS gaps to the official growth rate are 1.69 percentage points
+(STL) and 2.26 (classical). So STL is closer to the official series than the
+classical method, but still far from it: the growth rate of one month typically
+differs by 1.7 percentage points. In the figure, the grey line (not adjusted)
+jumps up each December (about 486,000 in December 2018, 618,000 in December
+2021) and falls back each January. The official line (blue) and the STL line
+(orange) have none of that, and they fall together in April 2020 to about
+372,000. STL follows the official line closely, but zigzags more from month to month.</p>
+<p>Where does the remaining gap come from? A large part of it comes from calendar effects: a month with five
+Fridays and Saturdays sells more than one with five Mondays, and Easter moves between
+March and April. STL cannot see these. X-13 can, and Step 7 shows how much
+of the gap a calendar regression removes.</p>
+</section>
+<section id="step-7-add-trading-day-and-easter-effects">
+<h2><span class="section-number">6.8. </span>Step 7: Add trading-day and Easter effects<a class="headerlink" href="#step-7-add-trading-day-and-easter-effects" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We build calendar variables for every month, then alternate
+between STL and a regression on those variables, and compare the result with
+the official series again.</p>
+<p><strong>Why.</strong> Two kinds of calendar effects are not seasonal, because they do not
+fall in the same way every year. <em>Trading days</em>: a month with five Fridays and
+Saturdays sells more than one with five Mondays, and the mix changes from
+year to year. <em>Easter</em> moves between March and April, and the days before it
+are busy. STL cannot see these, and they are a large part of the gap you saw
+in Step 6.</p>
+<p>The function <code class="docutils literal notranslate"><span class="pre">calendar_regressors</span></code> builds the variables: for each weekday, the
+number of that weekday in the month minus the number of Sundays; the length of
+the month (minus its average); and the share of the eight days before Easter
+that fall in the month (only March and April can be above zero). A <em>regressor</em>
+is just an explanatory variable of a regression.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.easter</span><span class="w"> </span><span class="kn">import</span> <span class="n">easter</span>
+
+<span class="c1"># Sunday is left out: the other days are counted relative to it</span>
+<span class="n">WEEKDAYS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Monday"</span><span class="p">,</span> <span class="s2">"Tuesday"</span><span class="p">,</span> <span class="s2">"Wednesday"</span><span class="p">,</span> <span class="s2">"Thursday"</span><span class="p">,</span> <span class="s2">"Friday"</span><span class="p">,</span> <span class="s2">"Saturday"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calendar_regressors</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Trading-day contrasts, month length and an Easter regressor, monthly."""</span>
+    <span class="c1"># Every calendar day of the sample, and how many of each weekday fall in each month</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"D"</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">days</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">),</span> <span class="n">days</span><span class="o">.</span><span class="n">day_name</span><span class="p">())</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">WEEKDAYS</span><span class="p">]</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="s2">"Sunday"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># weekday count minus Sunday count</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># number of days in the month</span>
+    <span class="n">X</span><span class="p">[</span><span class="s2">"length"</span><span class="p">]</span> <span class="o">=</span> <span class="n">length</span> <span class="o">-</span> <span class="n">length</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="c1"># The eight days before Easter Sunday, for each year</span>
+    <span class="n">pre_easter</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">yr</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">easter</span><span class="p">(</span><span class="n">yr</span><span class="p">)</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span> <span class="n">periods</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">yr</span> <span class="ow">in</span> <span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="c1"># Share of those eight days that fall in the month (zero outside March and April)</span>
+    <span class="n">X</span><span class="p">[</span><span class="s2">"easter"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">pre_easter</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="n">p</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">month</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">index</span>
+    <span class="p">]</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span>
+    <span class="k">return</span> <span class="n">X</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can look at what it builds for March and April 2018 (Easter Sunday was 1
+April 2018, so the eight days before it were all in March):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">calendar_regressors</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2018-03"</span><span class="p">:</span><span class="s2">"2018-04"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Monday"</span><span class="p">,</span> <span class="s2">"Friday"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="s2">"easter"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>col_0       Monday  Friday  length  easter
+date                                      
+2018-03-01     0.0     1.0    0.56     1.0
+2018-04-01     0.0    -1.0   -0.44     0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> March 2018 had five Fridays and four Sundays, so <code class="docutils literal notranslate"><span class="pre">Friday</span></code> is 1.0; April 2018
+had four Fridays and five Sundays, so it is -1.0. There were four Mondays and
+four Sundays in March, and five of each in April, so <code class="docutils literal notranslate"><span class="pre">Monday</span></code> is 0.0 in both.
+<code class="docutils literal notranslate"><span class="pre">length</span></code> is the length of the month relative to the average month: March has
+31 days (+0.56 days) and April 30 (-0.44). <code class="docutils literal notranslate"><span class="pre">easter</span></code> is 1.0 in March 2018 and 0.0 in April,
+because Easter Sunday was 1 April 2018 and all eight days before it
+(24 to 31 March) fall in March.</p>
+<p>Now we alternate between the two parts. STL finds the seasonal pattern; what
+is left over (the irregular part) is regressed on the calendar variables;
+the fitted calendar effect is taken out of the series; and STL runs again on
+the cleaned series. Two rounds are enough here.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start with no calendar effect, then alternate twice</span>
+<span class="n">calendar</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>  <span class="c1"># alternate: STL, then calendar regression</span>
+    <span class="c1"># 1. STL on the series with the current calendar effect removed</span>
+    <span class="n">stl_td</span> <span class="o">=</span> <span class="n">STL</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">calendar</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">seasonal</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">robust</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="c1"># 2. What STL leaves over, regressed on the calendar variables</span>
+    <span class="n">irregular</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">stl_td</span><span class="o">.</span><span class="n">seasonal</span> <span class="o">-</span> <span class="n">stl_td</span><span class="o">.</span><span class="n">trend</span>
+    <span class="n">reg</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">OLS</span><span class="p">(</span><span class="n">irregular</span><span class="p">,</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">X</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="n">calendar</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">reg</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>  <span class="c1"># 3. the fitted calendar effect</span>
+<span class="c1"># Adjusted series: remove the seasonal part and the calendar effect, back to levels</span>
+<span class="n">sa_stl_td</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">stl_td</span><span class="o">.</span><span class="n">seasonal</span> <span class="o">-</span> <span class="n">calendar</span><span class="p">)</span>
+
+<span class="c1"># Month-on-month growth of three versions, as in Step 6</span>
+<span class="n">mm2</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="mi">100</span>
+    <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"official"</span><span class="p">:</span> <span class="n">sa_official</span><span class="p">,</span> <span class="s2">"STL"</span><span class="p">:</span> <span class="n">sa_stl</span><span class="p">,</span> <span class="s2">"STL + calendar"</span><span class="p">:</span> <span class="n">sa_stl_td</span><span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="c1"># Correlation with the official growth rate, and typical gap in percentage points</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mm2</span><span class="o">.</span><span class="n">corr</span><span class="p">()[</span><span class="s2">"official"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"RMS gap (pp):"</span><span class="p">,</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mm2</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">mm2</span><span class="p">[</span><span class="s2">"official"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'official': 1.0, 'STL': 0.71, 'STL + calendar': 0.87}
+RMS gap (pp): {'official': 0.0, 'STL': 1.69, 'STL + calendar': 0.94}
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two lines: the correlation of each version’s monthly growth with the official
+growth, and the RMS gap. Adding the calendar regression raises the correlation from
+0.71 (plain STL) to 0.87 and cuts the RMS gap from 1.69 to 0.94 percentage points, so it
+nearly halves. This confirms what we suspected at the end of Step 6: a large part of the
+gap to the official series comes from calendar effects. (The <code class="docutils literal notranslate"><span class="pre">official</span></code> entries,
+1.0 and 0.0, compare the series with itself.)</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.seasonal import calendar_regressors, stl_adjust
+
+sa = stl_adjust(nsa, calendar=True)["sa"]
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-8-see-how-x-13arima-seats-works">
+<h2><span class="section-number">6.9. </span>Step 8: See how X-13ARIMA-SEATS works<a class="headerlink" href="#step-8-see-how-x-13arima-seats-works" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We show the call to X-13ARIMA-SEATS, the program that most
+statistical offices use. The cell is marked to be skipped when the book is
+built, because it needs a program that is not a Python package.</p>
+<p><strong>Why.</strong> X-13 first fits a <em>regARIMA</em> model to the series: a regression for
+outliers, trading days and Easter, with a time-series model for the errors. It
+then applies the X-11 filters or SEATS to estimate the seasonal pattern. This is
+the calendar regression of Step 7, done jointly and with more care. <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code>
+wraps the program, but you must download the <code class="docutils literal notranslate"><span class="pre">x13as</span></code> executable from the
+<a class="reference external" href="https://www.census.gov/data/software/x13as.html">Census Bureau</a> and put it on
+your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> (or pass <code class="docutils literal notranslate"><span class="pre">x12path=</span></code>). If you do not, the cell fails with
+<code class="docutils literal notranslate"><span class="pre">X13NotFoundError</span></code>, as described in “Before you start”.</p>
+<div class="cell tag_skip-execution docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: x13as</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.x13</span><span class="w"> </span><span class="kn">import</span> <span class="n">x13_arima_analysis</span>
+
+<span class="c1"># log=True: multiplicative model; outlier and trading: detect outliers, correct for trading days</span>
+<span class="n">x13</span> <span class="o">=</span> <span class="n">x13_arima_analysis</span><span class="p">(</span><span class="n">nsa</span><span class="p">[</span><span class="s2">"2010"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">outlier</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">trading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x13</span><span class="o">.</span><span class="n">results</span><span class="p">[:</span><span class="mi">2000</span><span class="p">])</span>  <span class="c1"># first 2000 characters of the X-13 diagnostic text</span>
+<span class="n">sa_x13</span> <span class="o">=</span> <span class="n">x13</span><span class="o">.</span><span class="n">seasadj</span>  <span class="c1"># the adjusted series</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Nothing in the book: the cell does not run there, and
+so no output is claimed. On a computer with <code class="docutils literal notranslate"><span class="pre">x13as</span></code> installed, it prints the
+start of the program’s diagnostic report and stores the adjusted series in
+<code class="docutils literal notranslate"><span class="pre">sa_x13</span></code>. If you work in R, the <code class="docutils literal notranslate"><span class="pre">seasonal</span></code> package is the most convenient X-13
+interface, and JDemetra+ is the European (Eurostat and ECB) standard.</p>
+</section>
+<section id="step-9-adjust-with-a-regression-on-month-dummies">
+<h2><span class="section-number">6.10. </span>Step 9: Adjust with a regression on month dummies<a class="headerlink" href="#step-9-adjust-with-a-regression-on-month-dummies" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We regress the log series on eleven month dummies, a time trend
+and its square, and remove the part of the fit that comes from the dummies.</p>
+<p><strong>Why.</strong> This is the quickest and most transparent adjustment, and it fits easily inside a bigger model. It assumes that the seasonality is <strong>deterministic and constant</strong>: the
+same pattern in every year. January is left out of the dummies and serves as the baseline, so each
+dummy coefficient is the average difference between that month and January,
+once the trend is accounted for. The trend terms (<code class="docutils literal notranslate"><span class="pre">t</span></code> and <code class="docutils literal notranslate"><span class="pre">t2</span></code>, the time
+counter and its square) keep a growing series from being mistaken for a
+seasonal one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># One 0/1 column per month; drop_first leaves out January as the baseline</span>
+<span class="n">dummies</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"m"</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">dummies</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">index</span>
+<span class="c1"># A time counter 0, 1, 2, ... (and its square) to absorb the trend</span>
+<span class="n">trend</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">dummies</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">trend</span><span class="p">,</span> <span class="n">t2</span><span class="o">=</span><span class="n">trend</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># Regress the log series on the dummies and the trend terms</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">OLS</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="c1"># The fitted seasonal part: the dummy columns times their coefficients</span>
+<span class="n">seasonal_part</span> <span class="o">=</span> <span class="n">dummies</span> <span class="o">@</span> <span class="n">fit</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">dummies</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+<span class="c1"># Remove it; adding back the mean keeps the level of the series unchanged</span>
+<span class="n">sa_dummies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">seasonal_part</span> <span class="o">+</span> <span class="n">seasonal_part</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+<span class="c1"># The month effects, in log points relative to January</span>
+<span class="nb">print</span><span class="p">((</span><span class="mi">100</span> <span class="o">*</span> <span class="n">fit</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">dummies</span><span class="o">.</span><span class="n">columns</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>m_2     -1.2
+m_3     11.5
+m_4      9.5
+m_5     15.0
+m_6     12.4
+m_7     12.2
+m_8     14.0
+m_9      7.3
+m_10    10.2
+m_11    11.8
+m_12    26.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Eleven numbers, the effect of each month relative to January, in log points.
+<code class="docutils literal notranslate"><span class="pre">m_12</span></code> (December) is the largest, +26.0. <code class="docutils literal notranslate"><span class="pre">m_2</span></code> (February) is the only month
+below January, at -1.2; the months from March to August lie between +9.5 and
++15.0; September is +7.3. That is the same shape as in Step 2: January and
+February are the weak months and December is the strong one. Note
+the limit of this method: it gives one December effect for all 35 years. Step 5 showed that the December
+factor fell from 1.24 to 1.11 over the sample, so dummies are too rough for a long series.</p>
+</section>
+<section id="step-10-separate-several-seasonal-cycles-with-mstl">
+<h2><span class="section-number">6.11. </span>Step 10: Separate several seasonal cycles with MSTL<a class="headerlink" href="#step-10-separate-several-seasonal-cycles-with-mstl" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We build a simulated hourly electricity load with a daily and a
+weekly cycle, and use <code class="docutils literal notranslate"><span class="pre">MSTL</span></code> to separate the two.</p>
+<p><strong>Why.</strong> Some data have more than one repeating pattern. Hourly electricity
+demand has a daily pattern (every 24 hours) and a weekly one (every 168 hours,
+which is 24 times 7). Daily data have weekly and annual cycles. <code class="docutils literal notranslate"><span class="pre">MSTL</span></code> (the “M” is for multiple) peels
+the cycles off one at a time. We use simulated data because then we know the
+truth: the load is 100 plus a small upward drift, a sine wave of height 15 with period 24
+hours, a sine wave of height 8 with period 168 hours, and random noise.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simulated hourly data: eight weeks (24 hours x 7 days x 8 weeks)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2025-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">8</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"h"</span><span class="p">)</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">hours</span><span class="p">))</span>
+<span class="c1"># Level + drift + daily wave (height 15) + weekly wave (height 8) + noise</span>
+<span class="n">load_mw</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="mi">100</span>
+    <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">h</span>
+    <span class="o">+</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">168</span><span class="p">)</span>
+    <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+<span class="p">)</span>
+<span class="c1"># periods=(24, 168): look for a daily and a weekly cycle</span>
+<span class="n">mstl</span> <span class="o">=</span> <span class="n">MSTL</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">load_mw</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">hours</span><span class="p">),</span> <span class="n">periods</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">168</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mstl</span><span class="o">.</span><span class="n">seasonal</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># amplitude of each seasonal component</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>seasonal_24     10.6
+seasonal_168     5.7
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two numbers: the standard deviation of the daily component, <code class="docutils literal notranslate"><span class="pre">seasonal_24</span></code>
+(10.6), and of the weekly component, <code class="docutils literal notranslate"><span class="pre">seasonal_168</span></code> (5.7). A sine wave of height
+A has a standard deviation of A divided by the square root of 2 (about 1.414):
+15 / 1.414 = 10.6 and 8 / 1.414 = 5.7. So MSTL recovered the two
+waves that we put in.</p>
+</section>
+<section id="step-11-use-year-on-year-growth-instead-of-adjusting">
+<h2><span class="section-number">6.12. </span>Step 11: Use year-on-year growth instead of adjusting<a class="headerlink" href="#step-11-use-year-on-year-growth-instead-of-adjusting" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute the year-on-year growth of the unadjusted series
+(each month against the same month a year before) and of the official adjusted
+series, and measure how far apart the two are.</p>
+<p><strong>Why.</strong> Comparing a month with the same month one year earlier removes a
+stable seasonal pattern without any model: December is compared with December.
+There are two costs. The measure reacts late to turning points (it is an
+average change over a year, so it lags by about six months). And it carries
+<strong>base effects</strong>: if sales jumped twelve months ago, the comparison today
+looks weak, only because the base was high.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># pct_change(12): percentage change against the value 12 months earlier</span>
+<span class="n">yoy_nsa</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">nsa</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">yoy_sa</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">sa_official</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="c1"># Absolute gap between the two year-on-year growth rates, in percentage points</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">yoy_nsa</span> <span class="o">-</span> <span class="n">yoy_sa</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># close, not identical</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>count    405.00
+mean       0.94
+std        0.89
+min        0.00
+25%        0.28
+50%        0.56
+75%        1.55
+max        4.88
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A summary table of the 405 absolute gaps between the two year-on-year growth
+rates (417 months, minus the first 12 which have no value a year before). The
+typical gap is small: the median is 0.56 percentage points and the mean 0.94.
+In a quarter of the months it is above 1.55, and in the worst month it is 4.88. So
+year-on-year growth of the unadjusted series is close to that of the adjusted
+series, but not identical.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">6.13. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Direct versus indirect adjustment.</strong> Suppose you want adjusted total retail
+sales. You can adjust the total, or adjust each component (food, clothing,
+fuel) and add them up. The two give different answers. Pick one and
+document it.</p></li>
+<li><p><strong>Revisions at the end of the sample.</strong> When a new month arrives, the
+seasonal factors of the last few years change a little, so last year’s
+adjusted figures are revised. If you test a forecasting idea on adjusted
+data, you are using factors that were not available at the time. Real-time
+analysis must use real-time vintages (the data as they stood on each date).</p></li>
+<li><p><strong>COVID.</strong> The months of 2020 and 2021 were so unusual that they distort
+seasonal factors for years afterwards. Use <code class="docutils literal notranslate"><span class="pre">robust=True</span></code> (Step 5), or treat
+those months with outlier regressors (X-13), so they do not leak into the
+factors.</p></li>
+<li><p><strong>Zero or negative values.</strong> Logs and multiplicative factors need positive
+numbers. A series that can be zero or negative, such as a trade balance,
+needs the additive model on levels. In Step 4, <code class="docutils literal notranslate"><span class="pre">seasonal_decompose</span></code> with
+<code class="docutils literal notranslate"><span class="pre">model=&quot;multiplicative&quot;</span></code> refuses to run on such data.</p></li>
+<li><p><strong>Quarterly data.</strong> Use <code class="docutils literal notranslate"><span class="pre">period=4</span></code>, and <code class="docutils literal notranslate"><span class="pre">seasonal=7</span></code> is a common choice for
+STL.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">6.14. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Use the <strong>official SA series</strong> when one exists. Adjust yourself only
+for series nobody adjusts, or to build something new.</p></li>
+<li><p>Adjust <strong>in logs</strong> (multiplicative seasonality) for anything whose
+seasonal swing grows with its level.</p></li>
+<li><p><strong>STL</strong> is the best quick tool in Python. <strong>X-13ARIMA-SEATS</strong> is what
+statistical offices use; it also handles trading-day and Easter effects.</p></li>
+<li><p>Never seasonally adjust an already-adjusted series, and never compute
+month-on-month changes on unadjusted data.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">6.15. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Compute the average monthly change of the unadjusted unemployment rate (<code class="docutils literal notranslate"><span class="pre">UNRATENSA</span></code>) by calendar month for 2010–2019, and test the month dummies jointly with an F-test. Which months carry the largest seasonal rise and fall, and why might that be? <em>Reread Steps 2 and 3; use <code class="docutils literal notranslate"><span class="pre">load(&quot;UNRATENSA&quot;)</span></code>, keep 2010 to 2019, and start from the cells of those steps.</em></p></li>
+<li><p>Adjust <code class="docutils literal notranslate"><span class="pre">UNRATENSA</span></code> with STL (<code class="docutils literal notranslate"><span class="pre">period=12</span></code>, <code class="docutils literal notranslate"><span class="pre">robust=True</span></code>). Should you work in logs or levels for a rate? Compare the month-on-month changes of your series with the official <code class="docutils literal notranslate"><span class="pre">UNRATE</span></code> over 2010–2019 (correlation and RMS gap). <em>Reread Steps 5 and 6. Hint: a rate can be close to zero and does not grow with its own level; ask whether its seasonal swing is proportional or fixed in points.</em></p></li>
+<li><p>Aggregate unadjusted retail sales (<code class="docutils literal notranslate"><span class="pre">RSXFSN</span></code>) to quarters (chapter 4), adjust the quarterly series in logs with STL (<code class="docutils literal notranslate"><span class="pre">period=4</span></code>, <code class="docutils literal notranslate"><span class="pre">seasonal=7</span></code>), and compare its quarter-on-quarter growth with quarterly-aggregated <code class="docutils literal notranslate"><span class="pre">RSXFS</span></code>. Is quarterly adjustment closer to or further from the official series than the monthly STL of the chapter? <em>Reread Steps 5 and 6. Hint: aggregate the official series the same way (a sum), and compare RMS gaps, not only correlations.</em></p></li>
+<li><p>Fit STL to log <code class="docutils literal notranslate"><span class="pre">RSXFSN</span></code> with <code class="docutils literal notranslate"><span class="pre">robust=True</span></code> and with <code class="docutils literal notranslate"><span class="pre">robust=False</span></code>, and compare the seasonal factors for March and April in 2019 and 2022. How much does the 2020 lockdown contaminate later seasonal factors without the robust option? <em>Reread Step 5. Hint: <code class="docutils literal notranslate"><span class="pre">stl.seasonal</span></code> is a series, so <code class="docutils literal notranslate"><span class="pre">stl.seasonal.loc[&quot;2019-03&quot;]</span></code> picks one month.</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../04/interpolation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Interpolation and temporal disaggregation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../06/detrending.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Detrending and filtering: trend and cycle</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">6.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-unadjusted-and-the-official-series">6.2. Step 1: Load the unadjusted and the official series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-look-for-seasonality-in-the-monthly-growth-rates">6.3. Step 2: Look for seasonality in the monthly growth rates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-test-seasonality-formally">6.4. Step 3: Test seasonality formally</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-adjust-with-the-classical-decomposition">6.5. Step 4: Adjust with the classical decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-adjust-with-stl">6.6. Step 5: Adjust with STL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-compare-stl-with-the-official-series">6.7. Step 6: Compare STL with the official series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-add-trading-day-and-easter-effects">6.8. Step 7: Add trading-day and Easter effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-see-how-x-13arima-seats-works">6.9. Step 8: See how X-13ARIMA-SEATS works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-adjust-with-a-regression-on-month-dummies">6.10. Step 9: Adjust with a regression on month dummies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-separate-several-seasonal-cycles-with-mstl">6.11. Step 10: Separate several seasonal cycles with MSTL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-use-year-on-year-growth-instead-of-adjusting">6.12. Step 11: Use year-on-year growth instead of adjusting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">6.13. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.15. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

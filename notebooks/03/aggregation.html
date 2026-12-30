@@ -1,0 +1,1416 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4. Temporal aggregation: from high to low frequency &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/03/aggregation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5. Interpolation and temporal disaggregation" href="../04/interpolation.html" />
+    <link rel="prev" title="3. Transformations: logs, growth rates, indices, deflators" href="../02/transformations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/03/aggregation.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/03/aggregation.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/03/aggregation.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Temporal aggregation: from high to low frequency</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">4.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-series-and-see-what-each-one-measures">4.2. Step 1: Load the series and see what each one measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-aggregate-to-quarters-with-sum-mean-and-last">4.3. Step 2: Aggregate to quarters with sum, mean and last</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-keep-incomplete-periods-from-passing-as-complete-ones">4.4. Step 3: Keep incomplete periods from passing as complete ones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-aggregate-a-daily-price">4.5. Step 4: Aggregate a daily price</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-choose-between-the-average-and-the-end-of-the-period-for-a-level">4.6. Step 5: Choose between the average and the end of the period for a level</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-aggregate-a-flow-that-is-quoted-at-an-annual-rate">4.7. Step 6: Aggregate a flow that is quoted at an annual rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-turn-weekly-data-into-monthly-data">4.8. Step 7: Turn weekly data into monthly data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-aggregate-to-fiscal-years-and-other-custom-periods">4.9. Step 8: Aggregate to fiscal years and other custom periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-every-way-of-going-from-monthly-to-quarterly">4.10. Step 9: Compare every way of going from monthly to quarterly</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">4.11. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.13. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="temporal-aggregation-from-high-to-low-frequency">
+<h1><span class="section-number">4. </span>Temporal aggregation: from high to low frequency<a class="headerlink" href="#temporal-aggregation-from-high-to-low-frequency" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Going from daily to monthly, or from monthly to quarterly, is called <em>temporal
+aggregation</em>: many observations of a <em>high-frequency</em> series (one that is
+observed often, such as daily) are combined into one observation of a
+<em>low-frequency</em> series (observed less often, such as monthly). In pandas this
+is a one-liner with <code class="docutils literal notranslate"><span class="pre">resample</span></code>. The real work is choosing the <strong>aggregation
+rule</strong>, which depends on what the series measures. Add up the months of a
+retail-sales series and you get the quarter’s sales. Add up the months of an
+unemployment rate and you get nonsense.</p>
+<p>You will work through nine steps:</p>
+<ol class="arabic simple">
+<li><p>load five series and see what kind of quantity each one measures;</p></li>
+<li><p>aggregate to quarters with the three basic rules (sum, mean, last value);</p></li>
+<li><p>keep incomplete periods from passing as complete ones;</p></li>
+<li><p>aggregate a daily price (average, end of month, open-high-low-close);</p></li>
+<li><p>choose between the average and the end-of-period value for a level;</p></li>
+<li><p>aggregate a flow that is quoted at an annual rate;</p></li>
+<li><p>turn weekly data into monthly data;</p></li>
+<li><p>aggregate to fiscal years and other custom periods;</p></li>
+<li><p>compare every way of going from monthly to quarterly.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">4.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 2 (dates, periods and frequencies), because this
+chapter uses its frequency aliases: <code class="docutils literal notranslate"><span class="pre">MS</span></code> (month, labelled at its start), <code class="docutils literal notranslate"><span class="pre">QS</span></code>
+(quarter, labelled at its start) and <code class="docutils literal notranslate"><span class="pre">YS</span></code> (year, labelled at its start). The
+chapter runs offline on the data bundled with the toolkit, so you need no
+account, key or internet connection.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the
+cells in order, from the top: a cell uses the variables created by the cells
+above it. For installation and the errors that every notebook can give, see
+chapter 1.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'retail'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">q</span></code>, <code class="docutils literal notranslate"><span class="pre">brent</span></code>, <code class="docutils literal notranslate"><span class="pre">gdp</span></code>): you
+skipped a cell. Run the cells above it again, in order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">Invalid</span> <span class="pre">frequency:</span> <span class="pre">Q</span></code>: the alias is wrong for a series indexed
+by dates. Use <code class="docutils literal notranslate"><span class="pre">QS</span></code> (quarter labelled at its start) or <code class="docutils literal notranslate"><span class="pre">QE</span></code> (labelled at its
+end). The plain <code class="docutils literal notranslate"><span class="pre">Q</span></code> works only on a series indexed by <em>periods</em>, as in the
+second cell of Step 2.</p></li>
+<li><p>A result full of <code class="docutils literal notranslate"><span class="pre">NaN</span></code>: this is often not an error. Several cells set a
+period to <code class="docutils literal notranslate"><span class="pre">NaN</span></code> on purpose when it is incomplete (Step 3). Read the
+explanation under the cell before changing anything.</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-series-and-see-what-each-one-measures">
+<h2><span class="section-number">4.2. </span>Step 1: Load the series and see what each one measures<a class="headerlink" href="#step-1-load-the-series-and-see-what-each-one-measures" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load five US series that are stored with the toolkit, and
+print when each one starts and ends.</p>
+<p><strong>Why.</strong> The right way to aggregate a series depends on the kind of quantity it
+is, so the first thing to ask is what the numbers mean:</p>
+<ul class="simple">
+<li><p>A <strong>flow</strong> is an amount that accumulates over a period, such as the sales of
+a shop in a month. Three months of sales add up to the sales of the quarter.</p></li>
+<li><p>A <strong>stock</strong> (or <em>level</em>) is an amount at one moment, such as the number of
+people in work on a given date. Adding three monthly levels makes no sense.</p></li>
+<li><p>A <strong>rate, price or index</strong> is a ratio or a price, such as the unemployment
+rate or the oil price. It is not added up either.</p></li>
+</ul>
+<p>The five series below are monthly retail sales (a flow), monthly employment
+(a stock), the monthly unemployment rate (a rate), the daily oil price (a
+price) and weekly jobless claims (a flow). <code class="docutils literal notranslate"><span class="pre">load</span></code> reads each one from the
+bundled data and returns a pandas <code class="docutils literal notranslate"><span class="pre">Series</span></code> indexed by date. FRED, the
+database these series come from, stamps each period with its <strong>first</strong> day, so
+the value dated 2025-01-01 for a monthly series is January 2025.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="n">retail</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"RSXFS"</span><span class="p">)</span>  <span class="c1"># monthly flow, $ millions</span>
+<span class="n">payems</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">)</span>  <span class="c1"># monthly employment level</span>
+<span class="n">unrate</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)</span>  <span class="c1"># monthly rate</span>
+<span class="n">brent</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span>  <span class="c1"># daily price</span>
+<span class="n">claims</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"ICSA"</span><span class="p">)</span>  <span class="c1"># weekly flow, weeks ending Saturday</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># For each series: first date, last date, number of observations, missing values.</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"retail"</span><span class="p">,</span> <span class="n">retail</span><span class="p">),</span> <span class="p">(</span><span class="s2">"payems"</span><span class="p">,</span> <span class="n">payems</span><span class="p">),</span> <span class="p">(</span><span class="s2">"unrate"</span><span class="p">,</span> <span class="n">unrate</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"brent"</span><span class="p">,</span> <span class="n">brent</span><span class="p">),</span> <span class="p">(</span><span class="s2">"claims"</span><span class="p">,</span> <span class="n">claims</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"missing: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>retail  1992-01-01  2026-09-01     417  missing: 0
+payems  1939-01-01  2026-09-01    1053  missing: 0
+unrate  1948-01-01  2026-09-01     945  missing: 1
+brent   1987-05-20  2026-11-03   10295  missing: 1173
+claims  1967-01-07  2026-10-31    3122  missing: 0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> One line per series. Retail sales and employment
+run from January 1992 and January 1939 to September 2026. The unemployment
+rate starts in 1948 and has <strong>one missing value</strong> (we meet it in Step 3). Brent
+is daily from May 1987 to 3 November 2026 and has 1,173 missing values: the
+days when the market was closed (holidays) appear as rows without a price.
+Claims are weekly and end on 31 October 2026.</p>
+</section>
+<section id="step-2-aggregate-to-quarters-with-sum-mean-and-last">
+<h2><span class="section-number">4.3. </span>Step 2: Aggregate to quarters with sum, mean and last<a class="headerlink" href="#step-2-aggregate-to-quarters-with-sum-mean-and-last" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn the monthly series into quarterly ones, using the rule
+that fits each: <code class="docutils literal notranslate"><span class="pre">sum</span></code> for retail sales, <code class="docutils literal notranslate"><span class="pre">mean</span></code> for the unemployment rate, and
+both <code class="docutils literal notranslate"><span class="pre">mean</span></code> and <code class="docutils literal notranslate"><span class="pre">last</span></code> for employment.</p>
+<p><strong>Why.</strong> <code class="docutils literal notranslate"><span class="pre">resample</span></code> groups the observations by period, and the aggregation
+decides what to compute inside each group:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>The series is a…</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Aggregate with</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>flow</p></td>
+<td><p>retail sales</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sum</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>level (stock)</p></td>
+<td><p>employment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">last</span></code> (the end of the period) or <code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>rate, price or index</p></td>
+<td><p>unemployment rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">resample</span></code> takes a frequency alias (chapter 2). With the start-of-period
+aliases <code class="docutils literal notranslate"><span class="pre">QS</span></code> and <code class="docutils literal notranslate"><span class="pre">YS</span></code>, the result keeps FRED’s labelling: a quarter is stamped
+with its first day. Passing <code class="docutils literal notranslate"><span class="pre">min_count=3</span></code> to <code class="docutils literal notranslate"><span class="pre">sum</span></code> is explained in Step 3, so
+read it as “require all three months” for now.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># One column per aggregation rule. "QS" = quarters, labelled at their first day.</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"retail (sum)"</span><span class="p">:</span> <span class="n">retail</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">min_count</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"payrolls (mean)"</span><span class="p">:</span> <span class="n">payems</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+        <span class="s2">"payrolls (end)"</span><span class="p">:</span> <span class="n">payems</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">last</span><span class="p">(),</span>
+        <span class="s2">"unrate (mean)"</span><span class="p">:</span> <span class="n">unrate</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">:]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            retail (sum)  payrolls (mean)  payrolls (end)  unrate (mean)
+date                                                                    
+2025-01-01     1812501.0         158318.3        158377.0            4.1
+2025-04-01     1814141.0         158487.0        158478.0            4.2
+2025-07-01     1839756.0         158520.7        158548.0            4.3
+2025-10-01     1851051.0         158429.7        158432.0            4.4
+2026-01-01     1867151.0         158559.3        158650.0            4.3
+2026-04-01     1919897.0         158850.3        158892.0            4.3
+2026-07-01     1938818.0         158980.3        159044.0            4.1
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with one row per quarter from 2025 to the
+third quarter of 2026 (the row labelled <code class="docutils literal notranslate"><span class="pre">2026-07-01</span></code> is July to September).
+Retail sales per quarter run from about 1.81 to 1.94 million, a unit of millions
+of dollars, so roughly 1.8 to 1.9 trillion dollars. Payroll employment is about 158,300
+to 159,000 (thousands of people). The unemployment rate is between 4.1 and 4.4
+percent. The two payroll columns are close but not equal: one is the average of
+the three months, the other the value of the last month.</p>
+<p>Check one number by hand. The first row is the first quarter of 2025:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The three monthly values of 2025Q1 and their sum.</span>
+<span class="n">jan_mar</span> <span class="o">=</span> <span class="n">retail</span><span class="p">[</span><span class="s2">"2025-01"</span><span class="p">:</span><span class="s2">"2025-03"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">jan_mar</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum:"</span><span class="p">,</span> <span class="n">jan_mar</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2025-01-01    602898.0
+2025-02-01    600614.0
+2025-03-01    608989.0
+Name: RSXFS, dtype: float64
+sum: 1812501.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The three months are 602,898, 600,614 and 608,989, and their sum is 1,812,501.
+It is the number in the first row of the table, in the <code class="docutils literal notranslate"><span class="pre">retail</span> <span class="pre">(sum)</span></code> column.</p>
+<p>The same aggregation also works on a series indexed by <em>periods</em> (chapter 2),
+and then the result is indexed by periods too. Here the alias is <code class="docutils literal notranslate"><span class="pre">Q</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The same quarterly mean, with the series converted to monthly periods first.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unrate</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026Q2    4.266667
+2026Q3    4.133333
+Freq: Q-DEC, Name: UNRATE, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The last two quarters, labelled <code class="docutils literal notranslate"><span class="pre">2026Q2</span></code> and
+<code class="docutils literal notranslate"><span class="pre">2026Q3</span></code>, with unemployment rates of 4.27 and 4.13 percent. They are the
+<code class="docutils literal notranslate"><span class="pre">unrate</span> <span class="pre">(mean)</span></code> values of the table above, which printed them rounded to 4.3
+and 4.1.</p>
+</section>
+<section id="step-3-keep-incomplete-periods-from-passing-as-complete-ones">
+<h2><span class="section-number">4.4. </span>Step 3: Keep incomplete periods from passing as complete ones<a class="headerlink" href="#step-3-keep-incomplete-periods-from-passing-as-complete-ones" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compare what <code class="docutils literal notranslate"><span class="pre">sum</span></code> gives for a quarter with only two months
+of data, then we write a function that returns <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for any period with too
+few observations, and apply it to the oil price and the unemployment rate.</p>
+<p><strong>Why.</strong> <code class="docutils literal notranslate"><span class="pre">resample</span></code> does not check that a period is complete. The sum of an
+empty period is 0, and the sum of two months of a three-month quarter is a
+perfectly good number that is far too small. Neither is flagged as a problem:
+the quarter just looks like a collapse in sales. The same happens with the
+latest, unfinished month of a daily series.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">min_count</span></code> option of <code class="docutils literal notranslate"><span class="pre">sum</span></code> returns <code class="docutils literal notranslate"><span class="pre">NaN</span></code> when fewer than <code class="docutils literal notranslate"><span class="pre">min_count</span></code>
+values are present. First an example. We keep only July and August 2026 of
+retail sales, so that the third quarter has two of its three months:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">two_months</span> <span class="o">=</span> <span class="n">retail</span><span class="p">[</span><span class="s2">"2026-07"</span><span class="p">:</span><span class="s2">"2026-08"</span><span class="p">]</span>  <span class="c1"># 2026Q3 with September missing</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum:"</span><span class="p">,</span> <span class="n">two_months</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum with min_count=3:"</span><span class="p">,</span> <span class="n">two_months</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">min_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sum: 1286703.0
+sum with min_count=3: nan
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The plain <code class="docutils literal notranslate"><span class="pre">sum</span></code> gives 1,286,703: two months of sales
+presented as a quarter, about a third lower than the true quarter (1.94
+million, see the table of Step 2). With <code class="docutils literal notranslate"><span class="pre">min_count=3</span></code> the answer is <code class="docutils literal notranslate"><span class="pre">nan</span></code>, which
+says “this quarter is not complete”.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">min_count</span></code> option exists only for sums and products. A general guard that works for any rule is to
+count the observations in each period, and to set the periods with too few of
+them to <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. The function below does that. <code class="docutils literal notranslate"><span class="pre">min_obs</span></code> is the smallest number
+of observations a period needs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="n">min_obs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Resample `s` with `how`, setting periods with &lt; `min_obs` values to NaN."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="n">freq</span><span class="p">)</span>  <span class="c1"># group the observations by period</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">how</span><span class="p">)</span>  <span class="c1"># the aggregation itself</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">min_obs</span><span class="p">)</span>  <span class="c1"># keep it only where enough values exist</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Monthly mean of the daily oil price, requiring at least 15 prices in the month.</span>
+<span class="n">brent_m</span> <span class="o">=</span> <span class="n">aggregate</span><span class="p">(</span><span class="n">brent</span><span class="p">,</span> <span class="s2">"MS"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="n">min_obs</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brent_m</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># current month is NaN until 15 trading days exist</span>
+<span class="c1"># How many prices each of these months contains.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brent</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026-09-01    114.16
+2026-10-01    123.93
+2026-11-01       NaN
+Freq: MS, Name: DCOILBRENTEU, dtype: float64
+date
+2026-09-01    22
+2026-10-01    22
+2026-11-01     2
+Freq: MS, Name: DCOILBRENTEU, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first print shows the monthly average for
+September and October 2026 (114.16 and 123.93 dollars per barrel) and <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for
+November 2026. The second print shows why: September and October have 22
+prices each, but November has only 2, because the data stop on 3 November. We
+chose 15 because a month has about 21 to 23 trading days, so 15 is a bit more
+than half of them. Choose the threshold that fits your data.</p>
+<p>The unemployment rate has a gap of its own: its value for October 2025 is
+missing (the household survey was not collected that month). Plain <code class="docutils literal notranslate"><span class="pre">mean</span></code> ignores
+a missing month, so a quarter with one missing month is averaged over two. We
+check it with the guard:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"mean"</span><span class="p">:</span> <span class="n">unrate</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+        <span class="s2">"months counted"</span><span class="p">:</span> <span class="n">unrate</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span>
+        <span class="s2">"mean, min_obs=3"</span><span class="p">:</span> <span class="n">aggregate</span><span class="p">(</span><span class="n">unrate</span><span class="p">,</span> <span class="s2">"QS"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="n">min_obs</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">[</span><span class="s2">"2025-07"</span><span class="p">:</span><span class="s2">"2026-01"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            mean  months counted  mean, min_obs=3
+date                                             
+2025-07-01  4.33               3             4.33
+2025-10-01  4.45               2              NaN
+2026-01-01  4.33               3             4.33
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The row for <code class="docutils literal notranslate"><span class="pre">2025-10-01</span></code> (October to December 2025)
+has <code class="docutils literal notranslate"><span class="pre">months</span> <span class="pre">counted</span></code> equal to 2, a plain <code class="docutils literal notranslate"><span class="pre">mean</span></code> of 4.45 (the average of
+November and December only), and <code class="docutils literal notranslate"><span class="pre">NaN</span></code> in the guarded column. All the other
+rows have 3 months and the same value in both columns. If the missing month had
+been unusually high or low, the plain quarterly mean would have been
+misleading, with no warning at all.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.aggregate import aggregate
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-4-aggregate-a-daily-price">
+<h2><span class="section-number">4.5. </span>Step 4: Aggregate a daily price<a class="headerlink" href="#step-4-aggregate-a-daily-price" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn the daily Brent oil price into monthly numbers: first the
+open-high-low-close table, then the monthly average next to the end-of-month
+price.</p>
+<p><strong>Why.</strong> For a daily price, “the monthly value” is not one thing. You choose a
+<strong>concept</strong>: the monthly average (<code class="docutils literal notranslate"><span class="pre">mean</span></code>), the price on the last trading day
+(<code class="docutils literal notranslate"><span class="pre">last</span></code>), or the four numbers that traders use, the <em>open</em> (first price of the
+month), <em>high</em> (largest), <em>low</em> (smallest) and <em>close</em> (last), known together as
+<strong>OHLC</strong>. The average smooths the month. The close is the price at which you
+could actually have traded at the end of it. Use the concept that your
+question needs and write down which one you used.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># open, high, low, close of each month; show the last three months of 2026.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brent</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">ohlc</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2026"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># The monthly average and the last price of the same months, for comparison.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brent</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">])</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2026"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              open    high     low   close
+date                                      
+2026-09-01   96.02  130.80   96.02  115.91
+2026-10-01  114.82  135.51  114.82  120.15
+2026-11-01  107.39  107.39  107.03  107.03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              mean    last
+date                      
+2026-09-01  114.16  115.91
+2026-10-01  123.93  120.15
+2026-11-01  107.21  107.03
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Two tables with the rows September, October and
+November 2026. In the first, the price in September opened at 96.02, reached a
+high of 130.80 and closed at 115.91 (the <code class="docutils literal notranslate"><span class="pre">low</span></code> equals the <code class="docutils literal notranslate"><span class="pre">open</span></code>, so the month
+started at its lowest). In the second table, the September average is 114.16,
+about 1.75 dollars below the close, and the <code class="docutils literal notranslate"><span class="pre">last</span></code> column repeats the <code class="docutils literal notranslate"><span class="pre">close</span></code>.
+November has only two prices, so its open and high are both 107.39, its low and
+close are both 107.03, and its mean is the average of the two, 107.21. For
+anything beyond a quick look, a month with two prices should be dropped (Step
+3).</p>
+</section>
+<section id="step-5-choose-between-the-average-and-the-end-of-the-period-for-a-level">
+<h2><span class="section-number">4.6. </span>Step 5: Choose between the average and the end of the period for a level<a class="headerlink" href="#step-5-choose-between-the-average-and-the-end-of-the-period-for-a-level" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compare the quarterly average of payroll employment with its
+end-of-quarter value, quarter by quarter in 2020.</p>
+<p><strong>Why.</strong> Payroll employment is a level. A quarterly figure can be the average
+of the three months (the convention of the US statistical agencies BLS and
+BEA) or the value of the last month (March, June, September or December).
+Most of the time the two differ little. They differ a lot when the series
+turns sharply, and 2020 is the example.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Monthly levels of 2020 aggregated both ways (columns of the table q from Step 2).</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"payrolls (mean)"</span><span class="p">,</span> <span class="s2">"payrolls (end)"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            payrolls (mean)  payrolls (end)
+date                                       
+2020-01-01         151740.0        150895.0
+2020-04-01         133712.0        137671.0
+2020-07-01         140615.0        141770.0
+2020-10-01         142580.0        142548.0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gap</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"payrolls (end)"</span><span class="p">]</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="s2">"payrolls (mean)"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># thousands: about 4 million jobs in 2020Q2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2020-01-01    -845.0
+2020-04-01    3959.0
+2020-07-01    1155.0
+2020-10-01     -32.0
+Freq: QS-JAN, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> In the first table, employment in the second quarter
+of 2020 averages 133,712 (thousands) but ends the quarter at 137,671. The gap
+printed second is that difference, 3,959 thousand, or about 4 million jobs. The
+reason is the pandemic: employment fell by about 20 million in April, then
+started to recover, so the last month of the quarter is far above the average
+of the quarter. In the first quarter of 2020 the gap goes the other way (minus
+845): March, the last month, was already below the quarter’s average. In
+the last two quarters of the year the gap is small again (1,155 and minus 32).</p>
+</section>
+<section id="step-6-aggregate-a-flow-that-is-quoted-at-an-annual-rate">
+<h2><span class="section-number">4.7. </span>Step 6: Aggregate a flow that is quoted at an annual rate<a class="headerlink" href="#step-6-aggregate-a-flow-that-is-quoted-at-an-annual-rate" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load US real GDP and compute annual GDP from its four
+quarters, first as the mean and then, for contrast, as the sum.</p>
+<p><strong>Why.</strong> The US national accounts quote quarterly flows <strong>at an annual rate</strong>,
+abbreviated <strong>SAAR</strong> (seasonally adjusted annual rate). Each quarter’s number
+answers: “if the economy kept producing at this quarter’s pace for a whole year,
+how much would it produce in the year?” So every quarterly number is already
+the size of a year, and the annual value is the <strong>mean</strong> of the four quarters.
+The sum would be four times too large.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdp</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span>  <span class="c1"># real GDP, quarterly, billions of chained 2017 dollars, SAAR</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"YS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2023"</span><span class="p">:</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2023-01-01    22724.0
+2024-01-01    23395.0
+2025-01-01    23943.0
+Freq: YS-JAN, Name: GDPC1, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The four quarters of 2025, then the mean and the sum.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean:"</span><span class="p">,</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">" sum:"</span><span class="p">,</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2025-01-01    23650.0
+2025-04-01    23885.0
+2025-07-01    24113.0
+2025-10-01    24125.0
+Name: GDPC1, dtype: float64
+mean: 23943.0  sum: 95773.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first table gives annual real GDP of 22,724, 23,395
+and 23,943 billion dollars for 2023, 2024 and 2025 (about 23.9 trillion in
+2025). The second shows the four quarters of 2025 (between 23,650 and 24,125),
+their mean 23,943 and their sum 95,773, about four times the true annual
+figure.</p>
+<p>For quarterly flows that are <strong>not</strong> annualised (most European national
+accounts), the annual value is the sum of the four quarters.</p>
+</section>
+<section id="step-7-turn-weekly-data-into-monthly-data">
+<h2><span class="section-number">4.8. </span>Step 7: Turn weekly data into monthly data<a class="headerlink" href="#step-7-turn-weekly-data-into-monthly-data" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take weekly jobless claims and make monthly totals in two
+ways: by the date on which each week ends, and by spreading each week over its
+seven days.</p>
+<p><strong>Why.</strong> Weeks do not fit inside months. Each weekly value in this series is
+stamped with the Saturday that ends the week. Take the week from Sunday 30
+March to Saturday 5 April 2025: two of its days are in March and five are in
+April, but resampling by the week-ending date puts all of it in April.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">week</span> <span class="o">=</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"2025-04-05"</span><span class="p">]</span>  <span class="c1"># claims in the week ending Saturday 5 April 2025</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"week ending 2025-04-05:"</span><span class="p">,</span> <span class="n">week</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share that belongs to March (2 of 7 days):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">week</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">7</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>week ending 2025-04-05: 223000.0
+share that belongs to March (2 of 7 days): 63714
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The week has 223,000 claims, and 63,714 of them
+(two sevenths) fall on 30 and 31 March. For a <em>flow</em> such as claims, the fair
+treatment is to spread each week over its seven days and then add up by month.
+The function below does that. It gives each day one seventh of its week’s total,
+sums the days by month, and drops the first and last month because they are
+incomplete.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">weekly_flow_to_monthly</span><span class="p">(</span><span class="n">w</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Distribute each weekly total evenly over its days, then sum by month."""</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="n">w</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"D"</span><span class="p">)</span>
+    <span class="n">daily</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bfill"</span><span class="p">)</span>  <span class="c1"># each day gets 1/7 of its week</span>
+    <span class="n">monthly</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">monthly</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># drop partial first/last months</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">naive</span> <span class="o">=</span> <span class="n">claims</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># by week-ending date</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="n">weekly_flow_to_monthly</span><span class="p">(</span><span class="n">claims</span><span class="p">)</span>  <span class="c1"># day by day</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"by week-end date"</span><span class="p">:</span> <span class="n">naive</span><span class="p">,</span> <span class="s2">"day-weighted"</span><span class="p">:</span> <span class="n">exact</span><span class="p">})</span>
+    <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025-01"</span><span class="p">:</span><span class="s2">"2025-06"</span><span class="p">]</span>
+    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            by week-end date  day-weighted
+2025-01-01          860000.0      960000.0
+2025-02-01          900000.0      903000.0
+2025-03-01         1115000.0      987000.0
+2025-04-01          903000.0      970000.0
+2025-05-01         1159000.0     1029000.0
+2025-06-01          956000.0     1021000.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Monthly claims for January to June 2025 in two
+columns (rounded to thousands). The two rules disagree month by month: January
+is 860,000 by week-end date but 960,000 day-weighted, and March is 1,115,000
+against 987,000. The pattern is simple. A month with five Saturdays (March and
+May) collects five weeks and looks too high. A month with four Saturdays
+(January, April and June) collects four weeks and looks too low. February 2025
+has exactly 28 days, so the two columns agree (900,000 and 903,000).</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.aggregate import weekly_to_monthly
+</pre></div>
+</div>
+</div>
+<p>For a weekly <em>average</em> concept (a rate, a price), use the day-weighted <code class="docutils literal notranslate"><span class="pre">mean</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">sum</span></code>: the toolkit function takes <code class="docutils literal notranslate"><span class="pre">how=&quot;mean&quot;</span></code> for that.</p>
+</section>
+<section id="step-8-aggregate-to-fiscal-years-and-other-custom-periods">
+<h2><span class="section-number">4.9. </span>Step 8: Aggregate to fiscal years and other custom periods<a class="headerlink" href="#step-8-aggregate-to-fiscal-years-and-other-custom-periods" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We add up retail sales over the US federal fiscal year, which
+ends in September, and over half-years.</p>
+<p><strong>Why.</strong> Not every year is a calendar year. A <em>fiscal year</em> is the twelve
+months a government or a company uses for its accounts. Pandas handles it with
+an <strong>anchored alias</strong>: <code class="docutils literal notranslate"><span class="pre">YE-SEP</span></code> means “years that end in September”, labelled
+by their last day. The US federal fiscal year 2026 runs from October 2025 to
+September 2026 and carries the label 2026-09-30. As before, <code class="docutils literal notranslate"><span class="pre">min_count=12</span></code>
+refuses to add up a year that has fewer than twelve months.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fiscal years ending in September, labelled by the date on which they end.</span>
+<span class="n">fy</span> <span class="o">=</span> <span class="n">retail</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"YE-SEP"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">min_count</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fy</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># Months available in the first two fiscal years: the series starts in January 1992.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">retail</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"YE-SEP"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2024-09-30    7036000.0
+2025-09-30    7275000.0
+2026-09-30    7577000.0
+Freq: YE-SEP, Name: RSXFS, dtype: float64
+date
+1992-09-30     9
+1993-09-30    12
+Freq: YE-SEP, Name: RSXFS, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first print has the last three fiscal years, 2024,
+2025 and 2026, with sales of about 7,036,000, 7,275,000 and 7,577,000 million
+dollars. The second print explains why <code class="docutils literal notranslate"><span class="pre">min_count=12</span></code> matters: the first
+fiscal year (ending 30 September 1992) has only 9 months of data, because the
+series starts in January 1992, and the second has 12. Without <code class="docutils literal notranslate"><span class="pre">min_count</span></code>, the
+first year would look as if sales had been much lower.</p>
+<p>Any other grouping works with <code class="docutils literal notranslate"><span class="pre">groupby</span></code>. Here are half-years: we group by
+the year and by the half (1 for January to June, 2 for July to December). The
+expression <code class="docutils literal notranslate"><span class="pre">(month</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">//</span> <span class="pre">6</span> <span class="pre">+</span> <span class="pre">1</span></code> maps months 1 to 6 to 1 and months 7 to 12
+to 2.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">half</span> <span class="o">=</span> <span class="n">retail</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">retail</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="p">(</span><span class="n">retail</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
+    <span class="n">min_count</span><span class="o">=</span><span class="mi">6</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">half</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date  date
+2025  1       3626642.0
+      2       3690807.0
+2026  1       3787048.0
+      2             NaN
+Name: RSXFS, dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four rows, each labelled by a pair (year, half). The
+first half of 2025 has 3,626,642 and the second half 3,690,807 (millions of
+dollars), the first half of 2026 has 3,787,048, and the second half of 2026 is
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code>: the data end in September, so only three of its six months exist and
+<code class="docutils literal notranslate"><span class="pre">min_count=6</span></code> refuses to sum them.</p>
+</section>
+<section id="step-9-compare-every-way-of-going-from-monthly-to-quarterly">
+<h2><span class="section-number">4.10. </span>Step 9: Compare every way of going from monthly to quarterly<a class="headerlink" href="#step-9-compare-every-way-of-going-from-monthly-to-quarterly" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> For the unemployment rate, we compute the quarterly mean,
+median, first month and last month, and look at 2020.</p>
+<p><strong>Why.</strong> The Empirical Macro Toolbox (a MATLAB toolbox for macroeconomics)
+has a function <code class="docutils literal notranslate"><span class="pre">m2q</span></code> (“monthly to quarterly”) with these four options. In
+pandas they are four names passed to <code class="docutils literal notranslate"><span class="pre">agg</span></code>. The <em>median</em> is the middle of the
+three monthly values once they are put in order. When a series is steady the
+four options agree. When it moves a lot within a quarter they do not, and
+2020 is a good test. First the three months of the second quarter:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">unrate</span><span class="p">[</span><span class="s2">"2020-04"</span><span class="p">:</span><span class="s2">"2020-06"</span><span class="p">])</span>  <span class="c1"># April, May, June 2020</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2020-04-01    14.8
+2020-05-01    13.2
+2020-06-01    11.0
+Name: UNRATE, dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2q</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">rule</span><span class="p">:</span> <span class="n">unrate</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">rule</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="s2">"first"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">]</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m2q</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2020"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            mean  median  first  last
+date                                 
+2020-01-01   3.8     3.6    3.6   4.4
+2020-04-01  13.0    13.2   14.8  11.0
+2020-07-01   8.8     8.4   10.2   7.8
+2020-10-01   6.8     6.7    6.9   6.7
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> In the first print, unemployment was 14.8 percent in
+April 2020, 13.2 in May and 11.0 in June. In the table, the row <code class="docutils literal notranslate"><span class="pre">2020-04-01</span></code>
+(the second quarter) shows 13.0 for the mean, 13.2 for the median (the middle
+value), 14.8 for <code class="docutils literal notranslate"><span class="pre">first</span></code> (April) and 11.0 for <code class="docutils literal notranslate"><span class="pre">last</span></code> (June): a spread of nearly
+4 percentage points from the same data. In the last quarter of 2020 the four
+options are almost the same (6.7 to 6.9), because unemployment moved little.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">4.11. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<p>Three mistakes that beginners make, each with a small example.</p>
+<ol class="arabic simple">
+<li><p><strong>Aggregating growth rates instead of levels.</strong> Suppose a series is 100 for
+five months and then 130 in the sixth. The monthly growth rates of the
+second quarter are 0%, 0% and 30%, and adding them gives 30%. But the
+quarterly sums are 300 and 330, and quarterly growth is 10%. Aggregate the
+levels first, then compute the growth rate (chapter 3).</p></li>
+<li><p><strong>Averaging a ratio.</strong> Suppose debt over GDP is 10 over 100 in one month
+(0.10) and 90 over 300 in the next (0.30). The average of the two ratios is
+0.20, but the ratio of the averages is (10 + 90) / 2 over (100 + 300) / 2,
+which is 50 over 200, or 0.25. Aggregate the numerator and the denominator
+separately, then divide.</p></li>
+<li><p><strong>Reading persistence off averaged data.</strong> Averaging three months into a
+quarter smooths the series: a sharp turning point is spread over two
+quarters and the quarterly series looks more persistent than the monthly
+one. Technically, averaging introduces a moving-average component (Working,
+1960). Keep this in mind before you read persistence or timing off
+quarterly averages of monthly data.</p></li>
+</ol>
+</section>
+<section id="summary">
+<h2><span class="section-number">4.12. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>The series is a…</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Aggregate with</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>flow</strong> (amount per period)</p></td>
+<td><p>retail sales, claims, exports</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sum</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>flow at an annual rate</strong> (SAAR)</p></td>
+<td><p>US GDP, housing starts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>stock</strong> (level at a date)</p></td>
+<td><p>debt, money stock, inventories</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">last</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>average / rate / price / index</strong></p></td>
+<td><p>unemployment rate, CPI, oil price</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Count observations per period and drop periods that are incomplete.</p>
+</section>
+<section id="exercises">
+<h2><span class="section-number">4.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Compute annual real GDP for the US (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>) and for Portugal (<code class="docutils literal notranslate"><span class="pre">CLVMNACSCAB1GQPT</span></code>) for 2015–2025. One needs <code class="docutils literal notranslate"><span class="pre">mean</span></code> and the other <code class="docutils literal notranslate"><span class="pre">sum</span></code>: which is which, and how do you check this from the FRED units? <em>(Step 6. Hint: print <code class="docutils literal notranslate"><span class="pre">SERIES[&quot;GDPC1&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">SERIES[&quot;CLVMNACSCAB1GQPT&quot;]</span></code> after <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">econts.data</span> <span class="pre">import</span> <span class="pre">SERIES</span></code>, and look for the words “SAAR” and “annual rate”.)</em></p></li>
+<li><p>Aggregate payroll employment (<code class="docutils literal notranslate"><span class="pre">PAYEMS</span></code>) to quarters as the three-month average and as the end-of-quarter value for 2008–2010. Compute quarter-on-quarter (q/q) growth of both: in which quarter does each series reach its trough, and why do they differ? <em>(Steps 2 and 5. Hint: <code class="docutils literal notranslate"><span class="pre">pct_change()</span></code> gives growth, <code class="docutils literal notranslate"><span class="pre">idxmin()</span></code> gives the date of the minimum.)</em></p></li>
+<li><p>Convert weekly jobless claims (<code class="docutils literal notranslate"><span class="pre">ICSA</span></code>) to monthly totals with the naive week-ending rule and with the day-weighted function, for January–June 2020. How large is the misallocation in March and April 2020, and in which direction? <em>(Step 7. Hint: pass the whole <code class="docutils literal notranslate"><span class="pre">claims</span></code> series to the function, then select the months afterwards, as in the cell of Step 7.)</em></p></li>
+<li><p>Build monthly Brent (<code class="docutils literal notranslate"><span class="pre">DCOILBRENTEU</span></code>) as the monthly average and as the end-of-month price for 2000–2019, and compute the first-order autocorrelation of the monthly log changes of each. Does the averaged series show the positive autocorrelation that Working (1960) predicts for an averaged random walk, and what does this imply for a VAR estimated on monthly averages? <em>(Step 4 and pitfall 3. Hint: <code class="docutils literal notranslate"><span class="pre">np.log(s).diff()</span></code> gives the log changes and <code class="docutils literal notranslate"><span class="pre">.autocorr()</span></code> the first-order autocorrelation.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../02/transformations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">3. </span>Transformations: logs, growth rates, indices, deflators</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../04/interpolation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Interpolation and temporal disaggregation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">4.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-series-and-see-what-each-one-measures">4.2. Step 1: Load the series and see what each one measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-aggregate-to-quarters-with-sum-mean-and-last">4.3. Step 2: Aggregate to quarters with sum, mean and last</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-keep-incomplete-periods-from-passing-as-complete-ones">4.4. Step 3: Keep incomplete periods from passing as complete ones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-aggregate-a-daily-price">4.5. Step 4: Aggregate a daily price</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-choose-between-the-average-and-the-end-of-the-period-for-a-level">4.6. Step 5: Choose between the average and the end of the period for a level</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-aggregate-a-flow-that-is-quoted-at-an-annual-rate">4.7. Step 6: Aggregate a flow that is quoted at an annual rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-turn-weekly-data-into-monthly-data">4.8. Step 7: Turn weekly data into monthly data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-aggregate-to-fiscal-years-and-other-custom-periods">4.9. Step 8: Aggregate to fiscal years and other custom periods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compare-every-way-of-going-from-monthly-to-quarterly">4.10. Step 9: Compare every way of going from monthly to quarterly</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">4.11. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.13. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

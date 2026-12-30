@@ -1,0 +1,1318 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>12. Paper-quality figures: impulse responses and decompositions &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/11/paper-figures';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="13. Case study: Portuguese tax revenue" href="../13/tax-revenue.html" />
+    <link rel="prev" title="11. Crisis dummies and recession bands: Portugal" href="../10/crisis-dummies.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04/interpolation.html">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/11/paper-figures.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/11/paper-figures.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/11/paper-figures.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Paper-quality figures: impulse responses and decompositions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">12.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-prepare-four-monthly-series">12.2. Step 1: Prepare four monthly series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-estimate-the-model">12.3. Step 2: Estimate the model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-compute-the-response-to-an-oil-price-shock">12.4. Step 3: Compute the response to an oil price shock</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-compute-a-band-of-uncertainty">12.5. Step 4: Compute a band of uncertainty</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-read-the-responses-as-numbers">12.6. Step 5: Read the responses as numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-draw-the-responses-in-a-grid">12.7. Step 6: Draw the responses in a grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-compare-specifications">12.8. Step 7: Compare specifications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-draw-a-series-with-shaded-episodes-and-an-event">12.9. Step 8: Draw a series with shaded episodes and an event</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compute-a-historical-decomposition">12.10. Step 9: Compute a historical decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-draw-the-decomposition-as-stacked-bars">12.11. Step 10: Draw the decomposition as stacked bars</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-draw-the-same-figure-without-housestyle">12.12. Step 11: Draw the same figure without <code class="docutils literal notranslate"><span class="pre">housestyle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">12.13. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">12.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">12.15. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="paper-quality-figures-impulse-responses-and-decompositions">
+<h1><span class="section-number">12. </span>Paper-quality figures: impulse responses and decompositions<a class="headerlink" href="#paper-quality-figures-impulse-responses-and-decompositions" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Figures in a paper follow different rules from exploratory plots: they are
+read in print, in grey, at a small size, next to a caption. This chapter
+draws the standard figures of an SVAR paper with
+<a class="reference external" href="https://github.com/hmorao95/housestyle">housestyle</a>, a small package that
+reproduces in matplotlib the MATLAB figure style used in a series of SVAR
+papers on shipping disruptions, so Python and MATLAB figures can sit side by
+side in one paper.</p>
+<p>An <em>SVAR</em> (structural vector autoregression) is a model in which several
+series, each explained by the past values of all of them, are driven by
+“shocks” (surprise changes) with a meaning, such as an oil price shock. The
+chapter does not teach the theory: it builds one small model and spends its
+time on what comes next, which is drawing the results so that they can go in a
+paper.</p>
+<p>You will work through eleven steps:</p>
+<ol class="arabic simple">
+<li><p>prepare four monthly US series;</p></li>
+<li><p>estimate the model;</p></li>
+<li><p>compute the response of each series to an oil price shock;</p></li>
+<li><p>compute a band of uncertainty around the responses;</p></li>
+<li><p>read the responses as numbers;</p></li>
+<li><p>draw them in a grid of panels;</p></li>
+<li><p>compare the baseline with alternative specifications;</p></li>
+<li><p>draw a series with shaded episodes and a labelled event;</p></li>
+<li><p>compute a historical decomposition;</p></li>
+<li><p>draw it as stacked bars;</p></li>
+<li><p>see how to draw the same figure without <code class="docutils literal notranslate"><span class="pre">housestyle</span></code>.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">12.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 3 (log differences, which turn levels into growth
+rates) and chapter 11 (recession bands on a chart). The chapter runs offline on
+the data that comes with the toolkit and needs no account. The plotting
+package <code class="docutils literal notranslate"><span class="pre">housestyle</span></code> is installed with the <code class="docutils literal notranslate"><span class="pre">book</span></code> extra of the toolkit (see
+chapter 1 for installation).</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the
+cells in order, from the top: each cell uses what the cells above it created.
+Step 4 takes some time because it simulates the model hundreds of times; wait
+for the number in the square brackets to appear.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'housestyle'</span></code>: the plotting package is
+missing. Install the toolkit with its <code class="docutils literal notranslate"><span class="pre">book</span></code> extra, as chapter 1 shows, and
+restart the notebook.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'med'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">var</span></code>, <code class="docutils literal notranslate"><span class="pre">lo</span></code>, <code class="docutils literal notranslate"><span class="pre">contrib</span></code>): you
+skipped a cell. Run the cells above it again, in order.</p></li>
+<li><p>A figure with the wrong number of panels, or an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code> on <code class="docutils literal notranslate"><span class="pre">axes</span></code>: the
+grid in <code class="docutils literal notranslate"><span class="pre">hs.figure(rows,</span> <span class="pre">cols)</span></code> does not match the number of variables you
+loop over. Use <code class="docutils literal notranslate"><span class="pre">hs.figure(1,</span> <span class="pre">4)</span></code> for the four variables here.</p></li>
+</ul>
+</section>
+<section id="step-1-prepare-four-monthly-series">
+<h2><span class="section-number">12.2. </span>Step 1: Prepare four monthly series<a class="headerlink" href="#step-1-prepare-four-monthly-series" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load four US monthly series and turn them into the variables
+of the model: the real oil price, industrial production and consumer prices as
+monthly growth rates, and the unemployment rate as a level. The sample is 1990
+to 2019.</p>
+<p><strong>Why.</strong> A VAR needs series that do not trend away. Prices and output do, so
+they enter as growth rates (the log difference times 100, which is close to
+the percentage change, see chapter 3). The unemployment rate moves within a
+range, so it stays as it is.</p>
+<p>The <em>real</em> oil price is the Brent price divided by the consumer price index
+(CPI), so that it shows the price of oil relative to other prices. Brent is
+daily, so we first average it by month (<code class="docutils literal notranslate"><span class="pre">resample(&quot;MS&quot;).mean()</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">housestyle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">hs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">oil</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># daily -&gt; monthly mean</span>
+<span class="n">cpi</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"CPIAUCSL"</span><span class="p">),</span> <span class="n">load</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">),</span> <span class="n">load</span><span class="p">(</span><span class="s2">"UNRATE"</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"oil"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">oil</span> <span class="o">/</span> <span class="n">cpi</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>  <span class="c1"># real oil price growth</span>
+            <span class="s2">"ip"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>  <span class="c1"># industrial production growth</span>
+            <span class="s2">"cpi"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cpi</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(),</span>  <span class="c1"># consumer price inflation</span>
+            <span class="s2">"u"</span><span class="p">:</span> <span class="n">u</span><span class="p">,</span>  <span class="c1"># unemployment rate, level</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1990"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>  <span class="c1"># the sample</span>
+    <span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>  <span class="c1"># monthly frequency, months starting on the 1st</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(360, 4)
+             oil    ip   cpi    u
+date                             
+1990-01-01  5.98 -0.51  0.95  5.4
+1990-02-01 -7.44  0.90  0.39  5.3
+1990-03-01 -7.94  0.50  0.47  5.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A shape of <code class="docutils literal notranslate"><span class="pre">(360,</span> <span class="pre">4)</span></code>: 360 months (January 1990 to December 2019) and four
+columns, <code class="docutils literal notranslate"><span class="pre">oil</span></code>, <code class="docutils literal notranslate"><span class="pre">ip</span></code>, <code class="docutils literal notranslate"><span class="pre">cpi</span></code> and <code class="docutils literal notranslate"><span class="pre">u</span></code>. The three rows shown are the first three
+months. In January 1990 the real oil price rose 5.98%, industrial production
+fell 0.51% and consumer prices rose 0.95%, while unemployment was 5.4%. The
+growth rates are in percent per month, the unemployment rate in percent of the
+labour force. There are no missing values: the first month of each growth rate
+is available because we computed the difference before cutting the sample.</p>
+</section>
+<section id="step-2-estimate-the-model">
+<h2><span class="section-number">12.3. </span>Step 2: Estimate the model<a class="headerlink" href="#step-2-estimate-the-model" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We estimate a <em>VAR</em> (vector autoregression) with twelve lags.</p>
+<p><strong>Why.</strong> In a VAR, each variable is explained by the past values of all the
+variables. A <em>lag</em> is a past month: with twelve lags, this month’s oil price,
+production, prices and unemployment each depend on the previous twelve months
+of all four. The estimated model is what produces the impulse responses and the
+decomposition of the next steps.</p>
+<p>The order of the columns matters. The oil price is first, so an oil shock can
+move everything else in the same month, but nothing else moves the oil price
+within the month. This is a <em>recursive</em> identification (also called a Cholesky
+identification, after the matrix factorization that implements it): it is an
+assumption about which variable reacts to which, not something the data
+prove.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">var</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">VAR</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>  <span class="c1"># twelve lags</span>
+<span class="n">H</span> <span class="o">=</span> <span class="mi">24</span>  <span class="c1"># horizon: follow the responses for 24 months</span>
+<span class="n">irf</span> <span class="o">=</span> <span class="n">var</span><span class="o">.</span><span class="n">irf</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>  <span class="c1"># impulse responses, to be read in the next steps</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">k_ar</span><span class="p">,</span> <span class="s2">"lags,"</span><span class="p">,</span> <span class="n">var</span><span class="o">.</span><span class="n">nobs</span><span class="p">,</span> <span class="s2">"observations used"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12 lags, 348 observations used
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">lags,</span> <span class="pre">348</span> <span class="pre">observations</span> <span class="pre">used</span></code>. The sample has 360 months, and the first
+twelve serve as the starting lags, which leaves 348 months (January 1991 to
+December 2019) for the estimation.</p>
+</section>
+<section id="step-3-compute-the-response-to-an-oil-price-shock">
+<h2><span class="section-number">12.4. </span>Step 3: Compute the response to an oil price shock<a class="headerlink" href="#step-3-compute-the-response-to-an-oil-price-shock" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute how each series responds, month by month for 24
+months, to a shock to the oil price, and rescale the shock to a 10% rise.</p>
+<p><strong>Why.</strong> An <em>impulse response</em> is the path of a variable after a one-time
+shock. A shock is the part of the oil price that the model cannot predict. The
+model’s natural unit is “one standard deviation of the shock”, which is hard to
+read, so we rescale it so that the real oil price rises by 10% on impact (month
+zero).</p>
+<p>Responses of variables in growth rates are <strong>cumulated</strong>, that is, added up
+month by month, to give the effect on the <em>level</em>: a growth rate of 0.3% in
+each of three months is a rise of 0.9% in the level. The unemployment rate is
+already a level, so it is not cumulated. The array <code class="docutils literal notranslate"><span class="pre">cumulate</span></code> records which
+variables are cumulated, in the order oil, production, prices, unemployment.</p>
+<p><code class="docutils literal notranslate"><span class="pre">irf.orth_irfs</span></code> holds the responses and <code class="docutils literal notranslate"><span class="pre">irf.orth_cum_effects</span></code> the cumulated
+ones. Their index is <code class="docutils literal notranslate"><span class="pre">[horizon,</span> <span class="pre">variable,</span> <span class="pre">shock]</span></code>, so <code class="docutils literal notranslate"><span class="pre">[:,</span> <span class="pre">:,</span> <span class="pre">0]</span></code> keeps the
+responses to shock 0, the oil shock.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cumulate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>  <span class="c1"># oil, ip, cpi | u</span>
+<span class="c1"># Cumulated response for the three growth rates, plain response for u.</span>
+<span class="n">point</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cumulate</span><span class="p">,</span> <span class="n">irf</span><span class="o">.</span><span class="n">orth_cum_effects</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">irf</span><span class="o">.</span><span class="n">orth_irfs</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">scale</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># makes the impact on the oil price exactly 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"oil price response to a one-standard-deviation shock, on impact:"</span><span class="p">,</span> <span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"scale factor:"</span><span class="p">,</span> <span class="n">scale</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(25, 4)
+oil price response to a one-standard-deviation shock, on impact: 7.93
+scale factor: 1.26
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The array <code class="docutils literal notranslate"><span class="pre">point</span></code> has 25 rows (months 0 to 24) and 4 columns (the variables).
+A one-standard-deviation oil shock raises the real oil price by 7.93% on impact,
+so the scale factor is 1.26: multiplying by it makes the impact exactly 10.</p>
+</section>
+<section id="step-4-compute-a-band-of-uncertainty">
+<h2><span class="section-number">12.5. </span>Step 4: Compute a band of uncertainty<a class="headerlink" href="#step-4-compute-a-band-of-uncertainty" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We simulate the model 500 times to find a band around each
+response.</p>
+<p><strong>Why.</strong> The responses are estimates, so they are uncertain. A <em>Monte Carlo</em>
+band is found by simulation: the function draws 500 artificial datasets from
+the estimated model, re-estimates the responses on each, and keeps the range
+that holds 68% of them (<code class="docutils literal notranslate"><span class="pre">signif=0.32</span></code> leaves out 16% on each side). We fix the
+random number generator (<code class="docutils literal notranslate"><span class="pre">default_rng(0)</span></code>, a <em>seed</em>) so that every reader gets
+the same band.</p>
+<p>For simplicity the band is rescaled by the same factor as the point estimate; a
+stricter version would normalize each simulated draw by its own impact
+response.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># 68% Monte Carlo bands</span>
+<span class="n">lo_c</span><span class="p">,</span> <span class="n">hi_c</span> <span class="o">=</span> <span class="n">irf</span><span class="o">.</span><span class="n">cum_errband_mc</span><span class="p">(</span><span class="n">orth</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">repl</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">signif</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="n">lo_l</span><span class="p">,</span> <span class="n">hi_l</span> <span class="o">=</span> <span class="n">irf</span><span class="o">.</span><span class="n">errband_mc</span><span class="p">(</span><span class="n">orth</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">repl</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">signif</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="c1"># Same choice as for the point estimate: cumulated bands for the growth rates.</span>
+<span class="n">lo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cumulate</span><span class="p">,</span> <span class="n">lo_c</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">lo_l</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cumulate</span><span class="p">,</span> <span class="n">hi_c</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">hi_l</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="c1"># Rescale everything so that the oil price rises by 10% on impact.</span>
+<span class="n">med</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">point</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">lo</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">hi</span> <span class="o">*</span> <span class="n">scale</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This cell prints nothing. It creates <code class="docutils literal notranslate"><span class="pre">med</span></code> (the point estimate, the line the
+figures draw in black), <code class="docutils literal notranslate"><span class="pre">lo</span></code> and <code class="docutils literal notranslate"><span class="pre">hi</span></code> (the lower and upper edges of the band).
+Check their size:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">lo</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">hi</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (months 0 to 24, four variables)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"band contains the estimate everywhere:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(((</span><span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">med</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">med</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(25, 4) (25, 4) (25, 4)
+band contains the estimate everywhere: True
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The three arrays have the same shape as <code class="docutils literal notranslate"><span class="pre">point</span></code>: <code class="docutils literal notranslate"><span class="pre">(25,</span> <span class="pre">4)</span></code>. The second line
+says <code class="docutils literal notranslate"><span class="pre">True</span></code>: at every month and for every variable, the point estimate lies
+inside the band.</p>
+</section>
+<section id="step-5-read-the-responses-as-numbers">
+<h2><span class="section-number">12.6. </span>Step 5: Read the responses as numbers<a class="headerlink" href="#step-5-read-the-responses-as-numbers" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We print the point estimates at months 0, 6, 12 and 24.</p>
+<p><strong>Why.</strong> Before drawing, read a few numbers: they are what the text of the
+paper will quote, and the figure should agree with them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">med</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">24</span><span class="p">]],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span>
+        <span class="mi">2</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      oil    ip   cpi     u
+0   10.00  0.03  0.13  0.00
+6    9.12  0.20  0.31 -0.03
+12   9.45  0.01  0.32  0.00
+24   7.93 -0.15  0.27  0.07
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with months 0, 6, 12 and 24 as rows and the four variables as columns.
+The oil price column starts at exactly 10.00 (the scaling) and is 7.93 at
+month 24, so the effect of the shock fades by about a fifth in two years.
+Consumer prices rise by 0.13% on impact and by 0.31% after six months, and stay
+around 0.3%. Industrial production moves by at most 0.20%, and is -0.15% after
+two years. Unemployment moves by at most 0.07 points.</p>
+<p>A 10% oil price increase raises the CPI by about 0.3% within six months
+and leaves real activity almost unchanged: industrial production moves by a
+fraction of a percent, unemployment by hundredths of a point.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.svar import irf_with_bands
+
+irf = irf_with_bands(var, shock=0, horizon=24, cumulate=[True, True, True, False], impact=10)
+</pre></div>
+</div>
+</div>
+<p>That is the familiar finding that oil price <em>changes</em> mix supply and demand
+shocks; a paper would separate them (Kilian, 2009).</p>
+</section>
+<section id="step-6-draw-the-responses-in-a-grid">
+<h2><span class="section-number">12.7. </span>Step 6: Draw the responses in a grid<a class="headerlink" href="#step-6-draw-the-responses-in-a-grid" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We draw the four responses side by side, in one row of four
+panels.</p>
+<p><strong>Why.</strong> <code class="docutils literal notranslate"><span class="pre">hs.figure(rows,</span> <span class="pre">cols)</span></code> sets up a grid with the proportions of the
+MATLAB figures. <code class="docutils literal notranslate"><span class="pre">hs.irf</span></code> draws one panel: the point estimate in black, the band
+over it, the zero line and the labels. The horizon starts at 0 (the month of
+the shock), so a text that quotes “month 0, 6, 12” matches the horizontal
+axis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"Real oil price"</span><span class="p">,</span>
+    <span class="s2">"Industrial production"</span><span class="p">,</span>
+    <span class="s2">"Consumer prices"</span><span class="p">,</span>
+    <span class="s2">"Unemployment rate"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">units</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"%"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">]</span>  <span class="c1"># pp = percentage points</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># horizon 0, 1, ..., 24</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># one row, four panels</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>  <span class="c1"># ticks at 0, 6, 12, 18, 24</span>
+    <span class="n">hs</span><span class="o">.</span><span class="n">irf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">med</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">lo</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">hi</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">units</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="s2">"Months"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/f8d3df4a7cf05db3fe169b66e4cb113575ae8e0b20c04eadcf5b24c9b38ec8c4.png" src="../../_images/f8d3df4a7cf05db3fe169b66e4cb113575ae8e0b20c04eadcf5b24c9b38ec8c4.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Four panels in a row, titled <em>Real oil price</em>, <em>Industrial production</em>,
+<em>Consumer prices</em> and <em>Unemployment rate</em>, with the months 0 to 24 on the
+horizontal axis. Each panel has a dark line (the point estimate) over a light
+blue band (the 68% band) and, where zero lies inside the axis range, a dashed
+zero line.</p>
+<ul class="simple">
+<li><p><strong>Real oil price:</strong> starts at 10, peaks at about 11.8 in month 3, drops to
+about 7.4 in month 9 and ends near 8.</p></li>
+<li><p><strong>Industrial production:</strong> rises to about 0.25 in month 5, crosses zero
+around month 12 and ends near -0.15. From about month 7 the band includes
+zero, so the later fall is not clearly different from zero.</p></li>
+<li><p><strong>Consumer prices:</strong> jump from 0.13 to about 0.34 by month 3 and stay
+between 0.26 and 0.34. The band stays above about 0.18, well clear of zero.</p></li>
+<li><p><strong>Unemployment rate:</strong> dips to about -0.03 in month 6, then rises to 0.07 at
+month 24. Its axis is in hundredths of a percentage point and the band
+includes zero in most months.</p></li>
+</ul>
+<p>In a paper the script ends with the export, which writes a 300 dpi PNG (or a
+PDF, by suffix) cropped to the content. <em>dpi</em> (dots per inch) is the
+resolution; 300 is the usual minimum for print. This is not run here, because
+it would write a file to your disk:</p>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="n">hs</span><span class="o">.</span><span class="n">outdir</span><span class="p">(</span><span class="s2">"figures"</span><span class="p">)</span>  <span class="c1"># once per script</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="s2">"irf_oil_baseline"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-7-compare-specifications">
+<h2><span class="section-number">12.8. </span>Step 7: Compare specifications<a class="headerlink" href="#step-7-compare-specifications" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We overlay two alternative versions of the model on the
+baseline: one with 6 lags instead of 12, and one estimated on 2000 to 2019
+only.</p>
+<p><strong>Why.</strong> A <em>robustness</em> figure shows that the result does not depend on one
+modelling choice. Draw the baseline line, then the band, then the
+alternatives, then call <code class="docutils literal notranslate"><span class="pre">hs.finish</span></code> for the labels and the zero line. The
+legend goes in one panel only.</p>
+<p><code class="docutils literal notranslate"><span class="pre">point_irf</span></code> repeats Step 3 for a different model: re-estimate, compute the
+responses, cumulate the same variables, and rescale to a 10% impact.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">point_irf</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">lags</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Point responses to a 10% oil shock, cumulated like the baseline."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">VAR</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">lags</span><span class="p">)</span><span class="o">.</span><span class="n">irf</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cumulate</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">orth_cum_effects</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="o">.</span><span class="n">orth_irfs</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">p</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<span class="n">alternatives</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"6 lags"</span><span class="p">:</span> <span class="n">point_irf</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="s2">"2000-2019"</span><span class="p">:</span> <span class="n">point_irf</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2000"</span><span class="p">:],</span> <span class="mi">12</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>
+    <span class="n">h1</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">med</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># black solid</span>
+    <span class="n">hs</span><span class="o">.</span><span class="n">band</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">lo</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">hi</span><span class="p">[:,</span> <span class="n">k</span><span class="p">])</span>  <span class="c1"># the baseline band</span>
+    <span class="n">h2</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">alternatives</span><span class="p">[</span><span class="s2">"6 lags"</span><span class="p">][:,</span> <span class="n">k</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># orange dashed</span>
+    <span class="n">h3</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">alternatives</span><span class="p">[</span><span class="s2">"2000-2019"</span><span class="p">][:,</span> <span class="n">k</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># green dash-dot</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">H</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">hs</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">units</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="s2">"Months"</span><span class="p">)</span>  <span class="c1"># labels and zero line</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">h1</span><span class="p">,</span> <span class="n">h2</span><span class="p">,</span> <span class="n">h3</span><span class="p">],</span> <span class="p">[</span><span class="s2">"Baseline"</span><span class="p">,</span> <span class="s2">"6 lags"</span><span class="p">,</span> <span class="s2">"2000-2019"</span><span class="p">],</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x1d2360317c0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/e67b811ae9150962310e9b67abebb4dac3bc14ff028033c7514a7ed8b3205b74.png" src="../../_images/e67b811ae9150962310e9b67abebb4dac3bc14ff028033c7514a7ed8b3205b74.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The same four panels, now with three lines in different styles: the baseline
+in solid black (with its band), the 6-lag model in orange dashes and the
+2000-2019 sample in green dash-dot. The legend is in the first panel. In the
+first months the three lines agree. They differ later:</p>
+<ul class="simple">
+<li><p>in the unemployment panel, the green line leaves the baseline band in the
+second year and ends near 0.14, twice the baseline (0.07), while the orange
+line stays close to 0.01;</p></li>
+<li><p>in the industrial production panel, the baseline falls below zero after about
+month 12 and the orange line stays positive (about 0.06 at month 24);</p></li>
+<li><p>in the consumer price panel, the green line peaks above the band, at about
+0.43 around month 3.</p></li>
+</ul>
+<p>The responses of the oil price and of consumer prices keep the same shape and
+sign in all three specifications. Industrial production and unemployment,
+whose responses are small, are the least stable.</p>
+</section>
+<section id="step-8-draw-a-series-with-shaded-episodes-and-an-event">
+<h2><span class="section-number">12.9. </span>Step 8: Draw a series with shaded episodes and an event<a class="headerlink" href="#step-8-draw-a-series-with-shaded-episodes-and-an-event" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We draw the real oil price since 1990 with the NBER recessions
+shaded and the 2008 peak labelled.</p>
+<p><strong>Why.</strong> One observed series is drawn in the MATLAB blue (<code class="docutils literal notranslate"><span class="pre">hs.line(...,</span> <span class="pre">&quot;data&quot;)</span></code>).
+<code class="docutils literal notranslate"><span class="pre">hs.shade</span></code> adds grey episodes behind the data and <code class="docutils literal notranslate"><span class="pre">hs.event</span></code> labels a point.
+The recessions come from the NBER chronology (<code class="docutils literal notranslate"><span class="pre">USRECQ</span></code>, a quarterly 0/1 dummy,
+see chapter 11): each run of ones becomes one band, from the start of its first
+quarter to the end of its last.</p>
+<p>Here the oil price is shown in dollars of 2024: Brent divided by the CPI and
+multiplied by the 2024 average of the CPI.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">real_oil</span> <span class="o">=</span> <span class="p">(</span><span class="n">oil</span> <span class="o">/</span> <span class="n">cpi</span> <span class="o">*</span> <span class="n">cpi</span><span class="p">[</span><span class="s2">"2024"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1990"</span><span class="p">:]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># USD of 2024</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"USRECQ"</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"1990"</span><span class="p">:]</span>  <span class="c1"># NBER recession dummy</span>
+<span class="c1"># Start and end quarter of each run of ones (chapter 11).</span>
+<span class="n">starts</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">rec</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="n">ends</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">index</span><span class="p">[(</span><span class="n">rec</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">380</span><span class="p">)</span>  <span class="c1"># one panel, 380 pixels high</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">real_oil</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">real_oil</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="s2">"data"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">):</span>
+    <span class="n">shade</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">end_time</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Recession"</span><span class="p">)</span>  <span class="c1"># one band each</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">real_oil</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">real_oil</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="n">peak</span> <span class="o">=</span> <span class="n">real_oil</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2008"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>  <span class="c1"># the highest month of 2008</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">event</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">peak</span><span class="p">,</span> <span class="n">real_oil</span><span class="p">[</span><span class="n">peak</span><span class="p">],</span> <span class="s2">"2008 peak"</span><span class="p">)</span>  <span class="c1"># label that point</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"Real oil price"</span><span class="p">,</span> <span class="s2">"USD/bbl, 2024 </span><span class="se">\\</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">[</span><span class="n">shade</span><span class="p">],</span> <span class="p">[</span><span class="s2">"NBER recession"</span><span class="p">],</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">),</span> <span class="s2">"recessions;"</span><span class="p">,</span> <span class="n">peak</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%B %Y"</span><span class="p">),</span> <span class="n">real_oil</span><span class="p">[</span><span class="n">peak</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4 recessions; June 2008 191.0
+</pre></div>
+</div>
+<img alt="../../_images/f6f3f6a12e8d0924ae5109bd9f238c954d9103e9a55dcad012e0745273beaccc.png" src="../../_images/f6f3f6a12e8d0924ae5109bd9f238c954d9103e9a55dcad012e0745273beaccc.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The last line prints <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">recessions;</span> <span class="pre">June</span> <span class="pre">2008</span> <span class="pre">191.0</span></code>: the chronology has four
+recessions since 1990, and the highest real oil price of 2008 was reached in
+June, at 191 dollars of 2024 per barrel. The chart shows one blue line, the
+real oil price from January 1990 to mid-2026, with four grey bands behind it
+(1990-91, 2001, 2007-09 and 2020) that the legend in the top left calls
+<em>NBER recession</em>. A black dot labelled <em>2008 peak</em> marks June 2008, the
+highest point of the whole series. The price stays between about 20 and 50
+dollars through the 1990s (apart from a spike to about 85 in 1990), has a second
+high of about 170 in 2011-12, falls to about 22 in the 2020 recession and is
+around 105 at the end.</p>
+</section>
+<section id="step-9-compute-a-historical-decomposition">
+<h2><span class="section-number">12.10. </span>Step 9: Compute a historical decomposition<a class="headerlink" href="#step-9-compute-a-historical-decomposition" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We split each variable, month by month, into the contribution
+of each of the four shocks plus a deterministic part.</p>
+<p><strong>Why.</strong> Impulse responses show what <em>would</em> follow one shock. A <em>historical
+decomposition</em> shows what the shocks of each month <em>did</em>: how much of the rise
+of unemployment in 2009, say, came from oil shocks and how much from the
+others. The deterministic part is the constant and the effect of the starting
+values, which the shocks do not explain.</p>
+<p>The recipe, in symbols. Write <span class="math notranslate nohighlight">\(\mathbf{u}_t\)</span> for the vector of the four
+residuals of month <span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\mathbf{P}\)</span> for the Cholesky factor of their
+covariance matrix and <span class="math notranslate nohighlight">\(\boldsymbol{\Theta}_j\)</span> for the matrix of orthogonalized
+moving-average coefficients at lag <span class="math notranslate nohighlight">\(j\)</span> (the response after <span class="math notranslate nohighlight">\(j\)</span> months). The
+structural shocks are <span class="math notranslate nohighlight">\(\boldsymbol{\varepsilon}_t = \mathbf{P}^{-1}\mathbf{u}_t\)</span>,
+and shock <span class="math notranslate nohighlight">\(k\)</span> contributes
+<span class="math notranslate nohighlight">\(\sum_{j=0}^{t}\theta_{j,ik}\,\varepsilon_{t-j,k}\)</span> to variable <span class="math notranslate nohighlight">\(i\)</span> at month
+<span class="math notranslate nohighlight">\(t\)</span>, where <span class="math notranslate nohighlight">\(\theta_{j,ik}\)</span> is the element of <span class="math notranslate nohighlight">\(\boldsymbol{\Theta}_j\)</span> in row <span class="math notranslate nohighlight">\(i\)</span>
+and column <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<p>The code computes the shocks first (<code class="docutils literal notranslate"><span class="pre">eps</span></code>) and the coefficients (<code class="docutils literal notranslate"><span class="pre">theta</span></code>), then
+fills a three-dimensional array <code class="docutils literal notranslate"><span class="pre">contrib</span></code> indexed by month, variable and
+shock.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eps</span> <span class="o">=</span> <span class="n">var</span><span class="o">.</span><span class="n">resid</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">sigma_u</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>  <span class="c1"># shocks</span>
+<span class="n">T</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">eps</span><span class="o">.</span><span class="n">shape</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">var</span><span class="o">.</span><span class="n">orth_ma_rep</span><span class="p">(</span><span class="n">maxn</span><span class="o">=</span><span class="n">T</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># (T, n, n)</span>
+<span class="n">contrib</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">T</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>  <span class="c1"># time, variable, shock</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
+    <span class="c1"># sum over j of theta_j * (shock at month t - j)</span>
+    <span class="n">contrib</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"jik,jk-&gt;ik"</span><span class="p">,</span> <span class="n">theta</span><span class="p">[:</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">eps</span><span class="p">[</span><span class="n">t</span><span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">dates</span> <span class="o">=</span> <span class="n">var</span><span class="o">.</span><span class="n">resid</span><span class="o">.</span><span class="n">index</span>
+<span class="n">actual</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">dates</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">deterministic</span> <span class="o">=</span> <span class="n">actual</span> <span class="o">-</span> <span class="n">contrib</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># what the shocks do not explain</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"adds up:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">deterministic</span> <span class="o">+</span> <span class="n">contrib</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">actual</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">contrib</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">dates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>adds up: True
+(348, 4, 4) 1991-01 to 2019-12
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">adds</span> <span class="pre">up:</span> <span class="pre">True</span></code>. The deterministic part is defined above as what the shocks
+leave unexplained, so this line only confirms that the arrays fit together.
+The second line says that <code class="docutils literal notranslate"><span class="pre">contrib</span></code> has shape <code class="docutils literal notranslate"><span class="pre">(348,</span> <span class="pre">4,</span> <span class="pre">4)</span></code>: 348 months
+(January 1991 to December 2019), 4 variables and 4 shocks.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.svar import historical_decomposition
+
+contributions, deterministic = historical_decomposition(var)
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-10-draw-the-decomposition-as-stacked-bars">
+<h2><span class="section-number">12.11. </span>Step 10: Draw the decomposition as stacked bars<a class="headerlink" href="#step-10-draw-the-decomposition-as-stacked-bars" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We draw the contribution of the four shocks to the unemployment
+rate from 2007 to 2011, one stacked bar per month, with the total as a line.</p>
+<p><strong>Why.</strong> Stacked bars show at once how the shocks add up. Positive
+contributions stack up from zero and negative ones down, and the line is their
+sum: the total movement of unemployment (the actual rate minus the
+deterministic part) that the shocks explain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">contrib[window,</span> <span class="pre">3,</span> <span class="pre">:]</span></code> selects the months of the window, variable 3 (the
+unemployment rate) and all four shocks.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">window</span> <span class="o">=</span> <span class="p">(</span><span class="n">dates</span> <span class="o">&gt;=</span> <span class="s2">"2007-01-01"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">dates</span> <span class="o">&lt;=</span> <span class="s2">"2011-12-01"</span><span class="p">)</span>  <span class="c1"># True for 2007-2011</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">dates</span><span class="p">[</span><span class="n">window</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">contrib</span><span class="p">[</span><span class="n">window</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">:]</span>  <span class="c1"># unemployment, all shocks</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># sum over the four shocks</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">460</span><span class="p">)</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">bars</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>  <span class="c1"># one stack per month</span>
+<span class="n">h_total</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># the total as a black line</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">),</span> <span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">))</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"Unemployment rate"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">)</span>
+<span class="n">hs</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="p">[</span><span class="o">*</span><span class="n">bars</span><span class="p">,</span> <span class="n">h_total</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"Oil"</span><span class="p">,</span> <span class="s2">"Industrial production"</span><span class="p">,</span> <span class="s2">"Prices"</span><span class="p">,</span> <span class="s2">"Unemployment"</span><span class="p">,</span> <span class="s2">"Total"</span><span class="p">],</span>
+    <span class="n">outside</span><span class="o">=</span><span class="s2">"south"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x1d235fd2300&gt;
+</pre></div>
+</div>
+<img alt="../../_images/d99f10952d200a5dd9db3b93e1f166bdcf18b784e6933aef1caa92e8875a881a.png" src="../../_images/d99f10952d200a5dd9db3b93e1f166bdcf18b784e6933aef1caa92e8875a881a.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> Monthly stacked bars from January 2007 to December 2011, in pp (percentage
+points) on the vertical axis, and a black line for the total. Blue is the oil
+shock, orange the industrial production shock, yellow the price shock and
+grey the unemployment shock. The total is slightly negative before the
+recession (about -0.8 in 2007), rises steeply through 2008 and 2009, peaks at
+about 4.7 in October 2009 and falls back to about 3.2 by the end of 2011. The
+orange block (industrial production shocks) is negative until mid-2008 and
+then becomes the largest part, about 2.5 in 2010. The grey block adds the
+rest. The blue block is thin throughout, between 0.3 and 0.6 points.</p>
+<p>The numbers behind the bars: the change in each shock’s contribution between
+December 2007, the month before the recession began, and October 2009, when
+unemployment peaked at 10.0%.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">contrib_u</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">contrib</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">:],</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Oil"</span><span class="p">,</span> <span class="s2">"Industrial production"</span><span class="p">,</span> <span class="s2">"Prices"</span><span class="p">,</span> <span class="s2">"Unemployment"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">rise</span> <span class="o">=</span> <span class="n">contrib_u</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2009-10-01"</span><span class="p">]</span> <span class="o">-</span> <span class="n">contrib_u</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2007-12-01"</span><span class="p">]</span>
+<span class="n">rise</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rise</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># the four shocks together</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rise</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Oil                      0.16
+Industrial production    3.21
+Prices                   0.14
+Unemployment             1.50
+Total                    5.01
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Between December 2007 and October 2009 the total contribution of the
+shocks to unemployment rose by 5.01 points, which matches the actual rise of
+the rate (from 5.0% to 10.0%). Of these, 3.21 points come from industrial
+production shocks, 1.50 from unemployment’s own shocks, 0.16 from oil shocks
+and 0.14 from price shocks.</p>
+<p>So the model attributes most of the rise in unemployment to industrial
+production shocks and to unemployment’s own shocks. Oil shocks hold a steady
+contribution of 0.3 to 0.6 points in the chart, but most of it was there
+before the recession, so they add only 0.16 points to the rise. This agrees
+with the small impulse responses of Step 5.</p>
+</section>
+<section id="step-11-draw-the-same-figure-without-housestyle">
+<h2><span class="section-number">12.12. </span>Step 11: Draw the same figure without <code class="docutils literal notranslate"><span class="pre">housestyle</span></code><a class="headerlink" href="#step-11-draw-the-same-figure-without-housestyle" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We look at the plain matplotlib version of the first panel.</p>
+<p><strong>Why.</strong> If you prefer not to depend on another package, the essentials take a
+few lines of matplotlib. This code is shown, not run, because it saves a file:
+<code class="docutils literal notranslate"><span class="pre">rcParams</span></code> are matplotlib’s global settings, and <code class="docutils literal notranslate"><span class="pre">fill_between</span></code> draws the band.</p>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span>
+        <span class="s2">"xtick.direction"</span><span class="p">:</span> <span class="s2">"in"</span><span class="p">,</span>
+        <span class="s2">"ytick.direction"</span><span class="p">:</span> <span class="s2">"in"</span><span class="p">,</span>
+        <span class="s2">"xtick.top"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"ytick.right"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
+        <span class="s2">"mathtext.fontset"</span><span class="p">:</span> <span class="s2">"cm"</span><span class="p">,</span>
+        <span class="s2">"savefig.dpi"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">med</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">lo</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">hi</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"irf.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The result has the same ingredients as the first panel of Step 6: a thick
+black line, a translucent blue band, a dashed zero line, a grid, ticks on all
+four sides and a 300 dpi export.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">12.13. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Cumulate the right variables.</strong> Responses of variables in differences
+are cumulated to get levels; cumulating a variable already in levels (the
+unemployment rate) produces nonsense. In Step 3 this is the job of the
+<code class="docutils literal notranslate"><span class="pre">cumulate</span></code> array.</p></li>
+<li><p><strong>State the shock size and the band.</strong> “68% bands, shock normalized to a
+10% oil price increase” belongs in the caption.</p></li>
+<li><p><strong>Same axes across a comparison</strong>, different axes across variables:
+comparing specifications needs identical y-limits within a panel, not
+across panels.</p></li>
+<li><p><strong>Bands are about the estimate, not the identification.</strong> A tight band
+around a recursive SVAR says nothing about whether the ordering is right.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2><span class="section-number">12.14. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Point estimate <strong>black</strong>, band <strong>translucent blue over it</strong>, dashed zero
+line only when zero is in range.</p></li>
+<li><p>Tell series apart by <strong>line style as well as color</strong> (solid, dashed,
+dash-dot): figures must survive grey print and colorblind readers.
+More than four series: use small multiples.</p></li>
+<li><p><strong>No overall title</strong>: the LaTeX caption explains the figure. Panel
+titles are short, plain and without units; every panel has a y label
+with units.</p></li>
+<li><p>One legend per figure. Export at <strong>300 dpi</strong>, cropped to the content.</p></li>
+<li><p>Keep the computation and the drawing apart: write the plotted arrays to
+a tidy CSV, then draw from it with one script per figure.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">12.15. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Redraw the impulse-response grid with 90% bands (<code class="docutils literal notranslate"><span class="pre">signif=0.10</span></code>) and write the plotted arrays (horizon, variable, median, lower, upper) to a tidy CSV before drawing from it. What must the caption now say? <em>(Steps 4 and 6. Hint: change <code class="docutils literal notranslate"><span class="pre">signif</span></code> in both <code class="docutils literal notranslate"><span class="pre">errband_mc</span></code> calls; build the table with <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code> and <code class="docutils literal notranslate"><span class="pre">to_csv</span></code>, with one row per horizon and variable.)</em></p></li>
+<li><p>Re-estimate the SVAR with the real oil price ordered last instead of first. How do the impact responses of CPI and industrial production change, and why can the bands not tell you which ordering is right? <em>(Steps 2 and 3. Hint: reorder the columns of <code class="docutils literal notranslate"><span class="pre">data</span></code> with <code class="docutils literal notranslate"><span class="pre">data[[&quot;ip&quot;,</span> <span class="pre">&quot;cpi&quot;,</span> <span class="pre">&quot;u&quot;,</span> <span class="pre">&quot;oil&quot;]]</span></code>; the oil shock is then shock number 3, not 0.)</em></p></li>
+<li><p>Add a third alternative (the 1990–2007 sample, which excludes the Great Recession) to the specification-comparison figure. Following the chapter’s rules on line styles and number of series, is one panel per variable still readable? <em>(Step 7. Hint: add <code class="docutils literal notranslate"><span class="pre">&quot;1990-2007&quot;:</span> <span class="pre">point_irf(data.loc[:&quot;2007&quot;],</span> <span class="pre">12)</span></code> and a fourth line style, <code class="docutils literal notranslate"><span class="pre">hs.line(...,</span> <span class="pre">4)</span></code>.)</em></p></li>
+<li><p>Extend the sample to 1990–2024 and compute the historical decomposition of CPI inflation, cumulated to the price level, for 2021–2023. How much of the inflation surge does the model assign to oil shocks, and how does including 2020 affect the estimates you would report? <em>(Steps 1 and 9. Hint: change <code class="docutils literal notranslate"><span class="pre">.loc[&quot;1990&quot;:&quot;2019&quot;]</span></code> in Step 1; for the price level, take <code class="docutils literal notranslate"><span class="pre">cumsum()</span></code> of the contributions to variable 2, <code class="docutils literal notranslate"><span class="pre">contrib[:,</span> <span class="pre">2,</span> <span class="pre">:]</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/11"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../10/crisis-dummies.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">11. </span>Crisis dummies and recession bands: Portugal</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../13/tax-revenue.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>Case study: Portuguese tax revenue</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">12.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-prepare-four-monthly-series">12.2. Step 1: Prepare four monthly series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-estimate-the-model">12.3. Step 2: Estimate the model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-compute-the-response-to-an-oil-price-shock">12.4. Step 3: Compute the response to an oil price shock</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-compute-a-band-of-uncertainty">12.5. Step 4: Compute a band of uncertainty</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-read-the-responses-as-numbers">12.6. Step 5: Read the responses as numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-draw-the-responses-in-a-grid">12.7. Step 6: Draw the responses in a grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-compare-specifications">12.8. Step 7: Compare specifications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-draw-a-series-with-shaded-episodes-and-an-event">12.9. Step 8: Draw a series with shaded episodes and an event</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-compute-a-historical-decomposition">12.10. Step 9: Compute a historical decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-draw-the-decomposition-as-stacked-bars">12.11. Step 10: Draw the decomposition as stacked bars</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-draw-the-same-figure-without-housestyle">12.12. Step 11: Draw the same figure without <code class="docutils literal notranslate"><span class="pre">housestyle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">12.13. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">12.14. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">12.15. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

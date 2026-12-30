@@ -1,0 +1,1416 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Interpolation and temporal disaggregation &#8212; Economic Time Series in Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04/interpolation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="6. Seasonal adjustment" href="../05/seasonal-adjustment.html" />
+    <link rel="prev" title="4. Temporal aggregation: from high to low frequency" href="../03/aggregation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00/intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Economic Time Series in Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../12/data-extraction-reproducibility.html">1. Data extraction and reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01/dates-frequencies.html">2. Dates, periods and frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02/transformations.html">3. Transformations: logs, growth rates, indices, deflators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03/aggregation.html">4. Temporal aggregation: from high to low frequency</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">5. Interpolation and temporal disaggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05/seasonal-adjustment.html">6. Seasonal adjustment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06/detrending.html">7. Detrending and filtering: trend and cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07/rolling-smoothing.html">8. Rolling windows, smoothing, lags and leads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08/business-cycles.html">9. Business cycles: turning points and stylized facts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09/diagnostics.html">10. Diagnostics: stationarity, autocorrelation, outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10/crisis-dummies.html">11. Crisis dummies and recession bands: Portugal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11/paper-figures.html">12. Paper-quality figures: impulse responses and decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13/tax-revenue.html">13. Case study: Portuguese tax revenue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14/portugal-gdp-cycle.html">14. Case study: the Portuguese GDP cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15/industrial-production.html">15. Case study: Portuguese industrial production</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00/toolkit.html">The <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/cheatsheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/knowledge_test.html">Knowledge test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00/resources.html">Resources</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/04/interpolation.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/hmorao95/econ-time-series-manual/issues/new?title=Issue%20on%20page%20%2Fnotebooks/04/interpolation.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/04/interpolation.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Interpolation and temporal disaggregation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">5.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">5.2. Step 1: Load the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fill-short-gaps-in-a-daily-price">5.3. Step 2: Fill short gaps in a daily price</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-fill-a-long-gap-with-a-kalman-smoother">5.4. Step 3: Fill a long gap with a Kalman smoother</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-see-why-plain-interpolation-fails-when-the-result-must-add-up">5.5. Step 4: See why plain interpolation fails when the result must add up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-build-a-monthly-series-that-adds-up-with-denton">5.6. Step 5: Build a monthly series that adds up, with Denton</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-let-an-indicator-shape-the-months-and-extrapolate">5.7. Step 6: Let an indicator shape the months, and extrapolate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-estimate-with-regressions-chow-lin-and-fernandez">5.8. Step 7: Estimate with regressions: Chow-Lin and Fernández</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-test-the-methods-on-the-quarter-we-held-out">5.9. Step 8: Test the methods on the quarter we held out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-plot-the-monthly-paths">5.10. Step 9: Plot the monthly paths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-method-to-use">5.11. Which method to use</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">5.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.14. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="interpolation-and-temporal-disaggregation">
+<h1><span class="section-number">5. </span>Interpolation and temporal disaggregation<a class="headerlink" href="#interpolation-and-temporal-disaggregation" title="Link to this heading">#</a></h1>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup: install the toolkit when running on Google Colab, and a plotting style</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install -q "econts[book] @ git+https://github.com/hmorao95/econ-time-series-manual"
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Two different problems share the word “interpolation”, and this chapter treats
+both:</p>
+<ol class="arabic simple">
+<li><p><strong>Filling gaps</strong> in a series observed at its own frequency: a missing month,
+or the days when a market is closed. <em>Interpolation</em> means estimating a
+missing value from the values around it.</p></li>
+<li><p><strong>Temporal disaggregation</strong>: building a monthly series from a quarterly one
+(or a quarterly series from an annual one) so that the high-frequency series
+<strong>adds up</strong> to the low-frequency one. It is the reverse of chapter 4.</p></li>
+</ol>
+<p>You will work through nine steps:</p>
+<ol class="arabic simple">
+<li><p>load three series: a daily price, a monthly index and a quarterly GDP;</p></li>
+<li><p>fill short gaps in the daily oil price, with four simple methods;</p></li>
+<li><p>fill a long gap in a monthly series with a Kalman smoother;</p></li>
+<li><p>see why plain interpolation is wrong when the result must add up;</p></li>
+<li><p>build a monthly GDP that adds up, with the Denton method;</p></li>
+<li><p>let an indicator shape the months, and extrapolate beyond the last quarter;</p></li>
+<li><p>estimate the same with regressions (Chow-Lin and Fernández);</p></li>
+<li><p>test the methods on a quarter that we hold out;</p></li>
+<li><p>plot the monthly paths.</p></li>
+</ol>
+<section id="before-you-start">
+<h2><span class="section-number">5.1. </span>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p><strong>What you need.</strong> Chapter 4 (aggregation), because disaggregation is the
+reverse operation and the pitfalls list refers to its <code class="docutils literal notranslate"><span class="pre">sum</span></code> and <code class="docutils literal notranslate"><span class="pre">mean</span></code> rules.
+The chapter runs offline on the data bundled with the toolkit, so you need no
+account, key or internet connection.</p>
+<p><strong>How to run it.</strong> Click a cell and press <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code> to run it. Run the
+cells in order, from the top: a cell uses the variables created by the cells
+above it, and Steps 6 to 9 reuse the functions defined in Steps 5 and 7. For
+installation and the errors that every notebook can give, see chapter 1.</p>
+<p><strong>If something goes wrong.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NameError:</span> <span class="pre">name</span> <span class="pre">'denton'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">defined</span></code> (or <code class="docutils literal notranslate"><span class="pre">gdp_q</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, <code class="docutils literal notranslate"><span class="pre">agg_matrix</span></code>): you
+skipped a cell. Run the cells above it again, in order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">negative</span> <span class="pre">dimensions</span> <span class="pre">are</span> <span class="pre">not</span> <span class="pre">allowed</span></code> in <code class="docutils literal notranslate"><span class="pre">denton</span></code>: the monthly
+indicator is too short. It must start on the first day of the first quarter
+of <code class="docutils literal notranslate"><span class="pre">Y</span></code> (for example 2010-01-01, if <code class="docutils literal notranslate"><span class="pre">Y</span></code> starts in 2010Q1) and run to the end of
+its last quarter at least. Compare <code class="docutils literal notranslate"><span class="pre">Y.index[0]</span></code> with <code class="docutils literal notranslate"><span class="pre">indicator.index[0]</span></code>.</p></li>
+<li><p>A disaggregated series that is all <code class="docutils literal notranslate"><span class="pre">NaN</span></code>: the indicator has a missing month.
+Fill or remove the gap in the indicator first (Step 2).</p></li>
+<li><p>Numbers that “do not add up” in your own data: first check whether you
+aggregated with <code class="docutils literal notranslate"><span class="pre">mean</span></code> or with <code class="docutils literal notranslate"><span class="pre">sum</span></code>. They must match the series (chapter 4).
+The checks in this chapter are made with <code class="docutils literal notranslate"><span class="pre">mean</span></code>, because GDP here is quoted
+at an annual rate.</p></li>
+</ul>
+</section>
+<section id="step-1-load-the-data">
+<h2><span class="section-number">5.2. </span>Step 1: Load the data<a class="headerlink" href="#step-1-load-the-data" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We load three series that are stored with the toolkit and print
+when each one starts and ends.</p>
+<p><strong>Why.</strong> Each series stands for one of the problems of the chapter. <code class="docutils literal notranslate"><span class="pre">brent</span></code> is
+the <strong>daily</strong> price of Brent crude oil. It has a few missing days, which we
+fill in Step 2. <code class="docutils literal notranslate"><span class="pre">ip</span></code> is the <strong>monthly</strong> index of US industrial production, a
+measure of factory output, with 2017 equal to 100. We use it for the long gap
+of Step 3 and later as an <em>indicator</em>, a monthly series that moves with what we
+want to estimate. <code class="docutils literal notranslate"><span class="pre">gdp</span></code> is US real GDP, <strong>quarterly</strong>, in billions of dollars
+at an annual rate (see chapter 4 for what that means). In Steps 4 to 9 we build
+a monthly GDP from it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">econts</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+
+<span class="n">brent</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"DCOILBRENTEU"</span><span class="p">)</span>
+<span class="n">ip</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"INDPRO"</span><span class="p">)</span>
+<span class="n">gdp</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"GDPC1"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># For each series: first date, last date, number of observations, missing values.</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"brent"</span><span class="p">,</span> <span class="n">brent</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ip"</span><span class="p">,</span> <span class="n">ip</span><span class="p">),</span> <span class="p">(</span><span class="s2">"gdp"</span><span class="p">,</span> <span class="n">gdp</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"missing: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>brent  1987-05-20  2026-11-03   10295  missing: 1173
+ip     1919-01-01  2026-09-01    1293  missing: 0
+gdp    1947-01-01  2026-07-01     319  missing: 0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Three lines. Brent is daily from 20 May 1987 to 3
+November 2026, 10,295 rows of which 1,173 are missing (market holidays have a
+row but no price). Industrial production is monthly from January 1919 to
+September 2026 with no gaps. GDP is quarterly from 1947 to the third quarter of
+2026 (the date 2026-07-01) with no gaps.</p>
+</section>
+<section id="step-2-fill-short-gaps-in-a-daily-price">
+<h2><span class="section-number">5.3. </span>Step 2: Fill short gaps in a daily price<a class="headerlink" href="#step-2-fill-short-gaps-in-a-daily-price" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take two weeks of the Brent price around Christmas 2024,
+which contain three days without a price, and fill them with four methods side
+by side.</p>
+<p><strong>Why.</strong> The market is closed on 25 December and 1 January, and 26 December
+is a holiday in the United Kingdom, so those rows are empty (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>). Each
+method guesses the missing price from its neighbours:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ffill</span></code> (<em>forward fill</em>) copies the last known price.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linear</span></code> draws a straight line between the known values before and after the
+gap, taking equal steps from row to row.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">time</span></code> is the same line, but the steps are proportional to the time that
+passed. It differs from <code class="docutils literal notranslate"><span class="pre">linear</span></code> only when the rows are unevenly spaced in
+time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pchip</span></code> draws a smooth curve through the known points that never overshoots
+them (it is <em>shape-preserving</em>, and it is a cubic polynomial in each piece).</p></li>
+</ul>
+<p>For prices, <code class="docutils literal notranslate"><span class="pre">ffill</span></code> is the market convention: the last traded price is the
+price. For flows and smooth economic series, interpolate.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">brent</span><span class="p">[</span><span class="s2">"2024-12-20"</span><span class="p">:</span><span class="s2">"2025-01-03"</span><span class="p">]</span>  <span class="c1"># two weeks, with three missing days</span>
+<span class="n">fills</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"raw"</span><span class="p">:</span> <span class="n">s</span><span class="p">,</span>
+        <span class="s2">"ffill"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">ffill</span><span class="p">(),</span>  <span class="c1"># last price carried forward</span>
+        <span class="s2">"linear"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(),</span>  <span class="c1"># equal steps per row</span>
+        <span class="s2">"time"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"time"</span><span class="p">),</span>  <span class="c1"># steps proportional to time</span>
+        <span class="s2">"pchip"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"pchip"</span><span class="p">),</span>  <span class="c1"># shape-preserving cubic</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fills</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              raw  ffill  linear   time  pchip
+date                                          
+2024-12-20  73.19  73.19   73.19  73.19  73.19
+2024-12-23  72.12  72.12   72.12  72.12  72.12
+2024-12-24  73.50  73.50   73.50  73.50  73.50
+2024-12-25    NaN  73.50   73.59  73.59  73.63
+2024-12-26    NaN  73.50   73.68  73.68  73.69
+2024-12-27  73.77  73.77   73.77  73.77  73.77
+2024-12-30  74.24  74.24   74.24  74.24  74.24
+2024-12-31  74.58  74.58   74.58  74.58  74.58
+2025-01-01    NaN  74.58   75.36  75.36  75.31
+2025-01-02  76.14  76.14   76.14  76.14  76.14
+2025-01-03  76.72  76.72   76.72  76.72  76.72
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table with the raw price and the four fills. The
+missing days are 25 December, 26 December and 1 January (<code class="docutils literal notranslate"><span class="pre">NaN</span></code> in the <code class="docutils literal notranslate"><span class="pre">raw</span></code>
+column). On 25 and 26 December, <code class="docutils literal notranslate"><span class="pre">ffill</span></code> repeats 73.50, the price of 24
+December. <code class="docutils literal notranslate"><span class="pre">linear</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code> give 73.59 and 73.68: the price moves in three equal
+steps of 0.09 from 73.50 on 24 December to 73.77 on 27 December. On 1 January they
+give 75.36, the midpoint between 74.58 and 76.14. The two columns are identical
+here, because the rows are evenly spaced around each gap. <code class="docutils literal notranslate"><span class="pre">pchip</span></code> is close
+to the line (73.63 and 73.69 instead of 73.59 and 73.68), and on 1 January it
+gives 75.31.</p>
+<p>Two options limit how far a fill reaches: <code class="docutils literal notranslate"><span class="pre">limit</span></code> caps how many consecutive
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code> are filled, and <code class="docutils literal notranslate"><span class="pre">limit_area=&quot;inside&quot;</span></code> refuses to extrapolate at the ends
+of the series. Here is each at work:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># limit=1 fills only the first of two consecutive missing days.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"linear"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(),</span> <span class="s2">"limit=1"</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)})</span>
+      <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2024-12-24"</span><span class="p">:</span><span class="s2">"2024-12-27"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># A series that ends with two missing days: by default they are filled by repeating</span>
+<span class="c1"># the last price; limit_area="inside" leaves them missing.</span>
+<span class="n">end</span> <span class="o">=</span> <span class="n">s</span><span class="p">[:</span><span class="s2">"2024-12-26"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"default"</span><span class="p">:</span> <span class="n">end</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(),</span>
+                    <span class="s2">"inside only"</span><span class="p">:</span> <span class="n">end</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">limit_area</span><span class="o">=</span><span class="s2">"inside"</span><span class="p">)})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            linear  limit=1
+date                       
+2024-12-24   73.50    73.50
+2024-12-25   73.59    73.59
+2024-12-26   73.68      NaN
+2024-12-27   73.77    73.77
+            default  inside only
+date                            
+2024-12-20    73.19        73.19
+2024-12-23    72.12        72.12
+2024-12-24    73.50        73.50
+2024-12-25    73.50          NaN
+2024-12-26    73.50          NaN
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> In the first table, <code class="docutils literal notranslate"><span class="pre">limit=1</span></code> fills 25 December
+(73.59) but leaves 26 December as <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. In the second, the series is cut
+so that it ends on 26 December. By default the two final days are filled with 73.50, a copy of the
+last known price, which is <em>extrapolation</em> (a guess outside the range of known
+data). With <code class="docutils literal notranslate"><span class="pre">limit_area=&quot;inside&quot;</span></code> they stay <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+<p>Other methods exist: <code class="docutils literal notranslate"><span class="pre">akima</span></code> is smooth without overshooting, like <code class="docutils literal notranslate"><span class="pre">pchip</span></code>,
+while a cubic <code class="docutils literal notranslate"><span class="pre">spline</span></code> can overshoot near sharp moves.</p>
+</section>
+<section id="step-3-fill-a-long-gap-with-a-kalman-smoother">
+<h2><span class="section-number">5.4. </span>Step 3: Fill a long gap with a Kalman smoother<a class="headerlink" href="#step-3-fill-a-long-gap-with-a-kalman-smoother" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We take log industrial production for 2010 to 2019, knock out
+eight months (March to October 2016), and fill the hole with a model. We then
+compare the filled values with the true ones, which we hid on purpose.</p>
+<p><strong>Why.</strong> Interpolation draws a line between two points. A <em>state-space model</em>
+does more: it describes the series as an unobserved <strong>state</strong> (here a level
+and a slope that both drift over time) that we only see with noise. The
+<em>Kalman filter</em> walks through the data one month at a time and updates its
+estimate of the state with each new observation. When an observation is
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code>, it skips the update. The <em>Kalman smoother</em> then goes back over the whole
+series and re-estimates the state at every date using the data from before
+<strong>and</strong> after it. In a gap, the smoothed state is the path the model finds most
+likely, and the smoother also gives its uncertainty. The model used here is a
+<em>local linear trend</em> for log industrial production.</p>
+<p>We multiply the log by 100, so that a difference of 1 is about one percent.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ip</span><span class="p">[</span><span class="s2">"2010"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">])</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span>  <span class="c1"># log of the index, times 100</span>
+<span class="n">y_gap</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">y_gap</span><span class="p">[</span><span class="s2">"2016-03"</span><span class="p">:</span><span class="s2">"2016-10"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>  <span class="c1"># knock out eight months</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"missing months:"</span><span class="p">,</span> <span class="n">y_gap</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>missing months: 8
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># A local linear trend: an unobserved level whose slope also drifts.</span>
+<span class="n">mod</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">tsa</span><span class="o">.</span><span class="n">UnobservedComponents</span><span class="p">(</span><span class="n">y_gap</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"local linear trend"</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">mod</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># estimate the model's variances from the data</span>
+<span class="c1"># The smoothed level at each date, and a 95% band (1.96 standard deviations).</span>
+<span class="n">smoothed</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">smoothed</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">band</span> <span class="o">=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">smoothed_cov</span><span class="p">)</span>
+
+<span class="c1"># Compare the filled values with the true ones, only inside the gap.</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="n">y_gap</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"RMSE in the gap: kalman"</span><span class="p">,</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">smoothed</span> <span class="o">-</span> <span class="n">y</span><span class="p">)[</span><span class="n">gap</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+    <span class="s2">"| linear"</span><span class="p">,</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">y_gap</span><span class="o">.</span><span class="n">interpolate</span><span class="p">()</span> <span class="o">-</span> <span class="n">y</span><span class="p">)[</span><span class="n">gap</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="c1"># How many of the eight true values lie inside the band.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"true values inside the band:"</span><span class="p">,</span> <span class="p">((</span><span class="n">y</span> <span class="o">&gt;=</span> <span class="n">smoothed</span> <span class="o">-</span> <span class="n">band</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="n">smoothed</span> <span class="o">+</span> <span class="n">band</span><span class="p">))[</span><span class="n">gap</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>RMSE in the gap: kalman 0.389 | linear 0.364
+true values inside the band: 8
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>RMSE</em> (root mean squared error) is the typical size of the error: square
+the errors, take their average, then the square root. The smaller the better.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2017"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true (hidden)"</span><span class="p">)</span>
+<span class="n">smoothed</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2017"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Kalman smoother"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+    <span class="n">y</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2017"</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">smoothed</span> <span class="o">-</span> <span class="n">band</span><span class="p">)[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2017"</span><span class="p">],</span>
+    <span class="p">(</span><span class="n">smoothed</span> <span class="o">+</span> <span class="n">band</span><span class="p">)[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2017"</span><span class="p">],</span>
+    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Filling an 8-month gap in log industrial production"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x17b529d34a0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/c6873377075372578539621ff011db5fb92ad56655968211e7f266791fa38d03.png" src="../../_images/c6873377075372578539621ff011db5fb92ad56655968211e7f266791fa38d03.png" />
+</div>
+</div>
+<p><strong>What you should see.</strong> The first cell prints <code class="docutils literal notranslate"><span class="pre">missing</span> <span class="pre">months:</span> <span class="pre">8</span></code>. The second
+cell prints the RMSE inside the gap: 0.389 for the Kalman smoother and
+0.364 for linear interpolation. The series is 100 times a log, so the errors are
+in percent: both methods miss the true values by about 0.4 percent on a typical
+month. The smoother is slightly <em>less</em> accurate than a straight line here. A
+trend model for one series can only draw a smooth path through a gap, because it
+knows nothing about what happened inside it. What it adds is the uncertainty:
+the second print says that all 8 true values lie inside the 95% band.</p>
+<p>The figure shows the true series (grey) and the smoothed one (blue) from 2015
+to 2017. Outside the gap, the blue line follows the grey one closely, and the
+shaded band is narrow (about 0.3 above and below). Inside the gap, March to
+October 2016, the blue line becomes a smooth curve that falls gently from 459.4
+to 458.9. It misses the sharp dip of spring 2016 (the true value is 458.8 in
+March, the smoother says 459.4) and the small rise of the summer. The band
+widens to about 1.2 above and below in July, and the grey line stays inside it.</p>
+<p>Accuracy improves when you add <strong>related series</strong>: a dynamic factor model or a
+regression with ARMA errors (<code class="docutils literal notranslate"><span class="pre">sm.tsa.SARIMAX(y,</span> <span class="pre">exog=X)</span></code>) uses the movements of
+other series during the gap.</p>
+</section>
+<section id="step-4-see-why-plain-interpolation-fails-when-the-result-must-add-up">
+<h2><span class="section-number">5.5. </span>Step 4: See why plain interpolation fails when the result must add up<a class="headerlink" href="#step-4-see-why-plain-interpolation-fails-when-the-result-must-add-up" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We turn five years of quarterly GDP into monthly values by
+linear interpolation, then average the months back into quarters and compare.</p>
+<p><strong>Why.</strong> <em>Temporal disaggregation</em> has a target: a monthly series <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>
+whose quarterly aggregate equals the published quarterly series <span class="math notranslate nohighlight">\(\mathbf{y}\)</span>.
+In symbols, <span class="math notranslate nohighlight">\(\mathbf{C}\mathbf{x} = \mathbf{y}\)</span>. The matrix <span class="math notranslate nohighlight">\(\mathbf{C}\)</span> is the
+<strong>aggregation matrix</strong>. It has one row per quarter, and a row takes the three
+months of its quarter: for a quarterly average each of the three entries is
+<span class="math notranslate nohighlight">\(\tfrac13\)</span>, for a sum each is 1, and all other entries are 0. (In the code,
+<span class="math notranslate nohighlight">\(\mathbf{y}\)</span> is called <code class="docutils literal notranslate"><span class="pre">Y</span></code> or <code class="docutils literal notranslate"><span class="pre">gdp_q</span></code>.)</p>
+<p>A natural first try is to interpolate: put the quarterly value on the first
+month of each quarter and draw straight lines between them. The months then do
+not average back to the published quarter:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gdp_q</span> <span class="o">=</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2015"</span><span class="p">:</span><span class="s2">"2019"</span><span class="p">]</span>  <span class="c1"># 20 quarters, 2015Q1 to 2019Q4</span>
+<span class="n">naive</span> <span class="o">=</span> <span class="n">gdp_q</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">interpolate</span><span class="p">()</span>  <span class="c1"># linear through quarter starts</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">naive</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># average the months back to quarters</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"published"</span><span class="p">:</span> <span class="n">gdp_q</span><span class="p">,</span> <span class="s2">"after interpolating"</span><span class="p">:</span> <span class="n">back</span><span class="p">})</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">back</span> <span class="o">/</span> <span class="n">gdp_q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>  <span class="c1"># does not add up</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            published  after interpolating
+date                                      
+2015-01-01    18666.6              18705.2
+2015-04-01    18782.2              18807.3
+2015-07-01    18857.4              18869.0
+0.003900006188636951
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> In the table, the first quarter of 2015 is published at
+18,666.6 billion dollars, but after interpolating and averaging back it is
+18,705.2, about 0.2 percent too high. The second and third quarters are also too
+high (18,807.3 against 18,782.2, and 18,869.0 against 18,857.4). The number
+below the table, 0.0039, is the largest relative error over the 20 quarters:
+0.39 percent.</p>
+<p>The reason is simple. Interpolation puts the published value on January and
+then moves a third and two thirds of the way towards the next quarter’s value in
+February and March. The three months average a third of the way up, not the
+published value. When the next quarter is higher, a quarter comes out too high, and GDP rises most of the time.
+The error is small, but it should be exactly zero: a disaggregated series that
+does not add up to the official figures cannot be used next to them.</p>
+</section>
+<section id="step-5-build-a-monthly-series-that-adds-up-with-denton">
+<h2><span class="section-number">5.6. </span>Step 5: Build a monthly series that adds up, with Denton<a class="headerlink" href="#step-5-build-a-monthly-series-that-adds-up-with-denton" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write two functions, one that builds the aggregation matrix
+<span class="math notranslate nohighlight">\(\mathbf{C}\)</span> and one that computes the Denton monthly series, and we use them on
+GDP with no indicator at all.</p>
+<p><strong>Why.</strong> The Denton method picks, among all monthly series that satisfy
+<span class="math notranslate nohighlight">\(\mathbf{C}\mathbf{x} = \mathbf{y}\)</span>, the smoothest one. “Smoothest” has a
+precise meaning. Given an <em>indicator</em> <span class="math notranslate nohighlight">\(i_t\)</span> (a monthly series that is related to
+the target), it keeps the <strong>ratio</strong> of the target to the indicator as constant
+as possible from month to month. The Denton-Cholette version solves</p>
+<div class="math notranslate nohighlight">
+\[\min_{\mathbf{x}} \sum_t \left(\frac{x_t}{i_t} - \frac{x_{t-1}}{i_{t-1}}\right)^2
+\quad \text{subject to} \quad \mathbf{C}\mathbf{x} = \mathbf{y} .\]</div>
+<p>With a constant indicator (all ones), the ratio is the series itself, so the
+answer is a smooth path that adds up. The problem is a quadratic one, so it has
+a closed-form solution: the code builds one matrix from the pieces of the
+problem and solves a single linear system.</p>
+<p>First the aggregation matrix. For two quarters (six months) averaged by three,
+it is a 2 by 6 table:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">agg_matrix</span><span class="p">(</span><span class="n">n_low</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_high</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""C such that C @ x aggregates consecutive blocks of m high-freq values."""</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n_low</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">)))</span>  <span class="c1"># a row of m ones for each quarter</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">C</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_low</span><span class="p">,</span> <span class="n">n_high</span> <span class="o">-</span> <span class="n">m</span> <span class="o">*</span> <span class="n">n_low</span><span class="p">))])</span>  <span class="c1"># months beyond</span>
+    <span class="k">return</span> <span class="n">C</span> <span class="o">/</span> <span class="n">m</span> <span class="k">if</span> <span class="n">how</span> <span class="o">==</span> <span class="s2">"mean"</span> <span class="k">else</span> <span class="n">C</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">agg_matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># 2 quarters, 6 months, mean</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[0.33 0.33 0.33 0.   0.   0.  ]
+ [0.   0.   0.   0.33 0.33 0.33]]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A table of two rows and six columns. Row 1 has 0.33 in
+the first three columns and 0 in the others, so it averages the first three
+months. Row 2 has 0.33 in the last three columns. Multiplying this table by a
+vector of six monthly values gives the two quarterly averages.</p>
+<p>Now the Denton function. <code class="docutils literal notranslate"><span class="pre">Y</span></code> is the quarterly series, <code class="docutils literal notranslate"><span class="pre">indicator</span></code> the monthly
+indicator, <code class="docutils literal notranslate"><span class="pre">m=3</span></code> the number of months in a quarter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">denton</span><span class="p">(</span>
+    <span class="n">Y</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">indicator</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Proportional Denton benchmarking of `indicator` to the low-frequency `Y`.</span>
+
+<span class="sd">    `indicator` must start in the first sub-period of `Y`'s first period. It may</span>
+<span class="sd">    run past `Y`'s last period; those months are extrapolated with the indicator.</span>
+<span class="sd">    """</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">indicator</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>  <span class="c1"># T months, n quarters</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">agg_matrix</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">how</span><span class="p">)</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># first-difference operator</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">C</span> <span class="o">*</span> <span class="n">i</span>  <span class="c1"># constraint in terms of r = x / i</span>
+    <span class="c1"># One linear system holds both the smoothness goal and the adding-up constraint.</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">block</span><span class="p">([[</span><span class="n">D</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">],</span> <span class="p">[</span><span class="n">A</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))]])</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">Y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)])</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)[:</span><span class="n">T</span><span class="p">]</span>  <span class="c1"># the smooth ratios</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">indicator</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">Y</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># back to x = r * i</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">months</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2015-01-01"</span><span class="p">,</span> <span class="s2">"2019-12-01"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"MS"</span><span class="p">)</span>
+<span class="c1"># A constant indicator: the result is the smoothest path that adds up.</span>
+<span class="n">smooth</span> <span class="o">=</span> <span class="n">denton</span><span class="p">(</span><span class="n">gdp_q</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">months</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">smooth</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">gdp_q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>  <span class="c1"># ~1e-15: adds up</span>
+<span class="c1"># The first six months next to the first two published quarters.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">smooth</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">:</span><span class="s2">"2015-06"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_q</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">:</span><span class="s2">"2015-04"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.5543122344752192e-15
+2015-01-01    18644.6
+2015-02-01    18661.1
+2015-03-01    18694.1
+2015-04-01    18743.6
+2015-05-01    18785.0
+2015-06-01    18818.2
+Freq: MS, Name: GDPC1, dtype: float64
+date
+2015-01-01    18666.6
+2015-04-01    18782.2
+Name: GDPC1, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The first print is 1.55e-15, which is zero up to
+rounding: the monthly series averages back to the published quarters exactly.
+Then the first six months. January to March 2015 are 18,644.6, 18,661.1 and
+18,694.1, and their average is 18,666.6, the published value of 2015Q1. April to
+June are 18,743.6, 18,785.0 and 18,818.2, which average to 18,782.2, the
+published 2015Q2. The path rises every month and has no jump between March and
+April, unlike the steps of the quarterly series. Note that the January value is
+below the quarter’s value: the series is rising, so the first month of a quarter
+sits below its average.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.disagg import denton
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-6-let-an-indicator-shape-the-months-and-extrapolate">
+<h2><span class="section-number">5.7. </span>Step 6: Let an indicator shape the months, and extrapolate<a class="headerlink" href="#step-6-let-an-indicator-shape-the-months-and-extrapolate" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We hold out the latest published quarter, benchmark monthly
+industrial production to GDP up to the quarter before, and let the method
+extend the monthly GDP over the three months we hid.</p>
+<p><strong>Why.</strong> With an indicator, the monthly GDP inherits the indicator’s monthly
+profile (up months and down months) and still adds up to the published
+quarters. When the indicator runs past the last published quarter, Denton also
+<strong>extrapolates</strong>: it continues the monthly GDP using the indicator alone. That
+is a <em>nowcast</em> (an estimate of a number that is not yet published) of the
+latest quarter. To see how good it is, we pretend that 2026Q3 is unpublished.
+It is, in fact, published, so we can check afterwards.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Y</span> <span class="o">=</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2010"</span><span class="p">:</span><span class="s2">"2026-04"</span><span class="p">]</span>  <span class="c1"># published GDP up to 2026Q2</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">gdp</span><span class="p">[</span><span class="s2">"2026-07-01"</span><span class="p">]</span>  <span class="c1"># held out: 2026Q3</span>
+<span class="n">gdp_m_denton</span> <span class="o">=</span> <span class="n">denton</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">ip</span><span class="p">[</span><span class="s2">"2010"</span><span class="p">:</span><span class="s2">"2026-09"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdp_m_denton</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># Jul-Sep 2026 are extrapolated</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2026-04-01    24411.0
+2026-05-01    24392.0
+2026-06-01    24421.0
+2026-07-01    24478.0
+2026-08-01    24494.0
+2026-09-01    24656.0
+Name: GDPC1, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> The last six months of the monthly series. April to
+June 2026 are 24,411, 24,392 and 24,421. They belong to a published quarter, and
+their average, 24,408, is the published 2026Q2 value. July to September 2026
+(24,478, 24,494 and 24,656) have no published quarter behind them: the method
+extended the path using the monthly movements of industrial production alone. Their
+average is 24,543, a nowcast of 2026Q3 that is above 2026Q2.</p>
+</section>
+<section id="step-7-estimate-with-regressions-chow-lin-and-fernandez">
+<h2><span class="section-number">5.8. </span>Step 7: Estimate with regressions: Chow-Lin and Fernández<a class="headerlink" href="#step-7-estimate-with-regressions-chow-lin-and-fernandez" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We write one function that does both Chow-Lin and Fernández
+disaggregation, run it with two indicators (industrial production and payroll
+employment), and check that the result adds up.</p>
+<p><strong>Why.</strong> Denton takes the indicator’s profile as given. Chow and Lin (1971)
+instead <em>estimate</em> how much the indicator matters. They assume the monthly
+target follows a regression on the indicators, <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{X}
+\boldsymbol{\beta} + \mathbf{u}\)</span>, where the <em>residual</em> <span class="math notranslate nohighlight">\(u_t\)</span> (what the
+regression leaves unexplained) follows an AR(1) process: <span class="math notranslate nohighlight">\(u_t = \rho u_{t-1} +
+\varepsilon_t\)</span>. That is, this month’s residual is a fraction <span class="math notranslate nohighlight">\(\rho\)</span> of last
+month’s plus a new shock <span class="math notranslate nohighlight">\(\varepsilon_t\)</span>. Only <span class="math notranslate nohighlight">\(\mathbf{y} = \mathbf{C}\mathbf{x}\)</span> is
+observed, so the method does three things:</p>
+<ol class="arabic simple">
+<li><p>it estimates <span class="math notranslate nohighlight">\(\boldsymbol{\beta}\)</span> by <em>generalised least squares</em> (GLS, a
+regression that weights observations according to the structure of the
+errors) on the quarterly version of the model;</p></li>
+<li><p>it estimates <span class="math notranslate nohighlight">\(\rho\)</span> by maximum likelihood;</p></li>
+<li><p>it spreads the quarterly residuals across the months, so that the result
+adds up.</p></li>
+</ol>
+<p>Fernández (1981) is the special case <span class="math notranslate nohighlight">\(\rho = 1\)</span>: the residual is a random walk
+(each month’s residual is last month’s plus a shock). It is used when the
+target and the indicators do not <em>cointegrate</em>, that is, when they do not
+move together in the long run. Both methods are standard at Eurostat and at
+national statistical offices.</p>
+<p>The function is longer than the earlier ones. You do not need to follow every
+line: the comments mark the main steps.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize_scalar</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">regression_disagg</span><span class="p">(</span>
+    <span class="n">Y</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+    <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"chow-lin"</span><span class="p">,</span>
+    <span class="n">m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Chow-Lin (AR(1) errors) or Fernandez (random-walk errors) disaggregation.</span>
+
+<span class="sd">    Returns the high-frequency series and a dict with beta and rho.</span>
+<span class="sd">    """</span>
+    <span class="n">Xh</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># monthly indicators plus a constant</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Xh</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">agg_matrix</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">how</span><span class="p">)</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">Xl</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">C</span> <span class="o">@</span> <span class="n">Xh</span>  <span class="c1"># the indicators aggregated to quarters</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">gls</span><span class="p">(</span><span class="n">rho</span><span class="p">):</span>
+        <span class="c1"># Covariance S of the monthly residuals, then V for the quarterly ones.</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"fernandez"</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.0</span>  <span class="c1"># random walk from 0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">rho</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">subtract</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">rho</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">C</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">C</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">Vi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        <span class="n">beta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">Xl</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Vi</span> <span class="o">@</span> <span class="n">Xl</span><span class="p">,</span> <span class="n">Xl</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Vi</span> <span class="o">@</span> <span class="n">y</span><span class="p">)</span>  <span class="c1"># GLS estimate</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">Xl</span> <span class="o">@</span> <span class="n">beta</span>  <span class="c1"># quarterly residuals</span>
+        <span class="n">loglik</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span> <span class="o">@</span> <span class="n">Vi</span> <span class="o">@</span> <span class="n">e</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">slogdet</span><span class="p">(</span><span class="n">V</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">beta</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vi</span><span class="p">,</span> <span class="n">loglik</span>
+
+    <span class="n">rho</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"chow-lin"</span><span class="p">:</span>
+        <span class="c1"># Choose rho (between 0 and 0.99) that makes the data most likely.</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="n">minimize_scalar</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">gls</span><span class="p">(</span><span class="n">r</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bounded"</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">x</span>
+    <span class="n">beta</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vi</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">gls</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">Xh</span> <span class="o">@</span> <span class="n">beta</span> <span class="o">+</span> <span class="n">S</span> <span class="o">@</span> <span class="n">C</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Vi</span> <span class="o">@</span> <span class="n">e</span>  <span class="c1"># regression + distributed residual</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">Y</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="p">{</span><span class="s2">"beta"</span><span class="p">:</span> <span class="n">beta</span><span class="p">,</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="n">rho</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Two monthly indicators, from 2010 to September 2026 (the quarters we hid included).</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ip"</span><span class="p">:</span> <span class="n">ip</span><span class="p">,</span> <span class="s2">"payems"</span><span class="p">:</span> <span class="n">load</span><span class="p">(</span><span class="s2">"PAYEMS"</span><span class="p">)})[</span><span class="s2">"2010"</span><span class="p">:</span><span class="s2">"2026-09"</span><span class="p">]</span>
+<span class="n">gdp_m_cl</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">regression_disagg</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="s2">"chow-lin"</span><span class="p">)</span>
+<span class="n">gdp_m_fe</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">regression_disagg</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="s2">"fernandez"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chow-Lin rho ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"rho"</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="c1"># Both must average back to the published quarters (only Fernandez is checked here).</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">gdp_m_fe</span><span class="p">[:</span> <span class="mi">3</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"QS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">Y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>  <span class="c1"># adds up</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Chow-Lin rho = 0.99
+2.1760371282653068e-14
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> <code class="docutils literal notranslate"><span class="pre">Chow-Lin</span> <span class="pre">rho</span> <span class="pre">=</span> <span class="pre">0.99</span></code>. This is the largest value the
+function allows (the search for <span class="math notranslate nohighlight">\(\rho\)</span> is limited to the range 0 to 0.99), so the
+estimate sits at the upper bound: the regression residual behaves like a random
+walk, which is exactly the case that Fernández is built for. The second number,
+2.2e-14, is the largest relative difference between the Fernández monthly series
+(averaged back to quarters) and the published quarters. It is zero up to
+rounding: the series adds up.</p>
+<div class="tip admonition">
+<p class="admonition-title">In your projects</p>
+<p>The same recipe is in the <code class="docutils literal notranslate"><span class="pre">econts</span></code> toolkit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from econts.disagg import chow_lin, fernandez
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-8-test-the-methods-on-the-quarter-we-held-out">
+<h2><span class="section-number">5.9. </span>Step 8: Test the methods on the quarter we held out<a class="headerlink" href="#step-8-test-the-methods-on-the-quarter-we-held-out" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We compute each method’s estimate of 2026Q3, the average of its
+three extrapolated months, and compare it with the published value.</p>
+<p><strong>Why.</strong> A method that adds up can still be wrong about the future. The
+only fair test is to compare its prediction with a number it has not seen. As a
+benchmark we use “no change”, which says that the latest quarter equals the
+previous one. A method is useful only if it beats that.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nowcast</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"no change (2026Q2 level)"</span><span class="p">:</span> <span class="n">Y</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"Denton, IP"</span><span class="p">:</span> <span class="n">gdp_m_denton</span><span class="p">[</span><span class="s2">"2026-07"</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+        <span class="s2">"Chow-Lin, IP + payrolls"</span><span class="p">:</span> <span class="n">gdp_m_cl</span><span class="p">[</span><span class="s2">"2026-07"</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+        <span class="s2">"Fernandez, IP + payrolls"</span><span class="p">:</span> <span class="n">gdp_m_fe</span><span class="p">[</span><span class="s2">"2026-07"</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="c1"># Percentage difference between each estimate and the published 2026Q3 value.</span>
+<span class="nb">print</span><span class="p">((</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">nowcast</span> <span class="o">/</span> <span class="n">target</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"error vs published 2026Q3, %"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>no change (2026Q2 level)   -0.83
+Denton, IP                 -0.28
+Chow-Lin, IP + payrolls    -0.88
+Fernandez, IP + payrolls   -0.58
+Name: error vs published 2026Q3, %, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> Four numbers, each the percentage by which an estimate
+differs from the published 2026Q3 value (24,611): minus 0.83 for “no change”,
+minus 0.28 for Denton, minus 0.88 for Chow-Lin and minus 0.58 for Fernández.
+A negative number means that the estimate is below the published value. Denton
+is closest, and Fernández is also closer than “no change”. Chow-Lin is slightly
+<strong>further</strong> from the truth than “no change” (0.88 against 0.83). So on this
+quarter two of the three indicator methods beat “no change”, and Denton wins.
+One quarter proves little: before choosing a method for production work, repeat
+the exercise over many held-out quarters (Exercise 4).</p>
+</section>
+<section id="step-9-plot-the-monthly-paths">
+<h2><span class="section-number">5.10. </span>Step 9: Plot the monthly paths<a class="headerlink" href="#step-9-plot-the-monthly-paths" title="Link to this heading">#</a></h2>
+<p><strong>What we do.</strong> We draw the published quarterly GDP as steps and the monthly
+estimates of Denton and Fernández on top, from 2023 to September 2026, with
+the held-out 2026Q3 value as a dotted line.</p>
+<p><strong>Why.</strong> A plot shows what the numbers cannot: whether the monthly paths are
+plausible and where the methods differ.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">window</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="s2">"2023-01"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="c1"># The published quarterly value, repeated over its three months, drawn as steps.</span>
+<span class="n">Y</span><span class="p">[</span><span class="n">window</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"MS"</span><span class="p">)</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s2">"steps-post"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"quarterly (published)"</span>
+<span class="p">)</span>
+<span class="n">gdp_m_denton</span><span class="p">[</span><span class="n">window</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Denton, IP"</span><span class="p">)</span>
+<span class="n">gdp_m_fe</span><span class="p">[</span><span class="n">window</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fernandez, IP + payrolls"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"2026Q3 published (held out)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Monthly real GDP (SAAR, $bn 2017)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x17b52bd35f0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/cb1435cf8f222ba4c0eaa78bfcfa32c1b2a3d992d84f011c2d476f2cac8ac75c.png" src="../../_images/cb1435cf8f222ba4c0eaa78bfcfa32c1b2a3d992d84f011c2d476f2cac8ac75c.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># September 2026, the last month of each estimate, against the held-out value.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Denton:"</span><span class="p">,</span> <span class="n">gdp_m_denton</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">" Fernandez:"</span><span class="p">,</span> <span class="n">gdp_m_fe</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+      <span class="s2">" published 2026Q3:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Denton: 24656.0  Fernandez: 24505.0  published 2026Q3: 24611.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What you should see.</strong> A grey staircase: the published quarterly values, each
+held for three months, rising from about 22,400 in early 2023 to about 24,400 for
+the last published quarter (2026Q2). The blue line (Denton) wiggles around the
+staircase, because it takes the monthly ups and downs of industrial
+production. The orange line (Fernández) is much smoother and stays close to the
+steps. At the right end, the lines continue past the last grey step
+for July to September 2026. The dotted line is the published 2026Q3 value
+(24,611). The blue line ends above it, at 24,656 in September, and the orange
+line ends below it, at 24,505. The printed line below the figure confirms these
+three numbers.</p>
+</section>
+<section id="which-method-to-use">
+<h2><span class="section-number">5.11. </span>Which method to use<a class="headerlink" href="#which-method-to-use" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Denton</strong> when you trust the indicator’s <em>profile</em> and only need it
+benchmarked to the quarterly totals.</p></li>
+<li><p><strong>Chow-Lin</strong> when the target and the indicators cointegrate: the regression
+residual is stationary (it keeps returning to zero) and <span class="math notranslate nohighlight">\(\hat\rho\)</span>, the
+estimate of <span class="math notranslate nohighlight">\(\rho\)</span>, lies well inside the unit interval, between 0 and 1.</p></li>
+<li><p><strong>Fernández</strong> or <strong>Litterman</strong> when <span class="math notranslate nohighlight">\(\hat\rho\)</span> runs to 1, as it did in Step 7.</p></li>
+</ul>
+<p>R’s <code class="docutils literal notranslate"><span class="pre">tempdisagg</span></code> package implements all of them and is the reference to check
+your results against.</p>
+</section>
+<section id="pitfalls">
+<h2><span class="section-number">5.12. </span>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<p>Three mistakes that beginners make.</p>
+<ol class="arabic simple">
+<li><p><strong>Disaggregating growth rates, or the wrong aggregation rule.</strong> Disaggregate
+<strong>levels</strong>, not growth rates, and use <code class="docutils literal notranslate"><span class="pre">sum</span></code> or <code class="docutils literal notranslate"><span class="pre">mean</span></code> to match the series
+(chapter 4). A GDP in annual-rate units needs <code class="docutils literal notranslate"><span class="pre">mean</span></code>, as here. Check by
+averaging your monthly result back to quarters, as in Steps 5 and 7: it must
+equal the published quarters.</p></li>
+<li><p><strong>Treating filled values as data.</strong> Interpolated or disaggregated values are
+estimates. Using them as data in a regression understates the standard
+errors, because the regression treats a guess as if it were a measurement.</p></li>
+<li><p><strong>Mixing adjusted and unadjusted data.</strong> If the quarterly series is
+seasonally adjusted and the indicator is not (or the other way round), the
+result shows seasonal patterns that are not in the data (chapter 6 explains
+seasonal adjustment). Use matching series. Here both are seasonally
+adjusted.</p></li>
+</ol>
+</section>
+<section id="summary">
+<h2><span class="section-number">5.13. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Short gaps in a smooth series: <code class="docutils literal notranslate"><span class="pre">interpolate(method=&quot;time&quot;)</span></code>. For prices,
+<code class="docutils literal notranslate"><span class="pre">ffill</span></code>.</p></li>
+<li><p>Gaps in a series that moves with others: a state-space model (Kalman
+smoother) or a regression on related series.</p></li>
+<li><p>Low → high frequency: never plain <code class="docutils literal notranslate"><span class="pre">interpolate</span></code>, it breaks the
+aggregation constraint. Use <strong>Denton</strong> (no or one indicator) or
+<strong>Chow-Lin</strong> (one or more indicators, estimated by GLS).</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2><span class="section-number">5.14. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<p>Each exercise says which step to reread.</p>
+<ol class="arabic simple">
+<li><p>Remove two weeks of daily Brent (<code class="docutils literal notranslate"><span class="pre">DCOILBRENTEU</span></code>, 4–15 March 2024) and fill them with <code class="docutils literal notranslate"><span class="pre">ffill</span></code>, linear, time and <code class="docutils literal notranslate"><span class="pre">pchip</span></code> interpolation. Which method has the smallest error against the true prices, and which would you choose for a price series? <em>(Step 2. Hint: copy the series, set the two weeks to <code class="docutils literal notranslate"><span class="pre">NaN</span></code> with <code class="docutils literal notranslate"><span class="pre">s[&quot;2024-03-04&quot;:&quot;2024-03-15&quot;]</span> <span class="pre">=</span> <span class="pre">np.nan</span></code>, fill, and compute the mean absolute difference against the copy you kept. Weekends are not rows of the series.)</em></p></li>
+<li><p>Repeat the Kalman-smoother gap experiment on log industrial production (<code class="docutils literal notranslate"><span class="pre">INDPRO</span></code>, 2010–2019) with gaps of 3, 8 and 12 months. How do the RMSE in the gap and the width of the 95% band change with the gap length, compared with linear interpolation? <em>(Step 3. Hint: change the end month in <code class="docutils literal notranslate"><span class="pre">y_gap[&quot;2016-03&quot;:&quot;2016-10&quot;]</span></code>, and read the width of the band as <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">band</span></code> in the middle of the gap.)</em></p></li>
+<li><p>Disaggregate real GDP (<code class="docutils literal notranslate"><span class="pre">GDPC1</span></code>) to monthly for 2019–2021 with Denton, once with a constant indicator and once with industrial production (<code class="docutils literal notranslate"><span class="pre">INDPRO</span></code>). Check that both average to the published quarters, and compare the monthly paths in March–May 2020: which is more plausible? <em>(Steps 5 and 6. Hint: the indicator must start in January 2019, the first month of the first quarter.)</em></p></li>
+<li><p>The chapter evaluates the nowcast on one held-out quarter. Repeat it for every quarter from 2012Q1 to 2019Q4 for Denton (IP) and Chow–Lin (IP and payrolls), and compute the RMSE of each against “no change”. Does Denton’s win in 2026Q3 survive? <em>(Step 8. Hint: put Steps 6 to 8 in a loop over the held-out quarter, with <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">gdp[&quot;2010&quot;:quarter_before]</span></code>.)</em></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../03/aggregation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>Temporal aggregation: from high to low frequency</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../05/seasonal-adjustment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Seasonal adjustment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">5.1. Before you start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">5.2. Step 1: Load the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-fill-short-gaps-in-a-daily-price">5.3. Step 2: Fill short gaps in a daily price</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-fill-a-long-gap-with-a-kalman-smoother">5.4. Step 3: Fill a long gap with a Kalman smoother</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-see-why-plain-interpolation-fails-when-the-result-must-add-up">5.5. Step 4: See why plain interpolation fails when the result must add up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-build-a-monthly-series-that-adds-up-with-denton">5.6. Step 5: Build a monthly series that adds up, with Denton</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-let-an-indicator-shape-the-months-and-extrapolate">5.7. Step 6: Let an indicator shape the months, and extrapolate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-estimate-with-regressions-chow-lin-and-fernandez">5.8. Step 7: Estimate with regressions: Chow-Lin and Fernández</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-test-the-methods-on-the-quarter-we-held-out">5.9. Step 8: Test the methods on the quarter we held out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-plot-the-monthly-paths">5.10. Step 9: Plot the monthly paths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-method-to-use">5.11. Which method to use</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">5.12. Pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.13. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.14. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hugo Morão
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
