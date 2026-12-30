@@ -7,7 +7,7 @@ FRED), and every recipe is also packaged in **`econts`**, a toolkit you can
 install and import in your own projects.
 
 ```{image} media/cycles.png
-:alt: Business-cycle components of US GDP from several filters
+:alt: Business-cycle components of Portugal's real GDP from several filters
 :width: 700px
 :align: center
 ```

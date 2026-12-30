@@ -313,3 +313,27 @@ B
 :class: note, dropdown
 B
 ```
+
+## Chapter 14
+
+**In the case study, the one-sided HP filter and the Hamilton filter separate the recession quarters from the others much better than the two-sided HP filter. What do the first two have in common?**
+- A) They use a larger smoothing parameter
+- B) The value for a quarter is built from that quarter and earlier ones, not from later ones
+- C) They are applied to the level of GDP, not to its logarithm
+- D) They use the recession chronology to find the trend
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```
+
+**Why does the Hamilton cycle of Portugal rise to +20 per cent in the second quarter of 2022?**
+- A) GDP grew by 20 per cent in 2022
+- B) The filter compares GDP with a forecast made two years earlier, and the forecast made before the 2020 collapse was far too low
+- C) The BPstat series has an error in 2022
+- D) The filter is not defined for the last quarters
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```

@@ -18,7 +18,7 @@ runs as written on real data, ending with a summary and exercises. Every
 recipe is also packaged in **`econts`**, a toolkit you can import in your
 own projects.
 
-![Business-cycle components of US GDP](notebooks/00/media/cycles.png)
+![Business-cycle components of Portugal's real GDP](notebooks/00/media/cycles.png)
 
 ## 📑 Content
 
@@ -115,6 +115,13 @@ own projects.
    - Seasonal adjustment with STL, and detrending with the HP filter
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/13/tax-revenue.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/13/tax-revenue.ipynb)
+
+14. **Case study: the Portuguese GDP cycle**
+   - Quarterly real GDP since 1977 from the Banco de Portugal (BPstat)
+   - HP (two- and one-sided), Hamilton, Baxter-King, Christiano-Fitzgerald and Haar wavelet cycles
+   - Which filter lines up with the recession chronology
+
+   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/14/portugal-gdp-cycle.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/14/portugal-gdp-cycle.ipynb)
 
 Reference: [the `econts` toolkit](notebooks/00/toolkit.md) ·
 [cheat sheet](notebooks/00/cheatsheet.md) ·
