@@ -337,3 +337,27 @@ B
 :class: note, dropdown
 B
 ```
+
+## Chapter 15
+
+**In the raw industrial production index, August is 17 per cent below the average of the year. What does this do to the month-on-month growth rate?**
+- A) Nothing, because the growth rate is a ratio
+- B) It makes the raw growth rate several times more volatile than the adjusted one, with large falls in August and large rises in September
+- C) It only affects the annual average
+- D) It makes the year-on-year growth rate more volatile than the month-on-month one
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```
+
+**Why does the chapter adjust for calendar effects as well as for the season?**
+- A) Because INE's adjusted index is published without them
+- B) Because a month with more working days, or with Easter, produces more or less than its neighbours for reasons that have nothing to do with the economy, and the number varies from year to year
+- C) Because STL cannot handle monthly data otherwise
+- D) Because calendar effects are always larger than seasonal effects
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```

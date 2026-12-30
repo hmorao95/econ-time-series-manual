@@ -1,0 +1,51 @@
+{
+  "content_sha256": "6d6973a4c15c10800c7ff213855ffae6c7cd90e0fab0ed8a3baa89b9a0b4f282",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment; filename=\"indica.json\"",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "upgrade-insecure-requests",
+    "Content-Type": "application/json;charset=UTF-8",
+    "Date": "Wed, 30 Dec 2026 16:02:36 GMT",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "pindica.jsp",
+    "method": "GET",
+    "params": [
+      [
+        "op",
+        "2"
+      ],
+      [
+        "varcd",
+        "0011889"
+      ],
+      [
+        "lang",
+        "PT"
+      ],
+      [
+        "Dim1",
+        "S3A201401,S3A201402,S3A201403,S3A201404,S3A201405,S3A201406,S3A201407,S3A201408,S3A201409,S3A201410,S3A201411,S3A201412,S3A201501,S3A201502,S3A201503,S3A201504,S3A201505,S3A201506,S3A201507,S3A201508,S3A201509,S3A201510,S3A201511,S3A201512,S3A201601,S3A201602,S3A201603,S3A201604,S3A201605,S3A201606,S3A201607,S3A201608,S3A201609,S3A201610,S3A201611,S3A201612"
+      ],
+      [
+        "Dim3",
+        "TOT"
+      ]
+    ],
+    "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp"
+  },
+  "retrieved_at": "2026-12-30T16:02:35Z",
+  "schema": 1,
+  "size": 5033,
+  "status": 200,
+  "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011889&lang=PT&Dim1=S3A201401%2CS3A201402%2CS3A201403%2CS3A201404%2CS3A201405%2CS3A201406%2CS3A201407%2CS3A201408%2CS3A201409%2CS3A201410%2CS3A201411%2CS3A201412%2CS3A201501%2CS3A201502%2CS3A201503%2CS3A201504%2CS3A201505%2CS3A201506%2CS3A201507%2CS3A201508%2CS3A201509%2CS3A201510%2CS3A201511%2CS3A201512%2CS3A201601%2CS3A201602%2CS3A201603%2CS3A201604%2CS3A201605%2CS3A201606%2CS3A201607%2CS3A201608%2CS3A201609%2CS3A201610%2CS3A201611%2CS3A201612&Dim3=TOT"
+}
