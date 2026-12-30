@@ -22,6 +22,7 @@ book = [
     "ine-pt-client>=0.9; python_version >= '3.12'",
     "bpstat-client>=0.10; python_version >= '3.12'",
     "eredes-api>=0.2; python_version >= '3.12'",
+    "eurostat-client>=0.6; python_version >= '3.12'",
     "housestyle @ git+https://github.com/hmorao95/housestyle@d147bdb9d0c8d377ef79100f3daddab274d17b6a",
 ]
 
@@ -38,6 +39,7 @@ dev = [
     "ine-pt-client>=0.9; python_version >= '3.12'",
     "bpstat-client>=0.10; python_version >= '3.12'",
     "eredes-api>=0.2; python_version >= '3.12'",
+    "eurostat-client>=0.6; python_version >= '3.12'",
     "housestyle @ git+https://github.com/hmorao95/housestyle@d147bdb9d0c8d377ef79100f3daddab274d17b6a",
     "pytest>=8.1",
     "ruff>=0.4.8",
