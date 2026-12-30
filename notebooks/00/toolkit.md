@@ -9,7 +9,9 @@ pip install git+https://github.com/hmorao95/econ-time-series-manual
 
 Pin a commit or tag for reproducible projects, e.g.
 `pip install "econts @ git+https://github.com/hmorao95/econ-time-series-manual@<commit>"`.
-Each function has a docstring (`help(econts.filters.hamilton_filter)`).
+Each function has a docstring (`help(econts.filters.hamilton_filter)`). The
+[API reference](https://hmorao95.github.io/econ-time-series-manual/api/) lists
+every argument, return value and exception.
 
 ## Command line
 

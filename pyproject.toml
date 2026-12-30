@@ -49,6 +49,10 @@ dev = [
 docs = [
     "ghp-import>=2.1.0",
     "jupyter-book>=1.0.4,<2",
+    # API reference site (docs/), as in the wrapper repositories
+    "sphinx>=7.3",
+    "pydata-sphinx-theme>=0.15",
+    "myst-parser>=3.0",
 ]
 
 [tool.uv]

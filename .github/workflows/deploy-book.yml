@@ -23,5 +23,7 @@ jobs:
       - run: uv sync
       - name: Build the book (notebooks are stored with their outputs)
         run: uv run jupyter-book build .
+      - name: Build the API reference into the same site, under /api/
+        run: uv run sphinx-build -W --keep-going -b html docs _build/html/api
       - name: Publish to the gh-pages branch
         run: uv run ghp-import -n -p -f _build/html

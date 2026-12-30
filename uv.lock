@@ -809,6 +809,10 @@ dev = [
 docs = [
     { name = "ghp-import" },
     { name = "jupyter-book" },
+    { name = "myst-parser" },
+    { name = "pydata-sphinx-theme", version = "0.15.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pydata-sphinx-theme", version = "0.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "sphinx" },
 ]
 
 [package.metadata]
@@ -844,6 +848,9 @@ dev = [
 docs = [
     { name = "ghp-import", specifier = ">=2.1.0" },
     { name = "jupyter-book", specifier = ">=1.0.4,<2" },
+    { name = "myst-parser", specifier = ">=3.0" },
+    { name = "pydata-sphinx-theme", specifier = ">=0.15" },
+    { name = "sphinx", specifier = ">=7.3" },
 ]
 
 [[package]]

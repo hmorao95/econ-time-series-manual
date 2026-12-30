@@ -139,7 +139,9 @@ turning_points = bbq(y)
 Modules: `transform`, `aggregate`, `disagg`, `seasonal`, `filters`,
 `cycles`, `dummies`, `diagnostics`, `svar`. The
 [toolkit page](notebooks/00/toolkit.md) lists every function and the chapter
-that explains it. `load(series_id, online=True)` fetches any FRED series.
+that explains it. The [API reference](https://hmorao95.github.io/econ-time-series-manual/api/)
+documents every argument and return value. `load(series_id, online=True)` fetches
+any FRED series.
 
 ### Command line
 
