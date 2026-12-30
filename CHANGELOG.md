@@ -13,9 +13,10 @@ extraction is chapter 1 and the tax case study is chapter 13.
 
 ### Added
 
-- A Eurostat example in chapter 1 (step 12): HICP inflation of Portugal, Spain,
-  Germany, France and the euro area in one request with `eurostat-client`, from
-  a committed snapshot, with the dimension codes and labels. `eurostat-client`
+- A Eurostat example in chapter 1 (step 12): the HICP item weights of the twelve
+  consumption categories (COICOP divisions) for Portugal and the euro area, 2015
+  to 2024, in one request with `eurostat-client`, from a committed snapshot, with
+  the category codes and labels. `eurostat-client`
   joins the book's optional dependencies.
 - Chapter 13, a case study of Portuguese tax revenue: four monthly State tax
   series (IVA, ISP, IRS, IRC) from the Banco de Portugal, with their monthly

@@ -1,0 +1,109 @@
+{
+  "content_sha256": "278ba27c9406657110ce96c168376ed353f5c86838918356776cc6e64f257629",
+  "headers": {
+    "Access-Control-Allow-Headers": "Content-Type, Accept, X-Requested-With",
+    "Access-Control-Allow-Methods": "GET",
+    "Access-Control-Allow-Origin": "*",
+    "Content-Type": "application/json",
+    "Date": "Wed, 30 Dec 2026 13:54:38 GMT",
+    "Server": "rps",
+    "Server-Timing": "dtSInfo;desc=\"1\"",
+    "Transfer-Encoding": "chunked",
+    "X-Balanced-By": "v3.8.0-0",
+    "X-Generated-At": "2026-12-30T13:37:23.374Z",
+    "X-Powered-By": "v5.15.0",
+    "X-Protected-By": "v1.13.2",
+    "X-Rewrited-By": "v1.29.8"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "prc_hicp_inw",
+    "method": "GET",
+    "params": [
+      [
+        "format",
+        "JSON"
+      ],
+      [
+        "lang",
+        "en"
+      ],
+      [
+        "geo",
+        "PT"
+      ],
+      [
+        "geo",
+        "EA"
+      ],
+      [
+        "coicop",
+        "CP01"
+      ],
+      [
+        "coicop",
+        "CP02"
+      ],
+      [
+        "coicop",
+        "CP03"
+      ],
+      [
+        "coicop",
+        "CP04"
+      ],
+      [
+        "coicop",
+        "CP05"
+      ],
+      [
+        "coicop",
+        "CP06"
+      ],
+      [
+        "coicop",
+        "CP07"
+      ],
+      [
+        "coicop",
+        "CP08"
+      ],
+      [
+        "coicop",
+        "CP09"
+      ],
+      [
+        "coicop",
+        "CP10"
+      ],
+      [
+        "coicop",
+        "CP11"
+      ],
+      [
+        "coicop",
+        "CP12"
+      ],
+      [
+        "freq",
+        "A"
+      ],
+      [
+        "sinceTimePeriod",
+        "2015"
+      ],
+      [
+        "untilTimePeriod",
+        "2024"
+      ]
+    ],
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_inw"
+  },
+  "retrieved_at": "2026-12-30T13:54:38Z",
+  "schema": 1,
+  "size": 7381,
+  "status": 200,
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_inw?format=JSON&lang=en&geo=PT&geo=EA&coicop=CP01&coicop=CP02&coicop=CP03&coicop=CP04&coicop=CP05&coicop=CP06&coicop=CP07&coicop=CP08&coicop=CP09&coicop=CP10&coicop=CP11&coicop=CP12&freq=A&sinceTimePeriod=2015&untilTimePeriod=2024"
+}
