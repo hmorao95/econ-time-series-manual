@@ -31,7 +31,9 @@ from econts.filters import (
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "notebooks" / "14" / "snapshot-bpstat-gdp"
-GDP_ID = 12562600  # BPstat: TSPE, GDP, quarterly, chain-linked volume, millions of euros
+GDP_ID = (
+    12562600  # BPstat: TSPE, GDP, quarterly, chain-linked volume, millions of euros
+)
 
 
 def main() -> None:
@@ -46,7 +48,11 @@ def main() -> None:
 
     raw = pd.read_csv(DATA_DIR / "pt_recessions.txt", sep="\t")
     dates = pd.to_datetime(raw["data"], format="%d/%m/%Y")
-    rec = pd.Series(raw["indicador"].to_numpy(), index=dates).asfreq("QS").reindex(y.index)
+    rec = (
+        pd.Series(raw["indicador"].to_numpy(), index=dates)
+        .asfreq("QS")
+        .reindex(y.index)
+    )
 
     cycles = pd.DataFrame(
         {
@@ -59,10 +65,15 @@ def main() -> None:
         }
     )
 
-    plt.rcParams.update({
-        "axes.grid": True, "grid.alpha": 0.3,
-        "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
-    })
+    plt.rcParams.update(
+        {
+            "axes.grid": True,
+            "grid.alpha": 0.3,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "legend.frameon": False,
+        }
+    )
     on = rec.fillna(0).astype(bool)
     starts = on.index[on & ~on.shift(1, fill_value=False)]
     ends = on.index[on & ~on.shift(-1, fill_value=False)]
@@ -70,7 +81,7 @@ def main() -> None:
     cycles.loc["1980":, ["HP", "HP one-sided", "Hamilton"]].plot(ax=axes[0])
     cycles.loc["1980":, ["BK", "CF", "wavelet"]].plot(ax=axes[1])
     for ax in axes:
-        for s, e in zip(starts, ends):
+        for s, e in zip(starts, ends, strict=True):
             ax.axvspan(s, e + pd.offsets.QuarterEnd(0), color="0.85", lw=0, zorder=0)
         ax.axhline(0, color="k", lw=0.6)
         ax.set_ylabel("% of trend")
