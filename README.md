@@ -2,7 +2,6 @@
 
 [![Tests](https://github.com/hmorao95/econ-time-series-manual/actions/workflows/ci.yml/badge.svg)](https://github.com/hmorao95/econ-time-series-manual/actions/workflows/ci.yml)
 [![Docs](https://github.com/hmorao95/econ-time-series-manual/actions/workflows/deploy-book.yml/badge.svg)](https://hmorao95.github.io/econ-time-series-manual/)
-[![API reference](https://img.shields.io/badge/API-reference-blue.svg)](https://hmorao95.github.io/econ-time-series-manual/api/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
