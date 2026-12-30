@@ -1,4 +1,4 @@
-"""Stationarity tests and outlier detection (chapter 9)."""
+"""Stationarity tests and outlier detection (chapter 10)."""
 
 from __future__ import annotations
 

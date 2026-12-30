@@ -1,4 +1,4 @@
-"""Business-cycle dating and cycle statistics (chapter 8)."""
+"""Business-cycle dating and cycle statistics (chapter 9)."""
 
 from __future__ import annotations
 
