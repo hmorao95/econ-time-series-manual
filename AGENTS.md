@@ -11,6 +11,10 @@ Two deliverables in one repo, modelled on FilippoMB/python-time-series-handbook:
   Each chapter: setup cell (installs `econts[book]` on Colab) → sections →
   Summary (rules of thumb) → Exercises. Published to GitHub Pages by
   `.github/workflows/deploy-book.yml` (gh-pages branch).
+- **The API reference**: Sphinx site in `docs/` (autodoc on the toolkit's
+  Google-style docstrings, pydata theme, like the wrapper repositories). CI builds
+  it with warnings as errors; `deploy-book.yml` publishes it under `/api/` of the
+  book's site. A public function needs a docstring with Args and Returns.
 - **The toolkit**: the `econts` package in `src/econts/`, one module per
   topic, typed, with docstrings and tests in `tests/test_econts.py`.
   Notebooks keep their recipes inline for teaching, followed by an

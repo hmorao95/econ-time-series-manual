@@ -30,6 +30,7 @@ execute:
 
 exclude_patterns:
   - _build
+  - docs
   - README.md
   - AGENTS.md
   - CLAUDE.md
