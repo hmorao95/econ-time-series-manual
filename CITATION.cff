@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or the manual, please cite it as below."
+title: "Economic Time Series in Python: a practical manual and the econts toolkit"
+abstract: >-
+  A practical manual for economists who manipulate time series in Python, with
+  one notebook per chapter on real data (data extraction, dates, growth rates,
+  aggregation, interpolation, seasonal adjustment, detrending, business cycles,
+  crisis dummies, paper figures), and the econts toolkit that packages the
+  recipes.
+type: software
+authors:
+  - family-names: "Morão"
+    given-names: "Hugo"
+    email: "132693995+hmorao95@users.noreply.github.com"
+version: "0.3.2"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/hmorao95/econ-time-series-manual"
+url: "https://hmorao95.github.io/econ-time-series-manual"
+keywords:
+  - time series
+  - econometrics
+  - economics
+  - business cycle
+  - seasonal adjustment
+  - detrending
+  - Hodrick-Prescott filter
+  - growth rates
+  - temporal disaggregation
+  - jupyter book
+  - portugal

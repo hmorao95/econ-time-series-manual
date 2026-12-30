@@ -4,8 +4,35 @@ version = "0.3.2"
 description = "Toolkit and handbook for manipulating economic time series in Python: growth rates, aggregation, disaggregation, seasonal adjustment, detrending, business cycles, crisis dummies."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Hugo Morão", email = "132693995+hmorao95@users.noreply.github.com" }]
+keywords = [
+    "time series",
+    "econometrics",
+    "economics",
+    "business cycle",
+    "seasonal adjustment",
+    "detrending",
+    "Hodrick-Prescott filter",
+    "growth rates",
+    "temporal disaggregation",
+    "jupyter book",
+    "portugal",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = [
     "pandas>=2.2",
     "numpy>=1.26",
@@ -30,8 +57,12 @@ book = [
 econts = "econts.cli:main"
 
 [project.urls]
+Homepage = "https://hmorao95.github.io/econ-time-series-manual"
 Book = "https://hmorao95.github.io/econ-time-series-manual"
+Documentation = "https://hmorao95.github.io/econ-time-series-manual/api/"
 Repository = "https://github.com/hmorao95/econ-time-series-manual"
+Changelog = "https://github.com/hmorao95/econ-time-series-manual/blob/main/CHANGELOG.md"
+Issues = "https://github.com/hmorao95/econ-time-series-manual/issues"
 
 [dependency-groups]
 dev = [

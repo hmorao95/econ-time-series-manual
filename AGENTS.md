@@ -6,13 +6,14 @@ Two deliverables in one repo, modelled on FilippoMB/python-time-series-handbook:
   per chapter in `notebooks/NN/<topic>.ipynb` (the folder number is a stable
   address, not the chapter number: the order, and so the chapter numbers in
   the text, are set by `_toc.yml`; extraction is first, `notebooks/12`, and the
-  tax case study last, `notebooks/13`), front and back matter in
+  case studies last, `notebooks/13` and `notebooks/14`), front and back matter in
   `notebooks/00/` (intro, toolkit, cheat sheet, knowledge test, resources).
   Each chapter: setup cell (installs `econts[book]` on Colab) → sections →
   Summary (rules of thumb) → Exercises. Published to GitHub Pages by
   `.github/workflows/deploy-book.yml` (gh-pages branch).
 - **The changelog**: `CHANGELOG.md` (Keep a Changelog). Add each change under
   `[Unreleased]`; a release moves it under the new version. The API site shows it.
+  A release also bumps `version` and `date-released` in `CITATION.cff`.
 - **The API reference**: Sphinx site in `docs/` (autodoc on the toolkit's
   Google-style docstrings, pydata theme, like the wrapper repositories). CI builds
   it with warnings as errors; `deploy-book.yml` publishes it under `/api/` of the
