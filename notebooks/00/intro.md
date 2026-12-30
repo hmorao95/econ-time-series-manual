@@ -84,6 +84,6 @@ The structure of this book follows Filippo Maria Bianchi's
 [Time series analysis with Python](https://github.com/FilippoMB/python-time-series-handbook).
 Several recipes port functions of Filippo Ferroni's
 [Empirical Macro Toolbox](https://naffe15.github.io/EMT/) (MATLAB), and
-chapter 11 draws its figures with
+chapter 12 draws its figures with
 [housestyle](https://github.com/hmorao95/housestyle). Data: FRED, Federal
 Reserve Bank of St. Louis.

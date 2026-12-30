@@ -19,7 +19,15 @@ own projects.
 
 ## 📑 Content
 
-1. **Dates, periods and frequencies**
+1. **Data extraction and reproducibility**
+   - Fetch series by code with the API wrappers
+   - Provenance records, byte-identical rebuilds
+   - Snapshots that replay offline, revisions and real-time vintages
+   - The same steps with INE, the Banco de Portugal (BPstat) and E-REDES
+
+   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb)
+
+2. **Dates, periods and frequencies**
    - `Period` vs `Timestamp`, frequency aliases
    - Making gaps visible, business days and holidays
    - Fiscal years
@@ -27,85 +35,82 @@ own projects.
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/01/dates-frequencies.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/01/dates-frequencies.ipynb)
 
-2. **Transformations**
+3. **Transformations**
    - Growth rates: q/q, SAAR, y/y, Q4/Q4, log differences
    - Carry-over, rebasing, deflating, splicing
    - Demeaning (by regime, month, panel unit) and scaling
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/02/transformations.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/02/transformations.ipynb)
 
-3. **Temporal aggregation**
+4. **Temporal aggregation**
    - Flows, stocks, rates and SAAR flows
    - Incomplete periods
    - Weekly to monthly, fiscal years
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/03/aggregation.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/03/aggregation.ipynb)
 
-4. **Interpolation and temporal disaggregation**
+5. **Interpolation and temporal disaggregation**
    - Filling gaps, Kalman smoother
    - Denton, Chow-Lin and Fernandez
    - Nowcasting a held-out quarter
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/04/interpolation.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/04/interpolation.ipynb)
 
-5. **Seasonal adjustment**
+6. **Seasonal adjustment**
    - Testing for seasonality
    - Classical decomposition, STL, MSTL
    - Trading-day and Easter effects, X-13ARIMA-SEATS
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/05/seasonal-adjustment.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/05/seasonal-adjustment.ipynb)
 
-6. **Detrending and filtering**
+7. **Detrending and filtering**
    - Polynomial trends with breaks, HP (two- and one-sided)
    - Hamilton, Baxter-King, Christiano-Fitzgerald
    - Beveridge-Nelson (uni- and bivariate), Blanchard-Quah, Haar wavelets, UC models
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/06/detrending.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/06/detrending.ipynb)
 
-7. **Rolling windows, smoothing, lags and leads**
+8. **Rolling windows, smoothing, lags and leads**
    - Trailing vs centered averages, EWMA, 3m/3m
    - Rolling volatility, correlations and regressions
    - Expanding windows, lags and leads
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/07/rolling-smoothing.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/07/rolling-smoothing.ipynb)
 
-8. **Business cycles**
+9. **Business cycles**
    - BBQ turning points, phase statistics
    - Stylized facts of the cycle
    - Robust skewness and kurtosis, a principal-component coincident index
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/08/business-cycles.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/08/business-cycles.ipynb)
 
-9. **Diagnostics**
+10. **Diagnostics**
    - ADF and KPSS together, Zivot-Andrews
    - ACF, PACF, Ljung-Box
    - Outliers: robust z-scores, dummies, winsorizing
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/09/diagnostics.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/09/diagnostics.ipynb)
 
-10. **Crisis dummies and recession bands (Portugal)**
+11. **Crisis dummies and recession bands (Portugal)**
    - Recession chronologies, episodes, grey and hatched bands
    - Episode and slope dummies, event studies
    - Pulse/step/ramp dummies, Markov-switching recession probabilities
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/10/crisis-dummies.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/10/crisis-dummies.ipynb)
 
-11. **Paper-quality figures**
+12. **Paper-quality figures**
    - SVAR impulse responses with bands
    - Specification comparisons, shaded time series
    - Historical decompositions, with housestyle
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/11/paper-figures.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/11/paper-figures.ipynb)
 
-12. **Data extraction and reproducibility**
-   - Fetch series by code with the API wrappers
-   - Provenance records, byte-identical rebuilds
-   - Snapshots that replay offline, revisions and real-time vintages
-   - The same steps with INE, the Banco de Portugal (BPstat) and E-REDES
-   - A case study: Portuguese tax revenue (IVA, ISP, IRS, IRC) annualised,
-     seasonally adjusted and detrended
+13. **Case study: Portuguese tax revenue**
+   - Four monthly State tax series (IVA, ISP, IRS, IRC) from the Banco de Portugal
+   - Monthly flows, calendar-year and trailing 12-month totals
+   - Seasonal adjustment with STL, and detrending with the HP filter
 
-   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/12/data-extraction-reproducibility.ipynb)
+   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/13/tax-revenue.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/13/tax-revenue.ipynb)
 
 Reference: [the `econts` toolkit](notebooks/00/toolkit.md) ·
 [cheat sheet](notebooks/00/cheatsheet.md) ·
@@ -198,7 +203,7 @@ affected.
 The structure follows Filippo Maria Bianchi's
 [Time series analysis with Python](https://github.com/FilippoMB/python-time-series-handbook).
 Several recipes port functions of Filippo Ferroni's
-[Empirical Macro Toolbox](https://naffe15.github.io/EMT/) (MATLAB); chapter 11
+[Empirical Macro Toolbox](https://naffe15.github.io/EMT/) (MATLAB); chapter 12
 uses [housestyle](https://github.com/hmorao95/housestyle). Data: FRED,
 Federal Reserve Bank of St. Louis (series from BEA, BLS, Census, the Federal
 Reserve Board, DOL, EIA, Eurostat and the OECD).
