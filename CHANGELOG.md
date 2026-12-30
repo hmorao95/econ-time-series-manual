@@ -33,6 +33,8 @@ is chapter 14.
 - A Sphinx API reference for `econts` in `docs/`, set up like the wrapper
   repositories (autodoc, Google-style docstrings, pydata theme). CI builds it
   with warnings as errors and the book's site publishes it under `/api/`.
+- Package metadata for PyPI and GitHub: keywords, classifiers, project URLs
+  (documentation, changelog, issues) and a `CITATION.cff`.
 - Knowledge test questions for chapters 1, 13 and 14.
 - README badges (tests, docs, API reference, Python, uv, Ruff, licence) and
   this changelog.
