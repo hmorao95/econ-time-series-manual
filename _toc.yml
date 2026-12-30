@@ -18,6 +18,7 @@ parts:
       - file: notebooks/10/crisis-dummies
       - file: notebooks/11/paper-figures
       - file: notebooks/13/tax-revenue
+      - file: notebooks/14/portugal-gdp-cycle
   - caption: Reference
     numbered: false
     chapters:

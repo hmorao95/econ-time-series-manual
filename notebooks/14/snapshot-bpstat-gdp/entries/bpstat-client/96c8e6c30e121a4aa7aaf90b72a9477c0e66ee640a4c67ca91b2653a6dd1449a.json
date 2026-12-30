@@ -1,0 +1,54 @@
+{
+  "content_sha256": "0c5cc0c849e010915afb57d89d3c489db1b14137dd9cad872a28d2b17b0b9ade",
+  "headers": {
+    "Age": "74",
+    "CF-RAY": "a721d3b17f2ad9d1-CDG",
+    "Connection": "keep-alive",
+    "Content-Encoding": "gzip",
+    "Content-Type": "application/json",
+    "Date": "Wed, 30 Dec 2026 14:45:12 GMT",
+    "Server": "cloudflare",
+    "Transfer-Encoding": "chunked",
+    "access-control-allow-headers": "Accept,Accept-Encoding,Content-Type,DNT,Origin,User-Agent,X-Requested-With",
+    "access-control-allow-methods": "GET, HEAD, OPTIONS",
+    "access-control-allow-origin": "*",
+    "allow": "GET, HEAD, OPTIONS",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "cache-control": "max-age=1800",
+    "cf-cache-status": "HIT",
+    "content-security-policy": "frame-ancestors *.bportugal.pt *.linkedin.com *.facebook.com cipdata.cip.org.pt statflix.efrontlearning.com",
+    "cross-origin-opener-policy": "same-origin",
+    "last-modified": "Wed, 30 Dec 2026 14:43:58 GMT",
+    "referrer-policy": "same-origin",
+    "strict-transport-security": "max-age=31536000;includeSubDomains",
+    "vary": "Accept-Encoding, Accept",
+    "x-cache": "MISS",
+    "x-content-type-options": "nosniff",
+    "x-host": "bpstat.bportugal.pt",
+    "x-request-id": "a297f3ef107eba432fb062ab961c0f47; L2JycHguanBnCg==",
+    "x-throttle": "1000"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "/domains/31/datasets/8a9766347128321e0bd8a7806d8d2c02/",
+    "method": "GET",
+    "params": [
+      [
+        "lang",
+        "EN"
+      ],
+      [
+        "series_ids",
+        "12562600"
+      ]
+    ],
+    "url": "https://bpstat.bportugal.pt/data/v1/domains/31/datasets/8a9766347128321e0bd8a7806d8d2c02/"
+  },
+  "retrieved_at": "2026-12-30T14:45:11Z",
+  "schema": 1,
+  "size": 7033,
+  "status": 200,
+  "url": "https://bpstat.bportugal.pt/data/v1/domains/31/datasets/8a9766347128321e0bd8a7806d8d2c02/?lang=EN&series_ids=12562600"
+}

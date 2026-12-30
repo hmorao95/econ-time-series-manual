@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The book and the `econts` toolkit share one version. Chapter numbers in older
 entries are the numbers of that release; since the changes below, data
-extraction is chapter 1 and the tax case study is chapter 13.
+extraction is chapter 1, the tax case study is chapter 13 and the GDP cycle case study
+is chapter 14.
 
 ## [Unreleased]
 
@@ -18,6 +19,12 @@ extraction is chapter 1 and the tax case study is chapter 13.
   to 2024, in one request with `eurostat-client`, from a committed snapshot, with
   the category codes and labels. `eurostat-client`
   joins the book's optional dependencies.
+- Chapter 14, a case study of the Portuguese GDP cycle: the Banco de Portugal's
+  historical quarterly series of real GDP (BPstat, 1977 to 2025, series 12562600,
+  from a committed snapshot) split into cycle and trend with the six filters of
+  chapter 7, compared in a table and a figure and checked against the recession
+  chronology. The figure at the top of the README is now this one, for Portugal
+  (`scripts/make_cycles_figure.py` redraws it).
 - Chapter 13, a case study of Portuguese tax revenue: four monthly State tax
   series (IVA, ISP, IRS, IRC) from the Banco de Portugal, with their monthly
   flows, annual totals, seasonal adjustment and detrending. It moved out of the
@@ -26,7 +33,7 @@ extraction is chapter 1 and the tax case study is chapter 13.
 - A Sphinx API reference for `econts` in `docs/`, set up like the wrapper
   repositories (autodoc, Google-style docstrings, pydata theme). CI builds it
   with warnings as errors and the book's site publishes it under `/api/`.
-- Knowledge test questions for chapters 1 and 13.
+- Knowledge test questions for chapters 1, 13 and 14.
 - README badges (tests, docs, API reference, Python, uv, Ruff, licence) and
   this changelog.
 
