@@ -1,4 +1,4 @@
-"""Temporal disaggregation: Denton, Chow-Lin and Fernandez (chapter 4).
+"""Temporal disaggregation: Denton, Chow-Lin and Fernandez (chapter 5).
 
 All functions take a low-frequency series ``Y`` and return a high-frequency
 series whose ``m``-period sums or means reproduce ``Y`` exactly. The

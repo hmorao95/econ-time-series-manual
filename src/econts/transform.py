@@ -1,4 +1,4 @@
-"""Growth rates, rebasing, deflating, splicing, demeaning and scaling (chapter 2)."""
+"""Growth rates, rebasing, deflating, splicing, demeaning and scaling (chapter 3)."""
 
 from __future__ import annotations
 

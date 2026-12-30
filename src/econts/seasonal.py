@@ -1,4 +1,4 @@
-"""Seasonal adjustment helpers (chapter 5)."""
+"""Seasonal adjustment helpers (chapter 6)."""
 
 from __future__ import annotations
 
