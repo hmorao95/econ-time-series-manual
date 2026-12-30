@@ -69,9 +69,9 @@ own projects.
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/05/seasonal-adjustment.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/05/seasonal-adjustment.ipynb)
 
 7. **Detrending and filtering**
-   - Polynomial trends with breaks, HP (two- and one-sided)
+   - Polynomial trends with breaks
+   - Hodrick-Prescott filter (two- and one-sided)
    - Hamilton, Baxter-King, Christiano-Fitzgerald
-   - Beveridge-Nelson (uni- and bivariate), Blanchard-Quah, Haar wavelets, UC models
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/06/detrending.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/06/detrending.ipynb)
 
