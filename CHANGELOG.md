@@ -12,6 +12,8 @@ is chapter 14 and the industrial production case study is chapter 15.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
 ### Added
 
 - A Eurostat example in chapter 1 (step 12): the HICP item weights of the twelve
@@ -106,7 +108,8 @@ is chapter 14 and the industrial production case study is chapter 15.
 - Ports of the EMT data tools: demeaning, Beveridge-Nelson and Blanchard-Quah
   decompositions, robust moments and principal-component factors.
 
-[Unreleased]: https://github.com/hmorao95/econ-time-series-manual/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/hmorao95/econ-time-series-manual/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/hmorao95/econ-time-series-manual/releases/tag/v0.4.0
 [0.3.2]: https://github.com/hmorao95/econ-time-series-manual/releases/tag/v0.3.2
 [0.3.1]: https://github.com/hmorao95/econ-time-series-manual/releases/tag/v0.3.1
 [0.3.0]: https://github.com/hmorao95/econ-time-series-manual/releases/tag/v0.3.0

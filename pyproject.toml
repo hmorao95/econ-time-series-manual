@@ -1,6 +1,6 @@
 [project]
 name = "econts"
-version = "0.3.2"
+version = "0.4.0"
 description = "Toolkit and handbook for manipulating economic time series in Python: growth rates, aggregation, disaggregation, seasonal adjustment, detrending, business cycles, crisis dummies."
 readme = "README.md"
 requires-python = ">=3.10"
