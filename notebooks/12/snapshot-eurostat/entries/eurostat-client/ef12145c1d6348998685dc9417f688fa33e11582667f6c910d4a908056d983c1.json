@@ -1,0 +1,52 @@
+{
+  "content_sha256": "27b4ea0645279023a2ff67bca34681058e7a629a294e6d910bf9f388a20f8f9c",
+  "headers": {
+    "Access-Control-Allow-Headers": "Content-Type, Accept, X-Requested-With",
+    "Access-Control-Allow-Methods": "GET",
+    "Access-Control-Allow-Origin": "*",
+    "Content-Type": "application/json",
+    "Date": "Wed, 30 Dec 2026 13:54:37 GMT",
+    "Server": "rps",
+    "Transfer-Encoding": "chunked",
+    "X-Balanced-By": "v3.8.0-0",
+    "X-Generated-At": "2026-12-30T13:49:19.732Z",
+    "X-Powered-By": "v5.15.0",
+    "X-Protected-By": "v1.13.2",
+    "X-Rewrited-By": "v1.29.8"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "prc_hicp_inw",
+    "method": "GET",
+    "params": [
+      [
+        "format",
+        "JSON"
+      ],
+      [
+        "lang",
+        "en"
+      ],
+      [
+        "geo",
+        "PT"
+      ],
+      [
+        "sinceTimePeriod",
+        "2024"
+      ],
+      [
+        "untilTimePeriod",
+        "2024"
+      ]
+    ],
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_inw"
+  },
+  "retrieved_at": "2026-12-30T13:54:36Z",
+  "schema": 1,
+  "size": 35591,
+  "status": 200,
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_inw?format=JSON&lang=en&geo=PT&sinceTimePeriod=2024&untilTimePeriod=2024"
+}
