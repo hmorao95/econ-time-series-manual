@@ -51,8 +51,8 @@ recipes, see the [econts toolkit](toolkit.md).
 | Carry last price forward | `s.ffill(limit=5)` |
 | Shape-preserving | `s.interpolate(method="pchip")` |
 | Gaps with uncertainty | `sm.tsa.UnobservedComponents(s, "local linear trend")`, `.level.smoothed` |
-| Quarterly → monthly, adds up | Denton (chapter 4) |
-| … with regression on indicators | Chow–Lin / Fernández (chapter 4) |
+| Quarterly → monthly, adds up | Denton (chapter 5) |
+| … with regression on indicators | Chow–Lin / Fernández (chapter 5) |
 
 ## Seasonal adjustment
 
@@ -73,8 +73,8 @@ recipes, see the [econts toolkit](toolkit.md).
 | Hamilton | OLS of `y` on `y.shift(8)` … `y.shift(11)` |
 | Baxter–King | `sm.tsa.filters.bkfilter(y, low=6, high=32, K=12)` |
 | Christiano–Fitzgerald | `sm.tsa.filters.cffilter(y, low=6, high=32, drift=True)` |
-| Beveridge–Nelson, bivariate | VAR on growth and a cyclical variable, $-e_1'F(I-F)^{-1}Z_t$ (chapter 6) |
-| Blanchard–Quah | VAR with long-run impact lower triangular (chapter 6) |
+| Beveridge–Nelson, bivariate | VAR on growth and a cyclical variable, $-e_1'F(I-F)^{-1}Z_t$ (chapter 7) |
+| Blanchard–Quah | VAR with long-run impact lower triangular (chapter 7) |
 | HP λ | 6.25 annual, 1600 quarterly, 129600 monthly |
 
 ## Rolling windows
@@ -118,7 +118,7 @@ recipes, see the [econts toolkit](toolkit.md).
 | Task | Code |
 |---|---|
 | Bowley skewness | `(q3 + q1 - 2 * q2) / (q3 - q1)` |
-| Moors kurtosis (normal: 1.23) | octile ratio, chapter 8 |
+| Moors kurtosis (normal: 1.23) | octile ratio, chapter 9 |
 | First principal component | `U, S, Vt = np.linalg.svd(Z)`; `U[:, 0] * np.sqrt(T)` |
 
 ## Diagnostics

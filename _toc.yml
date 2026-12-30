@@ -5,6 +5,7 @@ parts:
   - caption: Chapters
     numbered: true
     chapters:
+      - file: notebooks/12/data-extraction-reproducibility
       - file: notebooks/01/dates-frequencies
       - file: notebooks/02/transformations
       - file: notebooks/03/aggregation
@@ -16,7 +17,7 @@ parts:
       - file: notebooks/09/diagnostics
       - file: notebooks/10/crisis-dummies
       - file: notebooks/11/paper-figures
-      - file: notebooks/12/data-extraction-reproducibility
+      - file: notebooks/13/tax-revenue
   - caption: Reference
     numbered: false
     chapters:

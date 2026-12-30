@@ -4,6 +4,30 @@ Two multiple-choice questions per chapter; open each answer box to check your ch
 
 ## Chapter 1
 
+**A rebuilt data file has a different `data_sha256` from the one in the provenance record of the replication package. What does that tell you?**
+- A) Nothing: the hash changes every time a file is written
+- B) At least one number or label differs, for example because the provider revised the series, but not which one
+- C) The wrapper has a bug, because rebuilds must always be identical
+- D) The network was slow, so the request failed
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```
+
+**Your code asks for a series that the snapshot in replay mode does not hold. What happens?**
+- A) The wrapper fetches it from the provider and adds it to the snapshot
+- B) It returns an empty frame
+- C) It fails with an error, so a request that was not recorded cannot slip in unnoticed
+- D) It returns the closest series that the snapshot holds
+
+```{admonition} Answer
+:class: note, dropdown
+C
+```
+
+## Chapter 2
+
 **A monthly series has one month dropped from its index, so its `freq` is `None`. What does `s.pct_change()` report for the month after the gap?**
 - A) `NaN`, because pandas detects the missing month
 - B) The change over two months, computed against the last row present, with nothing to flag the gap
@@ -26,7 +50,7 @@ B
 D
 ```
 
-## Chapter 2
+## Chapter 3
 
 **Which statement about annual GDP growth rates is correct?**
 - A) Growth of the annual average (the press figure) and Q4-over-Q4 growth (used in FOMC projections) answer different questions and can differ by more than a percentage point
@@ -50,7 +74,7 @@ A
 C
 ```
 
-## Chapter 3
+## Chapter 4
 
 **You need quarterly values of a monthly stock, such as government debt outstanding. Which aggregation rule do the quick rules recommend?**
 - A) `sum`
@@ -74,7 +98,7 @@ C
 B
 ```
 
-## Chapter 4
+## Chapter 5
 
 **Why is `gdp_q.resample("MS").interpolate()` the wrong way to build monthly GDP from quarterly GDP?**
 - A) It cannot handle data at a seasonally adjusted annual rate
@@ -98,7 +122,7 @@ D
 A
 ```
 
-## Chapter 5
+## Chapter 6
 
 **Why does the chapter seasonally adjust retail sales in logs?**
 - A) STL accepts only positive inputs
@@ -122,7 +146,7 @@ B
 C
 ```
 
-## Chapter 6
+## Chapter 7
 
 **Why should a real-time output gap not be computed with the two-sided HP filter?**
 - A) The trend at date t uses observations after t: at the end of the sample the trend is pulled toward the last observations, and the recent gap is revised as new data arrive
@@ -146,7 +170,7 @@ A
 D
 ```
 
-## Chapter 7
+## Chapter 8
 
 **Which of these can safely be used as a regressor in a forecasting model?**
 - A) `jobs.rolling(13, center=True).mean()`
@@ -170,7 +194,7 @@ C
 B
 ```
 
-## Chapter 8
+## Chapter 9
 
 **You run the BBQ algorithm on HP-filtered GDP instead of the level of log GDP. What are you dating?**
 - A) The same classical cycle, with less noise
@@ -194,7 +218,7 @@ D
 A
 ```
 
-## Chapter 9
+## Chapter 10
 
 **For log GDP with a trend, ADF gives p = 0.60 and KPSS gives p = 0.01. What do you conclude?**
 - A) Stationary: both tests reject
@@ -218,7 +242,7 @@ C
 B
 ```
 
-## Chapter 10
+## Chapter 11
 
 **Which dummy fits a one-quarter shock, such as a lockdown quarter?**
 - A) A pulse dummy: 0 0 1 0 0
@@ -242,7 +266,7 @@ A
 D
 ```
 
-## Chapter 11
+## Chapter 12
 
 **In the oil SVAR, the real oil price, industrial production and CPI enter in log differences × 100 and unemployment in levels. To show effects on levels you should:**
 - A) Cumulate all four responses
@@ -264,4 +288,28 @@ B
 ```{admonition} Answer
 :class: note, dropdown
 C
+```
+
+## Chapter 13
+
+**A BPstat revenue series is cumulated since January. How do you get the revenue of March?**
+- A) Take the March value as it is
+- B) Subtract the February value from the March value, and take January as it is
+- C) Subtract the December value of the year before from the March value
+- D) Divide the March value by three
+
+```{admonition} Answer
+:class: note, dropdown
+B
+```
+
+**Why does the case study adjust IRS and IRC with `log=False`?**
+- A) Logs are not available for monthly data
+- B) The two series are net of refunds, so some months are negative and a logarithm is undefined
+- C) Additive adjustment is always better than multiplicative
+- D) STL cannot adjust in logs
+
+```{admonition} Answer
+:class: note, dropdown
+B
 ```
