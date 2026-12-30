@@ -1,4 +1,4 @@
-"""Crisis dummies, episode tables and shaded bands (chapter 10)."""
+"""Crisis dummies, episode tables and shaded bands (chapter 11)."""
 
 from __future__ import annotations
 

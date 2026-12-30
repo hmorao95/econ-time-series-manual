@@ -1,4 +1,4 @@
-"""Temporal aggregation from high to low frequency (chapter 3)."""
+"""Temporal aggregation from high to low frequency (chapter 4)."""
 
 from __future__ import annotations
 

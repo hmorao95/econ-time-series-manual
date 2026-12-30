@@ -1,4 +1,4 @@
-"""Trend-cycle decompositions (chapter 6).
+"""Trend-cycle decompositions (chapter 7).
 
 Every function returns ``(cycle, trend)`` as Series on the input's index
 (NaN where a filter has no value), except :func:`haar_components`.

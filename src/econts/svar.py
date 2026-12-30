@@ -1,4 +1,4 @@
-"""Recursive SVAR helpers: scaled impulse responses and historical decompositions (chapter 11)."""
+"""Recursive SVAR helpers: scaled impulse responses and historical decompositions (chapter 12)."""
 
 from __future__ import annotations
 
