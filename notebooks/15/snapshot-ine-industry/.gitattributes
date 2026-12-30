@@ -1,0 +1,4 @@
+# These answers are checked against their SHA-256: git must not convert their line endings.
+/.gitattributes -text
+/entries/** -text
+/objects/** -text

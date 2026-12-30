@@ -123,6 +123,13 @@ own projects.
 
    [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/14/portugal-gdp-cycle.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/14/portugal-gdp-cycle.ipynb)
 
+15. **Case study: Portuguese industrial production**
+   - Monthly industrial production index from INE, raw, calendar-adjusted and adjusted, by branch
+   - The typical month, calendar effects, growth rates before and after adjustment
+   - Your own STL adjustment against INE's, outliers of 2020, HP trend and cycle
+
+   [![nbviewer](https://img.shields.io/badge/-View-blue?logo=jupyter&style=flat&labelColor=gray)](https://nbviewer.jupyter.org/github/hmorao95/econ-time-series-manual/blob/main/notebooks/15/industrial-production.ipynb) or [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hmorao95/econ-time-series-manual/blob/main/notebooks/15/industrial-production.ipynb)
+
 Reference: [the `econts` toolkit](notebooks/00/toolkit.md) ·
 [cheat sheet](notebooks/00/cheatsheet.md) ·
 [knowledge test](notebooks/00/knowledge_test.md) ·

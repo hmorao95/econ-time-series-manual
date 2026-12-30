@@ -19,6 +19,7 @@ parts:
       - file: notebooks/11/paper-figures
       - file: notebooks/13/tax-revenue
       - file: notebooks/14/portugal-gdp-cycle
+      - file: notebooks/15/industrial-production
   - caption: Reference
     numbered: false
     chapters:

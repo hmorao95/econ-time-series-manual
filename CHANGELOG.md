@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The book and the `econts` toolkit share one version. Chapter numbers in older
 entries are the numbers of that release; since the changes below, data
-extraction is chapter 1, the tax case study is chapter 13 and the GDP cycle case study
-is chapter 14.
+extraction is chapter 1, the tax case study is chapter 13, the GDP cycle case study
+is chapter 14 and the industrial production case study is chapter 15.
 
 ## [Unreleased]
 
@@ -19,6 +19,11 @@ is chapter 14.
   to 2024, in one request with `eurostat-client`, from a committed snapshot, with
   the category codes and labels. `eurostat-client`
   joins the book's optional dependencies.
+- Chapter 15, a case study of Portuguese industrial production: INE's monthly index
+  (raw, calendar-adjusted and adjusted, 2005 to 2025, total and fifteen activities,
+  from a committed snapshot), with the typical month, growth rates, the calendar
+  effect, an STL adjustment checked against INE's, the outliers of 2020, the HP trend
+  and cycle, and the same adjustment branch by branch.
 - Chapter 14, a case study of the Portuguese GDP cycle: the Banco de Portugal's
   historical quarterly series of real GDP (BPstat, 1977 to 2025, series 12562600,
   from a committed snapshot) split into cycle and trend with the six filters of
@@ -35,7 +40,7 @@ is chapter 14.
   with warnings as errors and the book's site publishes it under `/api/`.
 - Package metadata for PyPI and GitHub: keywords, classifiers, project URLs
   (documentation, changelog, issues) and a `CITATION.cff`.
-- Knowledge test questions for chapters 1, 13 and 14.
+- Knowledge test questions for chapters 1, 13, 14 and 15.
 - README badges (tests, docs, API reference, Python, uv, Ruff, licence) and
   this changelog.
 

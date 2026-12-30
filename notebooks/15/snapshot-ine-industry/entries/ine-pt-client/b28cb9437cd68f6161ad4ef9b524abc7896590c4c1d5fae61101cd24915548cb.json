@@ -1,0 +1,51 @@
+{
+  "content_sha256": "e070f02488f8ae494f4425cdb27246de5a74a8bf275d4f309e997d98f83b1fdf",
+  "headers": {
+    "Connection": "keep-alive",
+    "Content-Disposition": "attachment; filename=\"indica.json\"",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "upgrade-insecure-requests",
+    "Content-Type": "application/json;charset=UTF-8",
+    "Date": "Wed, 30 Dec 2026 16:02:19 GMT",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "request": {
+    "accept_headers": {},
+    "body_sha256": null,
+    "default_encoding": null,
+    "label": "pindica.jsp",
+    "method": "GET",
+    "params": [
+      [
+        "op",
+        "2"
+      ],
+      [
+        "varcd",
+        "0011885"
+      ],
+      [
+        "lang",
+        "PT"
+      ],
+      [
+        "Dim1",
+        "S3A201701,S3A201702,S3A201703,S3A201704,S3A201705,S3A201706,S3A201707,S3A201708,S3A201709,S3A201710,S3A201711,S3A201712,S3A201801,S3A201802,S3A201803,S3A201804,S3A201805,S3A201806,S3A201807,S3A201808,S3A201809,S3A201810,S3A201811,S3A201812,S3A201901,S3A201902,S3A201903,S3A201904,S3A201905,S3A201906,S3A201907,S3A201908,S3A201909,S3A201910,S3A201911,S3A201912"
+      ],
+      [
+        "Dim3",
+        "TOT,B,C,D,E,10,13,14,16,17,20,22,23,25,29"
+      ]
+    ],
+    "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp"
+  },
+  "retrieved_at": "2026-12-30T16:02:18Z",
+  "schema": 1,
+  "size": 85733,
+  "status": 200,
+  "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011885&lang=PT&Dim1=S3A201701%2CS3A201702%2CS3A201703%2CS3A201704%2CS3A201705%2CS3A201706%2CS3A201707%2CS3A201708%2CS3A201709%2CS3A201710%2CS3A201711%2CS3A201712%2CS3A201801%2CS3A201802%2CS3A201803%2CS3A201804%2CS3A201805%2CS3A201806%2CS3A201807%2CS3A201808%2CS3A201809%2CS3A201810%2CS3A201811%2CS3A201812%2CS3A201901%2CS3A201902%2CS3A201903%2CS3A201904%2CS3A201905%2CS3A201906%2CS3A201907%2CS3A201908%2CS3A201909%2CS3A201910%2CS3A201911%2CS3A201912&Dim3=TOT%2CB%2CC%2CD%2CE%2C10%2C13%2C14%2C16%2C17%2C20%2C22%2C23%2C25%2C29"
+}

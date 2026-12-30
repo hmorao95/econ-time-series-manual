@@ -6,7 +6,7 @@ Two deliverables in one repo, modelled on FilippoMB/python-time-series-handbook:
   per chapter in `notebooks/NN/<topic>.ipynb` (the folder number is a stable
   address, not the chapter number: the order, and so the chapter numbers in
   the text, are set by `_toc.yml`; extraction is first, `notebooks/12`, and the
-  case studies last, `notebooks/13` and `notebooks/14`), front and back matter in
+  case studies last, `notebooks/13`, `notebooks/14` and `notebooks/15`), front and back matter in
   `notebooks/00/` (intro, toolkit, cheat sheet, knowledge test, resources).
   Each chapter: setup cell (installs `econts[book]` on Colab) → sections →
   Summary (rules of thumb) → Exercises. Published to GitHub Pages by
