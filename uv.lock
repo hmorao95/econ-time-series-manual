@@ -786,6 +786,7 @@ dependencies = [
 book = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'" },
     { name = "eredes-api", marker = "python_full_version >= '3.12'" },
+    { name = "eurostat-client", marker = "python_full_version >= '3.12'" },
     { name = "housestyle" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'" },
     { name = "pyecb-client", marker = "python_full_version >= '3.12'" },
@@ -796,6 +797,7 @@ dev = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'" },
     { name = "codespell" },
     { name = "eredes-api", marker = "python_full_version >= '3.12'" },
+    { name = "eurostat-client", marker = "python_full_version >= '3.12'" },
     { name = "housestyle" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'" },
     { name = "ipykernel", version = "7.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -819,6 +821,7 @@ docs = [
 requires-dist = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.10" },
     { name = "eredes-api", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.2" },
+    { name = "eurostat-client", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.6" },
     { name = "fire", specifier = ">=0.6" },
     { name = "housestyle", marker = "extra == 'book'", git = "https://github.com/hmorao95/housestyle?rev=d147bdb9d0c8d377ef79100f3daddab274d17b6a" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12' and extra == 'book'", specifier = ">=0.9" },
@@ -836,6 +839,7 @@ dev = [
     { name = "bpstat-client", marker = "python_full_version >= '3.12'", specifier = ">=0.10" },
     { name = "codespell", specifier = ">=2.2.6" },
     { name = "eredes-api", marker = "python_full_version >= '3.12'", specifier = ">=0.2" },
+    { name = "eurostat-client", marker = "python_full_version >= '3.12'", specifier = ">=0.6" },
     { name = "housestyle", git = "https://github.com/hmorao95/housestyle?rev=d147bdb9d0c8d377ef79100f3daddab274d17b6a" },
     { name = "ine-pt-client", marker = "python_full_version >= '3.12'", specifier = ">=0.9" },
     { name = "ipykernel", specifier = ">=7.3.0" },
@@ -875,6 +879,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz", hash = "sha256:dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54", size = 17234, upload-time = "2024-10-25T17:25:40.039Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl", hash = "sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa", size = 18059, upload-time = "2024-10-25T17:25:39.051Z" },
+]
+
+[[package]]
+name = "eurostat-client"
+version = "0.6.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "requests" },
+    { name = "wrapkit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cc/2d/39d2a795c6d44f997e3b82abcf994b499764402596ee898f5f4508e5aa2f/eurostat_client-0.6.0.tar.gz", hash = "sha256:92dda86876330de971213d6a6a3f4657c06effd18d7570847fa28c278da40387", size = 59932, upload-time = "2026-12-26T07:43:40.275Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/74/32/4171c46a6b09526501199d2041f5ef36a83ba3a007641abeaee44c17d780/eurostat_client-0.6.0-py3-none-any.whl", hash = "sha256:b614b90f5f0a933c813859fe5b1c1f4f6df53d121d56e9ae0c49539e66cd32f1", size = 45961, upload-time = "2026-12-26T07:43:39.185Z" },
 ]
 
 [[package]]
