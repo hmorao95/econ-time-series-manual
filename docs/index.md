@@ -35,4 +35,5 @@ usage
 :caption: Reference
 
 api
+changelog
 ```
